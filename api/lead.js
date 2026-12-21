@@ -24,7 +24,7 @@ function phoneToIntl(p = '') {
 export function buildLeadEmail(data = {}) {
   const {
     name = '', phone = '', service = '', size = '',
-    when = '', city = '', notes = '', source = '', email = '',
+    when = '', city = '', notes = '', source = '', email = '', company = '', start = '',
   } = data
 
   const sourceLabel = (source && String(source).trim()) || 'טופס באתר'
@@ -35,7 +35,9 @@ export function buildLeadEmail(data = {}) {
   const rows = [
     ['מייל', email],
     ['סוג פנייה', service],
+    ['שם המפעל', company],
     ['כמות משוערת', size],
+    ['תאריך התחלה', start],
     ['מסגרת זמן', when],
     ['עיר', city],
     ['הערות', notes],

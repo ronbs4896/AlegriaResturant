@@ -82,7 +82,6 @@ legend{padding:0}
 .hi-help{--i:url(/assets/icons/ui/help.svg)}
 .hi-link{--i:url(/assets/icons/ui/link.svg)}
 .hi-location{--i:url(/assets/icons/ui/location.svg)}
-.hi-login{--i:url(/assets/icons/ui/login.svg)}
 .hi-map{--i:url(/assets/icons/ui/map.svg)}
 .hi-menu{--i:url(/assets/icons/ui/menu.svg)}
 .hi-party{--i:url(/assets/icons/ui/party.svg)}
@@ -90,7 +89,6 @@ legend{padding:0}
 .hi-phone{--i:url(/assets/icons/ui/phone.svg)}
 .hi-text{--i:url(/assets/icons/ui/text.svg)}
 .hi-users{--i:url(/assets/icons/ui/users.svg)}
-.hi-wheat{--i:url(/assets/icons/ui/wheat.svg)}
 .hi-quote{--i:url(/assets/icons/ui/quote.svg)}
 .hi-wine{--i:url(/assets/icons/ui/wine.svg)}
 
@@ -104,7 +102,6 @@ legend{padding:0}
 .mark{position:relative;white-space:nowrap}
 .mark::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.12em;background:var(--spice);border-radius:4px;z-index:-1}
 .tbc{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:var(--r-pill);background:rgba(245,135,31,.14);color:#9a4c05;vertical-align:middle;margin-inline-start:6px;letter-spacing:0}
-.tmp-tag{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:11px;font-weight:700;padding:5px 9px;border-radius:var(--r-pill);background:rgba(27,27,27,.72);color:#fff;backdrop-filter:blur(6px)}
 
 /* ===== פריסה ===== */
 .wrap{padding-inline:var(--gut)}
@@ -146,8 +143,6 @@ legend{padding:0}
 .topbar .tb-r span{display:inline-flex;align-items:center;gap:6px}
 .topbar .tb-r i{color:rgba(255,255,255,.6);font-size:16px}
 .topbar .tb-l{display:flex;align-items:center;gap:14px}
-.tb-login{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff;padding:4px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.1)}
-.tb-login:hover{background:rgba(255,255,255,.18)}
 .socials{display:flex;align-items:center;gap:8px}
 .soc{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform var(--t2) var(--ease)}
 .soc:hover{transform:translateY(-2px)}
@@ -267,13 +262,13 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .hero-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 64%}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(10,10,11,.82) 0,rgba(10,10,11,.62) 38%,rgba(10,10,11,.12) 60%,rgba(10,10,11,0) 72%)}
 .hero-in{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(540px,44vw,740px);padding-block:48px}
-.hero .h1{font-size:clamp(42px,5.7vw,96px);line-height:1;margin:0 0 clamp(18px,1.8vw,28px)}
+.hero .h1{font-size:clamp(34px,3.7vw,56px);line-height:1.08;margin:0 0 clamp(16px,1.5vw,22px)}
 .hero .h1 .ln{display:block}
 .hero .mark{isolation:isolate}
-.hero .lead{color:#fff;font-size:clamp(18px,1.5vw,23px);line-height:1.6;max-width:27em}
-.hero-cta{margin-top:clamp(24px,2.4vw,36px)}
-.mega-ev .tmp-tag{top:8px;inset-inline-start:8px;font-size:10px;padding:4px 8px;font-style:normal}
-.hero .tmp-tag{inset-inline:auto 14px;top:auto;bottom:12px}
+.hero .lead{color:#fff;font-size:clamp(17px,1.35vw,20px);line-height:1.6;max-width:27em}
+.hero-cta{margin-top:clamp(20px,2vw,28px)}
+.hero-cta .btn{min-height:48px;padding:0 22px;font-size:16px}
+.hero-cta .btn img{width:20px;height:20px}
 .btn--lg{min-height:58px;padding:0 30px;font-size:18px}
 .btn--lg img{width:24px;height:24px}
 
@@ -308,7 +303,6 @@ body.a11y-still *{animation:none!important;transition:none!important}
 
 /* ===== פריסה ארצית: הארץ מקווים, ושמות הערים בצדדים ===== */
 .sp-h{text-align:center}
-.sp-h .h2{font-size:clamp(32px,4.8vw,76px)}
 .sp-h .lead{margin:12px auto 0;color:var(--ink);font-size:clamp(18px,1.5vw,22px)}
 .sp{--h:clamp(680px,54vw,820px);position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(34px,7vw,130px);margin-top:clamp(20px,2.6vw,36px)}
 .sp-m{position:relative;height:var(--h);aspect-ratio:1520/3980}
@@ -346,7 +340,7 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .nw{white-space:nowrap}
 /* הרווח הלבן מתחת מפריד בין הצוות לתמונות של מכירת שישי, ששניהם על שחור */
 .crew{background:var(--night);color:#fff;padding-top:var(--sec);margin-bottom:clamp(40px,5vw,72px)}
-.crew .h2{font-size:clamp(30px,4.6vw,72px);margin-bottom:clamp(24px,3.4vw,52px);text-wrap:balance}
+.crew .h2{margin-bottom:clamp(24px,3.4vw,52px);text-wrap:balance}
 .crew-r{list-style:none;display:flex;gap:2px}
 .crew-r li{position:relative;overflow:hidden;flex:1 1 0;min-width:0;height:clamp(440px,43vw,700px);background:linear-gradient(180deg,#2A2927,#1B1A19);transition:flex-grow var(--t4) var(--ease)}
 .crew-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -436,11 +430,11 @@ body.a11y-still *{animation:none!important;transition:none!important}
 
 /* ===== פוטר: צילום רקע עם קריאה לפעולה, ומתחתיו הקישורים ===== */
 .footer{background:var(--night);color:#fff}
-.ft-q{position:relative;display:grid;align-items:center;min-height:clamp(380px,38vw,600px);overflow:hidden}
+.ft-q{position:relative;overflow:hidden}   /* פס נמוך ולא סקשן (הבעלים, 21.12) */
 .ft-q > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ft-q::after{content:"";position:absolute;inset:0;background:rgba(12,11,10,.66)}
-.ft-q .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
-.ft-q h2{font-size:clamp(36px,5.4vw,86px);line-height:1.02;max-width:12em;text-wrap:balance}
+.ft-q::after{content:"";position:absolute;inset:0;background:rgba(12,11,10,.68)}
+.ft-q .wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px 34px;padding-block:30px}
+.ft-q h2{font-size:clamp(20px,1.9vw,26px);line-height:1.25}
 .ft-k{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:30px clamp(20px,4vw,60px);padding-block:clamp(34px,4.4vw,64px)}
 .ft-k h3{font-size:17px;line-height:1.3;margin-bottom:12px}
 .ft-k ul{list-style:none}
@@ -501,6 +495,47 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
 @keyframes rbs-s{from{opacity:0;transform:translate(84px,48px)}}
 @keyframes rbs-n{from{opacity:0;transform:translateX(44px)}}
 
+/* שורה עליונה בלי צד שמאל (אין כניסה לעובדים, ועוד אין כתובות לרשתות): שני הפרטים מתפרסים לשני הצדדים */
+.topbar .tb-r:only-child{width:100%;justify-content:space-between}
+
+/* כפתור במרכז מתחת לרשימה: "לכל המאמרים" ו"אירוע אחר" */
+.mid{display:flex;justify-content:center;margin-top:clamp(22px,2.4vw,34px)}
+/* ===== חלון הפנייה על אירוע: במרכז המסך (הבעלים, 21.12) ===== */
+html:has(.evd[open]){overflow:hidden}
+.evd{width:min(480px,100vw - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:clamp(24px,2.4vw,34px) clamp(20px,2.4vw,34px);border:0;border-radius:24px;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.evd::backdrop{background:rgba(0,0,0,.58)}
+.evd-x{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px}
+.evd-x:hover{background:var(--cream)}
+.evd h2{font-size:26px;line-height:1.2;padding-left:44px}.evd h2:focus{outline:0}
+.evd form > p{margin-top:4px;font-size:17px;color:rgba(20,20,20,.8)}
+.evd label{display:block;font-size:16px;font-weight:700;line-height:1.3;margin:16px 0 7px}
+.evd :is(input,textarea){display:block;width:100%;height:52px;padding:2px 15px 0;border:1.5px solid rgba(20,20,20,.46);border-radius:14px;background:#fff;color:var(--ink);font-family:var(--font);font-size:17px;font-weight:300;line-height:1.3;text-align:right}
+.evd textarea{height:112px;padding-block:12px;line-height:1.5;resize:vertical}
+.evd textarea::placeholder{color:rgba(20,20,20,.66);opacity:1}
+.evd :is(input,textarea):focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.14)}
+.evd .bad :is(input,textarea){border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.evd .er{font-size:15.5px;line-height:1.4;font-weight:700;color:#B3261E;margin-top:6px}
+.evd form .btn{width:100%;margin-top:20px}.evd .btn[disabled]{opacity:.6;cursor:default}
+.evd form .evd-p{margin-top:14px;font-size:14.5px;line-height:1.45}
+.evd-p a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.evd-ok{text-align:center;padding:18px 0 6px}
+.evd-ok .hi-w{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#2F6B2F;color:#fff;font-size:34px}
+.evd-ok h2{padding:0}.evd-ok bdi{white-space:nowrap}
+.evd-ok p{margin-top:8px;font-size:18px;line-height:1.5}
+.evd-ok .btn{margin-top:22px;min-width:160px}
+.evd-ok .dr{display:block;margin-top:14px;font-size:14px;color:var(--mute)}
+.evd [hidden]{display:none}
+/* תפריט הטלפון: קטן יותר (הבעלים, 21.12: "זה ענק") */
+.dr-top{height:60px}.dr-top .brand img{height:40px}
+.dr-body{height:calc(100% - 60px)}
+.dr-panel{padding:8px 18px 20px}
+.dr-item{min-height:50px;gap:12px;padding:6px 4px;font-size:16px;line-height:1.3}
+.dr-item .ic{width:34px;height:34px;font-size:17px}
+.dr-item .go{font-size:16px}
+.dr-item small{font-size:13px}
+.dr-title{font-size:19px;margin-bottom:2px}
+.dr-foot .btn{min-height:46px;font-size:15px}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -549,7 +584,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
   .hero-bg img{object-position:50% 100%}
   .hero-bg::after{background:linear-gradient(to bottom,rgba(10,10,11,.5) 0,rgba(10,10,11,.78) 20%,rgba(10,10,11,.78) 62%,rgba(10,10,11,.3) 84%,rgba(10,10,11,.1) 100%)}
   .hero-in{justify-content:center;min-height:125vw;padding-block:22px}
-  .hero .h1{font-size:clamp(40px,12.2vw,54px);margin-bottom:14px}
+  .hero .h1{font-size:clamp(30px,8.8vw,36px);margin-bottom:12px}
   .hero .lead{font-size:17px;line-height:1.5;max-width:none}
   .hero-cta{margin-top:18px}
   /* מספרים: ארבעת הנתונים, ואחריהם הצילום, כדי ששתי תמונות אוכל לא ייצמדו */
@@ -603,8 +638,9 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
   .ar h3{align-self:end;font-size:17.5px;line-height:1.25;text-wrap:pretty}
   .ar time{align-self:start;font-size:14px}
   .ar .hi{display:none}
-  .ft-q{min-height:108vw}
-  .ft-q .btn{width:100%}
+  .ft-q .wrap{flex-direction:column;text-align:center;gap:14px;padding-block:26px}
+  .ft-q h2{max-width:14em;text-wrap:balance}
+  .ft-q .btn{min-height:46px}
   .ft-k{gap:26px 16px}
   .ft-b{grid-column:1/-1;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:16px 6px}
   .ft-b > img{height:92px}
@@ -704,9 +740,6 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
       <span><i class="hi hi-badge-check"></i>כשר מהדרין</span>
       <span><i class="hi hi-location"></i>הסעדה למפעלים בפריסה ארצית</span>
     </div>
-    <div class="tb-l">
-      <a class="tb-login" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><i class="hi hi-login"></i>כניסה לעובדים</a>
-    </div>
   </div>
 </div>
 
@@ -738,7 +771,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
             </div>
             <div class="mega-col">
               <a class="mega-link" href="/#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
-              <a class="mega-link" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><span class="ic"><i class="hi hi-login"></i></span><span><b>כניסה לעובדים</b><span>לאפליקציה של קייטרינג אלגריה</span></span></a>
+              <a class="mega-link" href="/blog"><span class="ic"><i class="hi hi-article"></i></span><span><b>מאמרים</b><span>כדאי לקרוא לפני שבוחרים ספק</span></span></a>
             </div>
             <a class="mega-feature" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">
               <img src="/assets/img/real/plate-chicken-black.webp" alt="" style="object-position:50% 78%">
@@ -751,10 +784,10 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
         <a class="nav-link" href="/#events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="אירועים">
           <div class="mega-in mega-events">
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/corporate-event.webp" alt=""><i class="tmp-tag">להמחשה</i></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/hafrashat-challah.webp" alt=""><i class="tmp-tag">להמחשה</i></div><div><b>הפרשת חלה</b><span>שולחן ערוך לערב נשים</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/shabbat-chatan.webp" alt=""><i class="tmp-tag">להמחשה</i></div><div><b>שבת חתן</b><span>קידוש וסעודה</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/azkara.webp" alt=""><i class="tmp-tag">להמחשה</i></div><div><b>אזכרה</b><span>סעודה צנועה ומכובדת</span></div></a>
+            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/corporate-event.webp" alt=""></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
+            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/shabbat-chatan.webp" alt=""></div><div><b>שבת חתן</b><span>קידוש וסעודה</span></div></a>
+            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/azkara.webp" alt=""></div><div><b>אזכרה</b><span>סעודה צנועה ומכובדת</span></div></a>
+            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/real/sandwich-spread.webp" alt=""></div><div><b>ימי הולדת</b><span>בבית, בגינה או באולם</span></div></a>
           </div>
         </div>
       </li>
@@ -785,12 +818,11 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
     <div class="dr-panel" data-panel="root" data-pos="cur">
       <ul class="dr-list">
         <li><button class="dr-item" data-go="factories"><span class="ic"><i class="hi hi-factory"></i></span><span>הסעדה למפעלים<small>מ-50 ועד 1,000 עובדים</small></span><i class="hi hi-chevron-left go"></i></button></li>
-        <li><button class="dr-item" data-go="events"><span class="ic"><i class="hi hi-party"></i></span><span>אירועים<small>חברה, חלה, שבת חתן, אזכרה</small></span><i class="hi hi-chevron-left go"></i></button></li>
+        <li><button class="dr-item" data-go="events"><span class="ic"><i class="hi hi-party"></i></span><span>אירועים<small>חברה, שבת חתן, אזכרה, ימי הולדת</small></span><i class="hi hi-chevron-left go"></i></button></li>
         <li><a class="dr-item" href="/#friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
         <li><a class="dr-item" href="/#team" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
         <li><a class="dr-item" href="/contact" data-close><span class="ic"><i class="hi hi-chat"></i></span><span>צור קשר</span></a></li>
-        <li><a class="dr-item" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><span class="ic"><i class="hi hi-login"></i></span><span>כניסה לעובדים<small>לאפליקציה של קייטרינג אלגריה</small></span></a></li>
       </ul>
       <div class="dr-foot">
         <a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a>
@@ -815,9 +847,9 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
       <h3 class="dr-title">אירועים</h3>
       <ul class="dr-list">
         <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-briefcase"></i></span><span>אירועי חברה</span></a></li>
-        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-wheat"></i></span><span>הפרשת חלה</span></a></li>
         <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-wine"></i></span><span>שבת חתן</span></a></li>
         <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-flower"></i></span><span>אזכרה</span></a></li>
+        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-party"></i></span><span>ימי הולדת</span></a></li>
       </ul>
     </div>
   </div>
@@ -847,7 +879,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">הפרשת חלה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/#team">מי אנחנו</a></li><li><a href="/#clients">מפעלים שעובדים איתנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li><li><a href="https://app.alegriacatering.co.il" target="_blank" rel="noopener">כניסה לעובדים</a></li></ul></div>
+      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li><li><a href="/#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/#team">מי אנחנו</a></li><li><a href="/#clients">מפעלים שעובדים איתנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li></ul></div>
       <div class="ft-c"><h3>יצירת קשר</h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
