@@ -85,7 +85,6 @@ legend{padding:0}
 .hi-help{--i:url(/assets/icons/ui/help.svg)}
 .hi-link{--i:url(/assets/icons/ui/link.svg)}
 .hi-location{--i:url(/assets/icons/ui/location.svg)}
-.hi-login{--i:url(/assets/icons/ui/login.svg)}
 .hi-map{--i:url(/assets/icons/ui/map.svg)}
 .hi-menu{--i:url(/assets/icons/ui/menu.svg)}
 .hi-party{--i:url(/assets/icons/ui/party.svg)}
@@ -149,8 +148,6 @@ legend{padding:0}
 .topbar .tb-r span{display:inline-flex;align-items:center;gap:6px}
 .topbar .tb-r i{color:rgba(255,255,255,.6);font-size:16px}
 .topbar .tb-l{display:flex;align-items:center;gap:14px}
-.tb-login{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#fff;padding:4px 12px;border-radius:var(--r-pill);background:rgba(255,255,255,.1)}
-.tb-login:hover{background:rgba(255,255,255,.18)}
 .socials{display:flex;align-items:center;gap:8px}
 .soc{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform var(--t2) var(--ease)}
 .soc:hover{transform:translateY(-2px)}
@@ -504,6 +501,9 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
 @keyframes rbs-s{from{opacity:0;transform:translate(84px,48px)}}
 @keyframes rbs-n{from{opacity:0;transform:translateX(44px)}}
 
+/* שורה עליונה בלי צד שמאל (אין כניסה לעובדים, ועוד אין כתובות לרשתות): שני הפרטים מתפרסים לשני הצדדים */
+.topbar .tb-r:only-child{width:100%;justify-content:space-between}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -658,11 +658,14 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
 .cf .bad input:not([type=radio]),.cf .bad select,.cf .bad textarea{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
 .er{font-size:16px;line-height:1.4;font-weight:700;color:#B3261E;margin-top:7px}
 .er button{display:inline-block;min-height:44px;margin-block:-11px;padding:0;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-/* השאלות שנפתחות לפי הבחירה */
-.cx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(14px,1.5vw,22px);background:var(--cream);border-radius:20px;padding:clamp(16px,1.6vw,24px)}
-.cx > :only-child,.cx > :first-child:has(+ [hidden]){grid-column:1/-1}
+/* פרטי המפעל: נפתחים כשבוחרים "הסעדה למפעלים" (הבעלים, 21.12) */
+.cx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(14px,1.5vw,22px);background:var(--cream);border-radius:20px;padding:clamp(16px,1.6vw,24px)}
+.cx > b{grid-column:1/-1;font-size:20px;line-height:1.2}
+.cf #f-start{cursor:pointer;padding-left:48px;background:#fff url(/assets/icons/ui/calendar.svg) no-repeat left 16px center/22px}
+.cf #f-start::placeholder{color:rgba(20,20,20,.66);opacity:1}
+.cf > [data-f=event]{grid-column:1}
 .cf [hidden]{display:none}
-.cx fieldset{min-width:0}
+.cf fieldset{min-width:0}
 .cn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .cn label{position:relative;margin:0;cursor:pointer}
 .cn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -676,6 +679,21 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
 .cf-s .btn i{font-size:21px}
 .cf-s p{font-size:16px;line-height:1.4;color:rgba(20,20,20,.8)}
 .cf-s a{display:inline-block;padding-block:12px;margin-block:-12px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+/* היומן */
+.cal{width:min(344px,100vw - 24px);margin:auto;padding:16px;border:1px solid var(--hair-2);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 24px 50px -22px rgba(0,0,0,.4)}
+.cal::backdrop{background:rgba(0,0,0,.45)}
+.cal-h{display:flex;align-items:center;justify-content:space-between}
+.cal-h b{font-size:18px;line-height:1.2}
+.cal button{display:grid;place-items:center;min-width:0;height:44px;border-radius:12px;font-size:17px;line-height:1;cursor:pointer;transition:background var(--t1)}
+.cal-h button{width:44px;font-size:22px}
+.cal-w,.cal-d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-w{margin-top:6px;text-align:center;font-size:16px;line-height:34px;color:rgba(20,20,20,.72)}
+.cal button:hover{background:var(--cream)}
+.cal button:focus-visible{outline:3px solid var(--spice);outline-offset:-3px}
+.cal button[disabled]{color:rgba(20,20,20,.36);background:none;cursor:default}
+.cal button[aria-pressed=true]{background:var(--night);color:#fff;font-weight:700}
+.cal .cal-x{width:100%;margin-top:8px;font-weight:700}
+@media (min-width:861px){.cal[open]{position:absolute;inset:auto;margin:0}.cal::backdrop{background:transparent}.cal .cal-x{display:none}}
 /* אחרי השליחה */
 .ok{background:var(--cream);border-radius:24px;padding:clamp(30px,4vw,64px) clamp(20px,3vw,48px);text-align:center}
 .ok .hi-w{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 16px;border-radius:50%;background:var(--night);color:#fff;font-size:32px}
@@ -701,16 +719,16 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
   .cf select{display:flex;align-items:center}
   .cf select::picker-icon{display:none}
   .cf select::picker(select){direction:rtl;margin-block:8px;padding:7px;border:1px solid var(--hair-2);border-radius:16px;background:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.4);font-family:var(--font);max-height:min(430px,60vh);width:anchor-size(width);box-sizing:border-box;position-try-order:normal}
-  .cf #f-event:open::picker(select){display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .cf #f-event::picker(select){max-height:260px;scrollbar-width:thin;overscroll-behavior:contain}
   .cf option{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:2px 14px 0;border-radius:11px;font-size:17px;font-weight:300}
   .cf option:hover,.cf option:focus-visible{background:var(--cream);outline:0}
   .cf option:checked{font-weight:700}
   .cf option::checkmark{order:1;content:"";width:20px;height:20px;background:url(/assets/icons/ui/check.svg) center/contain no-repeat}
 }}
-@media (max-width:1180px){.cx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1180px){.cx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cx > [data-f=company],.cf > fieldset{grid-column:1/-1}}
 @media (max-width:1024px){.ct-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}.ci{padding:22px 18px}}
 @media (max-width:860px){
-  .ct-g,.cf{grid-template-columns:minmax(0,1fr)}
+  .ct-g,.cf,.cx{grid-template-columns:minmax(0,1fr)}
   .ct-g{margin-top:20px;gap:30px}
   .cf{gap:17px}
   .cx{padding:16px 14px}
@@ -729,9 +747,6 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
     <div class="tb-r">
       <span><i class="hi hi-badge-check"></i>כשר מהדרין</span>
       <span><i class="hi hi-location"></i>הסעדה למפעלים בפריסה ארצית</span>
-    </div>
-    <div class="tb-l">
-      <a class="tb-login" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><i class="hi hi-login"></i>כניסה לעובדים</a>
     </div>
   </div>
 </div>
@@ -764,7 +779,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
             </div>
             <div class="mega-col">
               <a class="mega-link" href="/#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
-              <a class="mega-link" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><span class="ic"><i class="hi hi-login"></i></span><span><b>כניסה לעובדים</b><span>לאפליקציה של קייטרינג אלגריה</span></span></a>
+              <a class="mega-link" href="/blog"><span class="ic"><i class="hi hi-article"></i></span><span><b>מאמרים</b><span>כדאי לקרוא לפני שבוחרים ספק</span></span></a>
             </div>
             <a class="mega-feature" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">
               <img src="/assets/img/real/plate-chicken-black.webp" alt="" style="object-position:50% 78%">
@@ -816,7 +831,6 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
         <li><a class="dr-item" href="/#team" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
         <li><a class="dr-item" href="/contact" data-close aria-current="page"><span class="ic"><i class="hi hi-chat"></i></span><span>צור קשר</span></a></li>
-        <li><a class="dr-item" href="https://app.alegriacatering.co.il" target="_blank" rel="noopener"><span class="ic"><i class="hi hi-login"></i></span><span>כניסה לעובדים<small>לאפליקציה של קייטרינג אלגריה</small></span></a></li>
       </ul>
       <div class="dr-foot">
         <a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a>
@@ -860,10 +874,17 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
     <div data-f="phone"><label for="f-phone">מספר טלפון</label><input id="f-phone" name="phone" aria-describedby="e-phone" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"><p class="er" id="e-phone" role="alert" hidden></p></div>
     <div data-f="email"><label for="f-email">מייל</label><input id="f-email" name="email" aria-describedby="e-email" aria-required="true" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="160"><p class="er" id="e-email" role="alert" hidden></p></div>
     <div data-f="type"><label for="f-type">סוג הפנייה</label><select class="ph" id="f-type" name="type" aria-describedby="e-type" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>הסעדה למפעלים</option><option>מכירת שישי</option><option>קייטרינג</option></select><p class="er" id="e-type" role="alert" hidden></p></div>
-    <div class="cx full" id="cx" hidden><div data-f="event"><label for="f-event">סוג הקייטרינג</label><select class="ph" id="f-event" name="event" aria-describedby="e-event" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>שבת חתן</option><option>הפרשת חלה</option><option>אזכרה</option><option>30 יום</option><option>ברית</option><option>בר מצווה</option><option>בת מצווה</option><option>שבע ברכות</option><option>חינה</option><option>אירוע חברה</option><option>אירוע אחר</option></select><p class="er" id="e-event" role="alert" hidden></p></div><fieldset data-f="staff" aria-describedby="e-staff" hidden><legend>כמה עובדים?</legend><div class="cn"><label><input type="radio" name="staff" value="1-10"><span><bdi dir="ltr">1-10</bdi></span></label><label><input type="radio" name="staff" value="10-20"><span><bdi dir="ltr">10-20</bdi></span></label><label><input type="radio" name="staff" value="20-50"><span><bdi dir="ltr">20-50</bdi></span></label><label><input type="radio" name="staff" value="50-100"><span><bdi dir="ltr">50-100</bdi></span></label><label><input type="radio" name="staff" value="100+"><span><bdi dir="ltr">100+</bdi></span></label></div><p class="er" id="e-staff" role="alert" hidden></p></fieldset></div>
+    <div class="cx full" id="cx" role="group" aria-labelledby="h-cx" hidden><b id="h-cx">פרטי המפעל</b>
+      <div data-f="company"><label for="f-company">שם המפעל</label><input id="f-company" name="company" aria-describedby="e-company" aria-required="true" type="text" autocomplete="organization" maxlength="120"><p class="er" id="e-company" role="alert" hidden></p></div>
+      <div data-f="workers"><label for="f-workers">כמות עובדים</label><input id="f-workers" name="workers" aria-describedby="e-workers" aria-required="true" type="text" inputmode="numeric" autocomplete="off" maxlength="7"><p class="er" id="e-workers" role="alert" hidden></p></div>
+      <div data-f="start"><label for="f-start">תאריך התחלה</label><input id="f-start" name="start" aria-describedby="e-start" aria-required="true" type="text" readonly autocomplete="off" aria-haspopup="dialog" placeholder="בחירת תאריך"><p class="er" id="e-start" role="alert" hidden></p></div></div>
+    <div data-f="event" hidden><label for="f-event">סוג הקייטרינג</label><select class="ph" id="f-event" name="event" aria-describedby="e-event" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>שבת חתן</option><option>הפרשת חלה</option><option>אזכרה</option><option>30 יום</option><option>ברית</option><option>בר מצווה</option><option>בת מצווה</option><option>שבע ברכות</option><option>חינה</option><option>אירוע חברה</option><option>אירוע אחר</option></select><p class="er" id="e-event" role="alert" hidden></p></div>
+    <fieldset data-f="staff" aria-describedby="e-staff" hidden><legend>כמה עובדים?</legend><div class="cn"><label><input type="radio" name="staff" value="1-10"><span><bdi dir="ltr">1-10</bdi></span></label><label><input type="radio" name="staff" value="10-20"><span><bdi dir="ltr">10-20</bdi></span></label><label><input type="radio" name="staff" value="20-50"><span><bdi dir="ltr">20-50</bdi></span></label><label><input type="radio" name="staff" value="50-100"><span><bdi dir="ltr">50-100</bdi></span></label><label><input type="radio" name="staff" value="100+"><span><bdi dir="ltr">100+</bdi></span></label></div><p class="er" id="e-staff" role="alert" hidden></p></fieldset>
     <div class="full" data-f="msg"><label for="f-msg">הודעה</label><textarea id="f-msg" name="msg" aria-describedby="e-msg" aria-required="true" maxlength="1800"></textarea><p class="er" id="e-msg" role="alert" hidden></p></div>
     <div class="cf-s full"><button class="btn btn--primary btn--lg" type="submit">שליחה<i class="hi hi-send" aria-hidden="true"></i></button><p>מסירת הפרטים היא מרצון, והם ישמשו את קייטרינג אלגריה כדי לטפל בפנייה. למי הם נמסרים ואיך מעיינים בהם או מתקנים אותם: <a href="/privacy">מדיניות הפרטיות</a></p></div>
   </form>
+  <dialog class="cal" id="cal" aria-label="תאריך התחלה"><div class="cal-h"><button type="button" data-m="-1" aria-label="החודש הקודם"><i class="hi hi-chevron-right"></i></button><b aria-live="polite"></b><button type="button" data-m="1" aria-label="החודש הבא"><i class="hi hi-chevron-left"></i></button></div>
+    <div class="cal-w" aria-hidden="true"><span>א׳</span><span>ב׳</span><span>ג׳</span><span>ד׳</span><span>ה׳</span><span>ו׳</span><span>ש׳</span></div><div class="cal-d"></div><button class="cal-x" type="button">סגירה</button></dialog>
   <div class="ok" id="ok" role="status" hidden><i class="hi-w" aria-hidden="true"><i class="hi hi-check"></i></i><h2 tabindex="-1">הפנייה התקבלה</h2><p>תודה <span id="okName"></span>, נחזור אליכם לנייד <bdi dir="ltr" id="okTel"></bdi>.</p><button class="btn btn--secondary" type="button" id="again">פנייה נוספת</button></div>
 </div>
 
@@ -880,7 +901,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">הפרשת חלה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/#team">מי אנחנו</a></li><li><a href="/#clients">מפעלים שעובדים איתנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li><li><a href="https://app.alegriacatering.co.il" target="_blank" rel="noopener">כניסה לעובדים</a></li></ul></div>
+      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">הפרשת חלה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/#team">מי אנחנו</a></li><li><a href="/#clients">מפעלים שעובדים איתנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li></ul></div>
       <div class="ft-c"><h3>יצירת קשר</h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
@@ -956,7 +977,7 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
     const mobile = t => { let d = t.replace(/\D/g, ''); if (d.startsWith('00972')) d = d.slice(5); else if (d.startsWith('972')) d = d.slice(3); if (d[0] === '5') d = '0' + d; return /^05\d{8}$/.test(d) ? d : ''; };
     const pretty = d => d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
     const TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.co.il': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlook.con': 'outlook.com', 'yahoo.con': 'yahoo.com', 'icloud.con': 'icloud.com', 'walla.co': 'walla.co.il' };
-    const catering = () => val('type') === 'קייטרינג', company = () => catering() && val('event') === 'אירוע חברה';
+    const factory = () => val('type') === 'הסעדה למפעלים', catering = () => val('type') === 'קייטרינג', company = () => catering() && val('event') === 'אירוע חברה', heads = () => val('workers').replace(/[,\s]/g, '');
     const CHECK = {
       name: () => !val('name') ? 'צריך שם מלא' : val('name').split(/\s+/).filter(w => /\p{L}{2}/u.test(w)).length < 2 ? 'צריך שם פרטי ושם משפחה' : '',
       phone: () => !val('phone') ? 'צריך מספר נייד' : mobile(val('phone')) ? '' : 'מספר לא תקין. דוגמה: 050-123-4567',
@@ -964,6 +985,9 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
         if (!/^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(v)) return 'כתובת המייל לא תקינה';
         return TYPO[d] ? { fix: u + '@' + TYPO[d] } : ''; },
       type: () => val('type') ? '' : 'צריך לבחור סוג פנייה',
+      company: () => !factory() || /[\p{L}\p{N}]{2}/u.test(val('company')) ? '' : 'צריך את שם המפעל',
+      workers: () => !factory() || /^0*[1-9]\d{0,4}$/.test(heads()) ? '' : val('workers') ? 'צריך מספר אחד. דוגמה: 120' : 'צריך לכתוב כמה עובדים',
+      start: () => !factory() || val('start') ? '' : 'צריך לבחור תאריך התחלה',
       event: () => !catering() || val('event') ? '' : 'צריך לבחור סוג קייטרינג',
       staff: () => !company() || val('staff') ? '' : 'צריך לבחור כמה עובדים',
       msg: () => { const n = words(val('msg')); return n >= 10 ? '' : n === 9 ? 'ההודעה קצרה, חסרה עוד מילה אחת' : n ? `ההודעה קצרה, חסרות עוד ${10 - n} מילים` : 'צריך לכתוב הודעה של לפחות 10 מילים'; } };
@@ -971,12 +995,34 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
       if (e && e.fix) { const k = document.createElement('button'); k.type = 'button'; k.dir = 'ltr'; k.textContent = e.fix; k.onclick = () => { el(n).value = e.fix; test(n); el(n).focus(); }; p.append('התכוונתם ל-', k, '?'); } else p.textContent = e || '';
       t.forEach(i => e ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); };
     const test = n => { const e = CHECK[n](); show(n, e); return !e; }, marked = n => box(n).classList.contains('bad');
-    const open = () => { const c = catering(), k = company(); $('#cx').hidden = !c; box('staff').hidden = !k; if (!c) { el('event').value = ''; show('event', ''); } if (!k) { el('staff').forEach(r => r.checked = false); show('staff', ''); } f.querySelectorAll('select').forEach(s => s.classList.toggle('ph', !s.value)); };
+    const open = () => { const c = catering(), k = company(), m = factory(); $('#cx').hidden = !m; if (!m) ['company', 'workers', 'start'].forEach(n => show(n, '')); box('event').hidden = !c; box('staff').hidden = !k; if (!c) { el('event').value = ''; show('event', ''); } if (!k) { el('staff').forEach(r => r.checked = false); show('staff', ''); } f.querySelectorAll('select').forEach(s => s.classList.toggle('ph', !s.value)); };
 
-    ['name', 'phone', 'email', 'msg'].forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n); }); el(n).addEventListener('input', () => { if (marked(n)) test(n); }); });
+    ['name', 'phone', 'email', 'company', 'workers', 'msg'].forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n); }); el(n).addEventListener('input', () => { if (marked(n)) test(n); }); });
     ['type', 'event'].forEach(n => el(n).addEventListener('change', () => { open(); test(n); }));
     el('staff').forEach(r => r.addEventListener('change', () => test('staff')));
     open();
+
+    /* ===== תאריך התחלה: יומן בעברית, זהה בכל מכשיר. במחשב נפתח מתחת לשדה, בטלפון במרכז המסך. ימים שעברו ושבת לא נבחרים ===== */
+    const cal = $('#cal'), days = cal.querySelector('.cal-d'), inS = el('start'), D = (y, m, d) => new Date(y, m, d), M = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'], WD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+    let at, from, till;   // היום שהסמן עליו, והטווח שאפשר לבחור
+    const picked = () => { const v = val('start').split('.').map(Number); return v.length === 3 ? D(v[2], v[1] - 1, v[0]) : null; };
+    const free = d => d >= from && d <= till && d.getDay() !== 6;
+    const near = (d, s) => { d = d < from ? from : d > till ? till : d; while (!free(d)) d = D(d.getFullYear(), d.getMonth(), d.getDate() + (d <= from ? 1 : d >= till ? -1 : s)); return d; };
+    const draw = focus => { const y = at.getFullYear(), m = at.getMonth(), sel = +picked();
+      cal.querySelector('.cal-h b').textContent = `${M[m]} ${y}`; cal.querySelector('[data-m="-1"]').disabled = D(y, m, 0) < from; cal.querySelector('[data-m="1"]').disabled = D(y, m + 1, 1) > till;
+      days.replaceChildren(...Array.from({ length: D(y, m + 1, 0).getDate() }, (_, i) => { const d = D(y, m, i + 1), b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.disabled = !free(d); b.tabIndex = +d === +at ? 0 : -1; b.setAttribute('aria-label', `יום ${WD[d.getDay()]}, ${i + 1} ב${M[m]} ${y}`); b.setAttribute('aria-pressed', String(+d === sel)); b.onclick = () => { inS.value = `${i + 1}.${m + 1}.${y}`; cal.close(); test('start'); }; if (!i) b.style.gridColumnStart = d.getDay() + 1; return b; }));
+      if (focus) days.children[at.getDate() - 1].focus({ preventScroll: focus === 1 }); };
+    const openCal = () => { const n = new Date(); from = D(n.getFullYear(), n.getMonth(), n.getDate() + 1); till = D(n.getFullYear() + 2, n.getMonth(), n.getDate()); at = near(picked() || from, 1); cal.removeAttribute('style'); draw(); cal.showModal();
+      if (innerWidth > 860) { const r = inS.getBoundingClientRect(), h = cal.offsetHeight, up = r.bottom + 8 + h > innerHeight && r.top - 8 - h > 0; cal.style.top = scrollY + (up ? r.top - 8 - h : r.bottom + 8) + 'px'; cal.style.left = Math.max(12, r.right - cal.offsetWidth) + 'px'; }
+      draw(2); };
+    const month = k => { const y = at.getFullYear(), m = at.getMonth() + k; at = near(D(y, m, Math.min(at.getDate(), D(y, m + 1, 0).getDate())), k); };
+    inS.addEventListener('click', openCal); inS.addEventListener('keydown', e => { if (['Enter', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); openCal(); } });
+    cal.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => { month(+b.dataset.m); draw(); }));
+    cal.querySelector('.cal-x').addEventListener('click', () => cal.close());
+    cal.addEventListener('click', e => { const r = cal.getBoundingClientRect(); if (e.clientX && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) cal.close(); });
+    days.addEventListener('keydown', e => { const s = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 7, ArrowUp: -7 }[e.key], p = { PageDown: 1, PageUp: -1 }[e.key]; if (!s && !p) return; e.preventDefault(); if (p) month(p); else at = near(D(at.getFullYear(), at.getMonth(), at.getDate() + s), Math.sign(s)); draw(1); });
+    addEventListener('resize', () => cal.open && innerWidth > 860 && cal.close());
+
     /* הלחיצה על שליחה לא מוציאה מהשדה, אחרת שגיאה שנפתחת מעל הכפתור מזיזה אותו והלחיצה מתפספסת */
     f.querySelector('[type=submit]').addEventListener('mousedown', e => e.preventDefault());
 
@@ -985,13 +1031,13 @@ body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
     f.addEventListener('submit', async e => { e.preventDefault();
       const bad = Object.keys(CHECK).filter(n => !test(n)); if (bad.length) { const t = el(bad[0]); (t instanceof RadioNodeList ? t[0] : t).focus({ preventScroll: true }); box(bad[0]).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (f.hasAttribute('data-draft')) return done();
-      const service = catering() ? 'קייטרינג: ' + val('event') : val('type'), size = company() ? val('staff') + ' עובדים' : '', b = f.querySelector('[type=submit]');
-      const lead = { name: val('name'), phone: pretty(mobile(val('phone'))), email: val('email'), service, size, notes: val('msg'), source: 'עמוד יצירת קשר', page: location.pathname };
+      const service = catering() ? 'קייטרינג: ' + val('event') : val('type'), size = factory() ? Number(heads()).toLocaleString('en') + ' עובדים' : company() ? val('staff') + ' עובדים' : '', b = f.querySelector('[type=submit]');
+      const lead = { name: val('name'), phone: pretty(mobile(val('phone'))), email: val('email'), service, company: factory() ? val('company') : '', size, start: factory() ? val('start') : '', notes: val('msg'), source: 'עמוד יצירת קשר', page: location.pathname };
       b.disabled = true; let ok = false;
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); ok = r.ok || r.status === 429; } catch {}
       b.disabled = false; if (ok) { if (window.fbq) fbq('track', 'Lead'); return done(); }
       /* השרת לא ענה: הפנייה עוברת לוואטסאפ עם כל הפרטים, כדי שלא תלך לאיבוד */
-      location.href = 'https://wa.me/972545437526?text=' + encodeURIComponent([`היי, אני ${lead.name}.`, 'סוג הפנייה: ' + service, size, 'נייד: ' + lead.phone, 'מייל: ' + lead.email, '', val('msg')].filter((x, i) => x || i === 5).join('\n')); });
+      location.href = 'https://wa.me/972545437526?text=' + encodeURIComponent([`היי, אני ${lead.name}.`, 'סוג הפנייה: ' + service, lead.company && 'שם המפעל: ' + lead.company, size, lead.start && 'תאריך התחלה: ' + lead.start, 'נייד: ' + lead.phone, 'מייל: ' + lead.email, '', val('msg')].filter((x, i) => x || i === 7).join('\n')); });
   })();
 
   /* חלונית נגישות */
