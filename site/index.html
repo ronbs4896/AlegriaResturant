@@ -72,7 +72,6 @@ legend{padding:0}
 .hi-badge-check{--i:url(/assets/icons/ui/badge-check.svg)}
 .hi-briefcase{--i:url(/assets/icons/ui/briefcase.svg)}
 .hi-calendar-check{--i:url(/assets/icons/ui/calendar-check.svg)}
-.hi-chat{--i:url(/assets/icons/ui/chat.svg)}
 .hi-check{--i:url(/assets/icons/ui/check.svg)}
 .hi-chevron-down{--i:url(/assets/icons/ui/chevron-down.svg)}
 .hi-chevron-right{--i:url(/assets/icons/ui/chevron-right.svg)}
@@ -446,7 +445,8 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .ft-k ul{list-style:none}
 .ft-k li{line-height:1.35}
 .ft-k li a{display:inline-block;padding-block:7px}
-.ft-k li a:hover,.ft-l a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft-k h3 a{display:inline-block;padding-block:11px;margin-block:-11px}
+.ft-k h3 a:hover,.ft-k li a:hover,.ft-l a:hover{text-decoration:underline;text-underline-offset:4px}
 .ft-b{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .ft-b > img{height:118px;width:auto}
 .ft-s{display:flex;gap:10px}
@@ -722,9 +722,9 @@ html:has(.evd[open]){overflow:hidden}
               <a class="mega-link" href="#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
               <a class="mega-link" href="/blog"><span class="ic"><i class="hi hi-article"></i></span><span><b>מאמרים</b><span>כדאי לקרוא לפני שבוחרים ספק</span></span></a>
             </div>
-            <a class="mega-feature" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">
+            <a class="mega-feature" href="/contact?for=factory">
               <img src="/assets/img/real/plate-chicken-black.webp" alt="" style="object-position:50% 78%">
-              <div><b>כמה עובדים יש אצלכם?</b><span class="btn btn--light btn--sm">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></span></div>
+              <div><b>כמה עובדים יש אצלכם?</b><span class="btn btn--light btn--sm">יצירת קשר</span></div>
             </a>
           </div>
         </div>
@@ -743,12 +743,11 @@ html:has(.evd[open]){overflow:hidden}
       <li><a class="nav-link" href="#friday">מכירת שישי</a></li>
       <li><a class="nav-link" href="/about">מי אנחנו</a></li>
       <li><a class="nav-link" href="/blog">מאמרים</a></li>
-      <li><a class="nav-link" href="/contact">צור קשר</a></li>
     </ul>
     <div class="head-actions">
       <a class="ibtn ibtn--line" href="tel:+972545437526" aria-label="התקשרו אלינו"><i class="hi hi-phone"></i></a>
       <a class="ibtn ibtn--line" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="וואטסאפ"><img src="/assets/icons/whatsapp.svg" alt=""></a>
-      <a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר</a>
+      <a class="btn btn--primary" href="/contact">יצירת קשר</a>
     </div>
     <div class="m-actions">
       <a class="ibtn ibtn--line" href="tel:+972545437526" aria-label="התקשרו אלינו"><i class="hi hi-phone"></i></a>
@@ -771,10 +770,9 @@ html:has(.evd[open]){overflow:hidden}
         <li><a class="dr-item" href="#friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
         <li><a class="dr-item" href="/about" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
-        <li><a class="dr-item" href="/contact" data-close><span class="ic"><i class="hi hi-chat"></i></span><span>צור קשר</span></a></li>
       </ul>
       <div class="dr-foot">
-        <a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a>
+        <a class="btn btn--primary" href="/contact">יצירת קשר</a>
         <div class="row">
           <a class="ibtn ibtn--line" href="tel:+972545437526" aria-label="טלפון"><i class="hi hi-phone"></i></a>
           <a class="ibtn ibtn--line" href="https://wa.me/972545437526" aria-label="וואטסאפ"><img src="/assets/icons/whatsapp.svg" alt=""></a>
@@ -812,7 +810,7 @@ html:has(.evd[open]){overflow:hidden}
   <div class="wrap hero-in">
     <h1 class="h1" id="h-hero"><span class="ln">ברוכים הבאים</span> <span class="ln"><span class="mark">לקייטרינג אלגריה</span></span></h1>
     <p class="lead">יותר מ-20 שנות ניסיון בהסעדה למפעלים ולחברות בינוניות וגדולות בפריסה ארצית, לצד מכירת שישי וקייטרינג לאירועים פרטיים.</p>
-    <div class="hero-cta"><a class="btn btn--light btn--lg" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a></div>
+    <div class="hero-cta"><a class="btn btn--light btn--lg" href="/contact">יצירת קשר</a></div>
   </div>
 </section>
 
@@ -836,14 +834,14 @@ html:has(.evd[open]){overflow:hidden}
       <div class="sp-m" aria-hidden="true"><svg viewBox="130 60 1520 3980"><path d="M1482 170H1512"/><path d="M1315 230H1340"/><path d="M1383 230H1510"/><path d="M1296 290H1542"/><path d="M1289 350H1558"/><path d="M1020 410H1112"/><path d="M1261 410H1575"/><path d="M930 470H1580"/><path d="M917 530H1595"/><path d="M920 590H1585"/><path d="M898 650H1569"/><path d="M807 710H1532"/><path d="M802 770H1467"/><path d="M790 830H1360"/><path d="M781 890H1335"/><path d="M769 950H1331"/><path d="M757 1010H1342"/><path d="M744 1070H1329"/><path d="M732 1130H1323"/><path d="M720 1190H1334"/><path d="M703 1250H1337"/><path d="M685 1310H1330"/><path d="M666 1370H1320"/><path d="M644 1430H1302"/><path d="M625 1490H1302"/><path d="M605 1550H1316"/><path d="M575 1610H1308"/><path d="M548 1670H1314"/><path d="M521 1730H1324"/><path d="M486 1790H1292"/><path d="M451 1850H1266"/><path d="M413 1910H1252"/><path d="M372 1970H1246"/><path d="M318 2030H1243"/><path d="M262 2090H1240"/><path d="M210 2150H1218"/><path d="M184 2210H1205"/><path d="M206 2270H1195"/><path d="M225 2330H1219"/><path d="M244 2390H1227"/><path d="M263 2450H1200"/><path d="M283 2510H1181"/><path d="M305 2570H1156"/><path d="M328 2630H1126"/><path d="M350 2690H1114"/><path d="M373 2750H1085"/><path d="M395 2810H1063"/><path d="M415 2870H1035"/><path d="M427 2930H1014"/><path d="M438 2990H996"/><path d="M452 3050H979"/><path d="M467 3110H980"/><path d="M516 3170H981"/><path d="M537 3230H967"/><path d="M557 3290H962"/><path d="M578 3350H976"/><path d="M598 3410H962"/><path d="M619 3470H927"/><path d="M629 3530H911"/><path d="M643 3590H899"/><path d="M664 3650H896"/><path d="M686 3710H875"/><path d="M704 3770H854"/><path d="M718 3830H845"/><path d="M724 3890H826"/><path d="M728 3950H812"/></svg><ul class="sp-p"><li style="--x:38.58%;--y:37.59%"></li><li style="--x:28.08%;--y:41.26%"></li><li style="--x:23.14%;--y:44.59%"></li><li style="--x:34.71%;--y:45.99%"></li><li style="--x:24.94%;--y:48.08%"></li><li style="--x:35.90%;--y:55.13%"></li></ul></div>
       <ul class="sp-n sp-l"><li data-c="1">אשדוד</li><li data-c="2">אשקלון</li><li data-c="4">שדרות</li></ul>
     </div>
-    <div class="sp-a" data-reveal><b>המפעל שלכם בעיר אחרת?</b><a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%9C%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95.%20%D7%94%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A0%D7%9E%D7%A6%D7%90%20%D7%91" target="_blank" rel="noopener">צרו קשר לפרטים נוספים<img src="/assets/icons/whatsapp.svg" alt=""></a></div>
+    <div class="sp-a" data-reveal><b>המפעל שלכם בעיר אחרת?</b><a class="btn btn--primary" href="/contact?for=factory">צרו קשר לפרטים נוספים</a></div>
   </div>
 </section>
 
 <section class="sec" id="events" aria-labelledby="h-events">
   <div class="wrap">
     <div class="hd" data-reveal><div><h2 class="h2" id="h-events">אתם חוגגים ואנחנו מבשלים</h2><p class="lead">מבשלים בקריית גת ומביאים למקום, חם ובזמן.</p></div>
-      <a class="btn btn--secondary btn--sm" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%90%D7%99%D7%A8%D7%95%D7%A2." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a></div>
+      <a class="btn btn--secondary btn--sm" href="/contact?for=event">יצירת קשר</a></div>
     <ul class="iv" data-stagger><li><a href="/contact" role="button" aria-haspopup="dialog" data-ev="אירועי חברה"><span><i class="hi hi-briefcase" aria-hidden="true"></i><h3>אירועי חברה</h3><p>ערב צוות או הרמת כוסית לחג.</p><b>לפרטים</b></span></a></li><li><a href="/contact" role="button" aria-haspopup="dialog" data-ev="שבת חתן"><span><i class="hi hi-wine" aria-hidden="true"></i><h3>שבת חתן</h3><p>קידוש וסעודה, בבית הכנסת או באולם.</p><b>לפרטים</b></span></a></li><li><a href="/contact" role="button" aria-haspopup="dialog" data-ev="אזכרה"><span><i class="hi hi-flower" aria-hidden="true"></i><h3>אזכרה</h3><p>סעודה מכובדת שמגיעה בזמן.</p><b>לפרטים</b></span></a></li><li><a href="/contact" role="button" aria-haspopup="dialog" data-ev="ימי הולדת"><span><i class="hi hi-party" aria-hidden="true"></i><h3>ימי הולדת</h3><p>בבית, בגינה או באולם.</p><b>לפרטים</b></span></a></li></ul>
     <div class="mid"><a class="btn btn--primary" href="/contact" role="button" aria-haspopup="dialog" data-ev="אירוע אחר">אירוע אחר</a></div>
     <dialog class="evd" id="evd" aria-labelledby="h-evd" data-lenis-prevent>
@@ -923,13 +921,13 @@ html:has(.evd[open]){overflow:hidden}
 <footer class="footer" id="contact">
   <div class="ft-q">
     <img src="/assets/img/real/salads-top.webp" alt="" loading="lazy">
-    <div class="wrap" data-reveal><h2>רוצים לראות איך זה יעבוד אצלכם במפעל?</h2><a class="btn btn--light" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">יצירת קשר<img src="/assets/icons/whatsapp.svg" alt=""></a></div>
+    <div class="wrap" data-reveal><h2>רוצים לראות איך זה יעבוד אצלכם במפעל?</h2><a class="btn btn--light" href="/contact?for=factory">יצירת קשר</a></div>
   </div>
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="#areas">אזורי השירות</a></li><li><a href="#friday">מכירת שישי</a></li><li><a href="#events">אירועי חברה</a></li><li><a href="#events">שבת חתן</a></li><li><a href="#events">אזכרה</a></li><li><a href="#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li></ul></div>
-      <div class="ft-c"><h3>יצירת קשר</h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
+      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="#areas">אזורי השירות</a></li><li><a href="#friday">מכירת שישי</a></li><li><a href="#events">אירועי חברה</a></li><li><a href="#events">שבת חתן</a></li><li><a href="#events">אזכרה</a></li><li><a href="#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul></div>
+      <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
     <div class="ft-l">
