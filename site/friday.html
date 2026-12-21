@@ -401,6 +401,7 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .qs summary i::after{transform:rotate(90deg)}
 .qs [open] summary i::after{transform:rotate(0)}
 .qs details p{line-height:1.55;padding:0 22px 20px;max-width:44em}
+.qs-m{margin-top:18px}
 
 /* ===== מאמרים: רשימה כמו תוכן עניינים (מאמרים 1, 20.12) ===== */
 .ar{list-style:none;border-top:1px solid var(--ink)}
@@ -484,6 +485,7 @@ body{padding-bottom:var(--ck-h,0px)}
 .cr b{white-space:nowrap}
 .rbs{width:166px;height:auto;flex:none;overflow:visible;fill:#040635}
 body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
+body.a11y-still *::before,body.a11y-still *::after{animation:none!important;transition:none!important}   /* כוכבית לא תופסת אותם: ההילה של הוואטסאפ המשיכה להבהב */
 .cr.go .rbs-r{animation:rbs-r .7s var(--ease) both}
 .cr.go .rbs-b{animation:rbs-b .7s .15s var(--ease) both}
 .cr.go .rbs-s{animation:rbs-s .7s .3s var(--ease) both}
@@ -569,6 +571,7 @@ html:has(.evd[open]){overflow:hidden}
   .iv{grid-template-columns:1fr 1fr}
   .qs{grid-template-columns:1fr}
   .qs-i{order:0;aspect-ratio:16/9}
+  .qs-m{display:flex;justify-content:center}
   .qs-i img{object-position:50% 82%}
   .ft-k{grid-template-columns:1fr 1fr}
 }
@@ -795,7 +798,7 @@ html:has(.evd[open]){overflow:hidden}
               <a class="mega-link" href="/about"><span class="ic"><i class="hi hi-users"></i></span><span><b>מי אנחנו</b><span>הצוות מאחורי קייטרינג אלגריה</span></span></a>
             </div>
             <div class="mega-col">
-              <a class="mega-link" href="/#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
+              <a class="mega-link" href="/faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
               <a class="mega-link" href="/blog"><span class="ic"><i class="hi hi-article"></i></span><span><b>מאמרים</b><span>כדאי לקרוא לפני שבוחרים ספק</span></span></a>
             </div>
             <a class="mega-feature" href="/contact?for=factory">
@@ -863,7 +866,7 @@ html:has(.evd[open]){overflow:hidden}
         <li><a class="dr-item" href="/factories" data-close><span class="ic"><i class="hi hi-factory"></i></span><span>איך זה עובד<small>תפריט לדוגמה, בחירה מהטלפון</small></span></a></li>
                 
         <li><a class="dr-item" href="/#areas" data-close><span class="ic"><i class="hi hi-map"></i></span><span>אזורי השירות</span></a></li>
-        <li><a class="dr-item" href="/#faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
+        <li><a class="dr-item" href="/faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
       </ul>
     </div>
     <div class="dr-panel" data-panel="events" data-pos="next">
@@ -897,7 +900,7 @@ html:has(.evd[open]){overflow:hidden}
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/friday" aria-current="page">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li></ul></div>
+      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/friday" aria-current="page">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/faq">שאלות נפוצות</a></li></ul></div>
       <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>

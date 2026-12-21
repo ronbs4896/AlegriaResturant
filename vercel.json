@@ -37,11 +37,6 @@
       "permanent": false
     },
     {
-      "source": "/faq",
-      "destination": "/#faq",
-      "permanent": false
-    },
-    {
       "source": "/menu",
       "destination": "/friday",
       "permanent": false
