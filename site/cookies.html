@@ -476,7 +476,6 @@ body{padding-bottom:var(--ck-h,0px)}
 .ft-l nav{flex-wrap:wrap;gap:2px 24px}
 .ft-l nav a,.ft-l nav button{padding-block:9px;font-weight:700}
 .ft-l nav button:hover{text-decoration:underline;text-underline-offset:4px}
-.ft-x a{text-decoration:underline;text-underline-offset:4px;padding:0}
 
 /* ===== מי בנה את האתר: פס לבן בתחתית, והקובייה מתחברת פעם אחת כשמגיעים אליה (הבעלים, 21.12) ===== */
 .ft-l{padding-bottom:26px}
@@ -780,13 +779,13 @@ html:has(.evd[open]){overflow:hidden}
         </div>
       </li>
       <li>
-        <a class="nav-link" href="/#events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="אירועים">
           <div class="mega-in mega-events">
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/corporate-event.webp" alt=""></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/shabbat-chatan.webp" alt=""></div><div><b>שבת חתן</b><span>קידוש וסעודה</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/gen/azkara.webp" alt=""></div><div><b>אזכרה</b><span>סעודה צנועה ומכובדת</span></div></a>
-            <a class="mega-ev" href="/#events"><div class="im"><img src="/assets/img/real/sandwich-spread.webp" alt=""></div><div><b>ימי הולדת</b><span>בבית, בגינה או באולם</span></div></a>
+            <a class="mega-ev" href="/events#company"><div class="im"><img src="/assets/img/gen/corporate-event.webp" alt=""></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
+            <a class="mega-ev" href="/events#shabbat"><div class="im"><img src="/assets/img/gen/shabbat-chatan.webp" alt=""></div><div><b>שבת חתן</b><span>קידוש וסעודה</span></div></a>
+            <a class="mega-ev" href="/events#azkara"><div class="im"><img src="/assets/img/gen/azkara.webp" alt=""></div><div><b>אזכרה</b><span>סעודה צנועה ומכובדת</span></div></a>
+            <a class="mega-ev" href="/events#birthday"><div class="im"><img src="/assets/img/real/sandwich-spread.webp" alt=""></div><div><b>ימי הולדת</b><span>בבית, בגינה או באולם</span></div></a>
           </div>
         </div>
       </li>
@@ -844,10 +843,10 @@ html:has(.evd[open]){overflow:hidden}
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">אירועים</h3>
       <ul class="dr-list">
-        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-briefcase"></i></span><span>אירועי חברה</span></a></li>
-        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-wine"></i></span><span>שבת חתן</span></a></li>
-        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-flower"></i></span><span>אזכרה</span></a></li>
-        <li><a class="dr-item" href="/#events" data-close><span class="ic"><i class="hi hi-party"></i></span><span>ימי הולדת</span></a></li>
+        <li><a class="dr-item" href="/events#company" data-close><span class="ic"><i class="hi hi-briefcase"></i></span><span>אירועי חברה</span></a></li>
+        <li><a class="dr-item" href="/events#shabbat" data-close><span class="ic"><i class="hi hi-wine"></i></span><span>שבת חתן</span></a></li>
+        <li><a class="dr-item" href="/events#azkara" data-close><span class="ic"><i class="hi hi-flower"></i></span><span>אזכרה</span></a></li>
+        <li><a class="dr-item" href="/events#birthday" data-close><span class="ic"><i class="hi hi-party"></i></span><span>ימי הולדת</span></a></li>
       </ul>
     </div>
   </div>
@@ -877,13 +876,12 @@ html:has(.evd[open]){overflow:hidden}
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li><li><a href="/#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li></ul></div>
+      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li></ul></div>
       <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
     <div class="ft-l">
       <nav aria-label="מידע משפטי"><a href="/terms">תקנון</a><a href="/privacy">פרטיות</a><a href="/cookies" aria-current="page">עוגיות</a><a href="/accessibility">הצהרת נגישות</a><a href="/cancellation">ביטולים והחזרים</a><a href="/allergens">אלרגנים וכשרות</a><button type="button" data-consent-open>הגדרות עוגיות</button></nav>
-      <p class="ft-x"><b>ביטול עסקה:</b> בטלפון <bdi dir="ltr">054-543-7526</bdi>, במייל <a href="mailto:oshritbs1970@gmail.com"><bdi dir="ltr">oshritbs1970@gmail.com</bdi></a>, או בדואר רשום ובמסירה אישית ברחוב הזית 118, קריית גת. בהודעה יש לציין שם מלא ומספר זהות.</p>
       <p>© 2026 קייטרינג אלגריה · כל הזכויות שמורות <span class="draft-note"></span></p>
     </div>
   </div>
