@@ -1,0 +1,137 @@
+// ============================================================
+//  בניית אתר התדמית: site/ (העמודים המוכנים) + content/blog (המאמרים) -> dist/
+//  העמודים ב-site/ מגיעים מתיקיית העיצוב, דרך כלים/בנייה/live.py. לא עורכים אותם כאן.
+//  מאמר חדש = קובץ .md/.mdx ב-content/blog. הוא מקבל עמוד, כרטיס בדף הבית וב-/blog, ושורה ב-sitemap.
+//  תוכן המאמר מטופל כנתונים בלבד (react-markdown בורח מ-HTML), ולכן מאמר לא יכול להריץ קוד.
+// ============================================================
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, cpSync, rmSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { transformSync } from 'esbuild'
+import { parseFrontmatter } from '../src/lib/frontmatter.js'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const SITE = join(ROOT, 'site'), DIST = join(ROOT, 'dist'), BLOG = join(ROOT, 'content', 'blog')
+const URL_ = 'https://www.alegriacatering.co.il', NAME = 'קייטרינג אלגריה', DEFAULT_COVER = '/assets/img/real/salads-table.webp'
+const read = (f) => readFileSync(join(SITE, f), 'utf8')
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// בפונט של האתר למקף העברי אין רוחב, ולכן הוא מוחלף במקף רגיל
+const heb = (s) => String(s || '').replace(/\u05be/g, '-')
+const put = (f, s) => { const p = join(DIST, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s) }
+// החלפה בלי משמעות מיוחדת לסימן $
+const fill = (t, o) => Object.entries(o).reduce((s, [k, v]) => { if (!s.includes(`{{${k}}}`)) throw new Error(`חסר {{${k}}} בתבנית`); return s.split(`{{${k}}}`).join(v) }, t)
+
+// הסקריפטים והעיצוב בעמוד מכווצים, בלי ההערות הפנימיות
+const shrink = (html) => html
+  .replace(/<script>([\s\S]*?)<\/script>/g, (_, js) => `<script>${transformSync(js, { loader: 'js', minify: true, charset: 'utf8', target: 'es2021' }).code.trim().replace(/<\/script/gi, '<\\/script')}</script>`)
+  .replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => `<style>${css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim()}</style>`)
+
+rmSync(DIST, { recursive: true, force: true })
+mkdirSync(DIST, { recursive: true })
+cpSync(join(SITE, 'assets'), join(DIST, 'assets'), { recursive: true })
+if (existsSync(join(ROOT, 'public', 'images'))) cpSync(join(ROOT, 'public', 'images'), join(DIST, 'images'), { recursive: true }) // כתובות של תמונות שכבר בשימוש
+for (const f of readdirSync(SITE)) if (/\.(ico|png|webmanifest)$/.test(f)) cpSync(join(SITE, f), join(DIST, f))
+
+// ---------- המאמרים ----------
+const posts = readdirSync(BLOG).filter((f) => /\.mdx?$/.test(f)).map((f) => {
+  const { data, body } = parseFrontmatter(readFileSync(join(BLOG, f), 'utf8'))
+  return { ...data, body, slug: data.slug || f.replace(/\.mdx?$/, '') }
+}).filter((p) => !p.draft && p.title && /^[a-z0-9-]+$/.test(p.slug)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+
+// תמונות מאמר משרת אחר יורדות לאתר בזמן הבנייה: הדפדפן של הגולש לא פונה לשרת חיצוני (כך כתוב במדיניות הפרטיות)
+const images = new Map()
+async function local(src) {
+  if (!src || !/^https?:/.test(src)) return src && existsSync(join(DIST, src)) ? src : null
+  if (images.has(src)) return images.get(src)
+  const id = src.split('/').pop().replace(/\W/g, '')
+  let out = null
+  if (existsSync(join(DIST, 'assets/blog', `${id}.webp`))) out = `/assets/blog/${id}.webp`
+  else try {
+    const r = await fetch(src, { signal: AbortSignal.timeout(20000) })
+    const ext = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/avif': 'avif' }[(r.headers.get('content-type') || '').split(';')[0]]
+    if (r.ok && ext) { put(`assets/blog/${id}.${ext}`, Buffer.from(await r.arrayBuffer())); out = `/assets/blog/${id}.${ext}` }
+  } catch {}
+  if (!out) console.warn('תמונה לא ירדה, והיא לא תופיע:', src)
+  images.set(src, out)
+  return out
+}
+
+// הכרטיסים שבדף הבית נערכו ידנית. מאמר חדש מקבל כרטיס מהנתונים שלו
+const home = read('index.html')
+const curated = new Map([...home.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">[\s\S]*?<\/li>/g)].map((m) => [m[1], m[0]]))
+const day = (d) => String(d || '').split('-').reverse().map(Number).join('.')
+for (const p of posts) {
+  const c = curated.get(p.slug)
+  p.title = heb(p.title); p.desc = heb(p.description || p.excerpt)
+  p.cover = c ? c.match(/src="([^"]+)"/)[1] : (await local(p.cover)) || DEFAULT_COVER
+  p.pos = c ? c.match(/style="([^"]+)"/)?.[1] || '' : ''
+  p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
+}
+const fresh = posts.filter((p) => !curated.has(p.slug)).map((p) => p.card).join('')
+const missing = [...curated.keys()].filter((s) => !posts.some((p) => p.slug === s))
+if (missing.length) throw new Error('כרטיס בדף הבית בלי מאמר: ' + missing)
+
+const head = ({ path, title, desc, image, type = 'website', ld = [], noindex }) => `<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${URL_}${path}">`}
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${URL_}${path}">
+<meta property="og:image" content="${URL_}${image || '/assets/brand/og.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="he_IL">
+${ld.map((j) => `<script type="application/ld+json">${j.replace(/</g, '\\u003c')}</script>`).join('\n')}`
+
+const crumbs = (...c) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[NAME, '/'], ...c].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_ + p })) })
+const text = (n) => (typeof n === 'string' ? n : Array.isArray(n) ? n.map(text).join('') : n?.props ? text(n.props.children) : '')
+const tpl = { article: read('templates/article.html'), blog: read('templates/blog.html'), nf: read('templates/404.html') }
+
+for (const p of posts) {
+  const toc = [], inBody = new Map()
+  for (const m of p.body.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)/g)) inBody.set(m[1], await local(m[1]))
+  const h = React.createElement
+  const body = heb(renderToStaticMarkup(h(ReactMarkdown, {
+    remarkPlugins: [remarkGfm],
+    components: {
+      h1: ({ children }) => h('h2', null, children),
+      h2: ({ children }) => { const id = `s${toc.length + 1}`; toc.push([id, text(children)]); return h('h2', { id }, children) },
+      img: ({ src, alt }) => { const u = /^https?:/.test(src) ? inBody.get(src) : src; return u ? h('img', { src: u, alt: alt || '', loading: 'lazy' }) : null },
+      table: ({ children }) => h('div', { className: 'tw' }, h('table', null, children)),
+      a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
+    },
+  }, p.body)))
+  const minutes = Math.max(1, Math.round(p.body.split(/\s+/).length / 200))
+  const own = typeof p.jsonLd === 'string' && p.jsonLd.trim() ? p.jsonLd : JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, author: { '@type': 'Person', name: p.author || NAME }, publisher: { '@type': 'Organization', name: NAME }, image: URL_ + p.cover })
+  put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
+    head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
+    title: esc(p.title), desc: esc(p.desc),
+    meta: `${esc(p.author || NAME)} · ${day(p.date)} · ${minutes === 1 ? 'דקת קריאה' : `${minutes} דקות קריאה`}`,
+    toc: toc.map(([id, t], i) => `<li><a href="#${id}"><span class="n">${i + 1}.</span><span>${esc(heb(t))}</span></a></li>`).join(''),
+    body: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>${body}`,
+    more: posts.filter((o) => o !== p).slice(0, 5).map((o) => `<li><a href="/blog/${o.slug}">${esc(o.title)}</a></li>`).join(''),
+  })))
+}
+const blogDesc = 'מדריכים של קייטרינג אלגריה: בחירת ספק הסעדה למפעל, כמויות אוכל לאירוע ואוכל לשבת.'
+put('blog.html', shrink(fill(tpl.blog, { head: head({ path: '/blog', title: `מאמרים - ${NAME}`, desc: blogDesc, ld: [crumbs(['מאמרים', '/blog'])] }), cards: posts.map((p) => p.card).join('') })))
+put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד לא נמצא - ${NAME}`, desc: '', noindex: true }) })))
+
+// ---------- שאר העמודים ----------
+const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'))
+for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/<ul class="ar"[^>]*>/, (m) => m + fresh) : read(f)))
+
+const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.date])]
+put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
+// books/ היא מערכת פנימית שמוגשת דרך rewrite ב-vercel.json
+put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /books\n\nSitemap: ${URL_}/sitemap.xml\n`)
+console.log(`האתר נבנה: ${pages.length} עמודים, ${posts.length} מאמרים (${posts.length - curated.size} חדשים)`)
