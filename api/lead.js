@@ -24,7 +24,7 @@ function phoneToIntl(p = '') {
 export function buildLeadEmail(data = {}) {
   const {
     name = '', phone = '', service = '', size = '',
-    when = '', city = '', notes = '', source = '',
+    when = '', city = '', notes = '', source = '', email = '',
   } = data
 
   const sourceLabel = (source && String(source).trim()) || 'טופס באתר'
@@ -33,6 +33,7 @@ export function buildLeadEmail(data = {}) {
 
   // רק שדות שמולאו (שם וטלפון מופיעים בבלוק העליון, לא בטבלה)
   const rows = [
+    ['מייל', email],
     ['סוג פנייה', service],
     ['כמות משוערת', size],
     ['מסגרת זמן', when],
@@ -65,7 +66,7 @@ export function buildLeadEmail(data = {}) {
         ${rows
           .map(
             ([k, v]) =>
-              `<tr><td style="padding:11px 14px;background:#F7F2EA;color:#6B625C;font-weight:bold;border:1px solid #eadfce;white-space:nowrap;width:120px">${k}</td><td style="padding:11px 14px;color:#2A2624;border:1px solid #eadfce">${escapeHtml(v)}</td></tr>`
+              `<tr><td style="padding:11px 14px;background:#F7F2EA;color:#6B625C;font-weight:bold;border:1px solid #eadfce;white-space:nowrap;width:120px">${k}</td><td style="padding:11px 14px;color:#2A2624;border:1px solid #eadfce;white-space:pre-line">${escapeHtml(v)}</td></tr>`
           )
           .join('')}
       </table>

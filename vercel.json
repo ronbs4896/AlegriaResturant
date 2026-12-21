@@ -1,7 +1,72 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/factories",
+      "destination": "/#areas",
+      "permanent": false
+    },
+    {
+      "source": "/friday",
+      "destination": "/#friday",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services/event-catering",
+      "destination": "/#events",
+      "permanent": false
+    },
+    {
+      "source": "/services/friday-meals",
+      "destination": "/#friday",
+      "permanent": false
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/#areas",
+      "permanent": false
+    },
+    {
+      "source": "/gallery",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/#reviews",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#team",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": false
+    },
+    {
+      "source": "/menu",
+      "destination": "/#friday",
+      "permanent": false
+    },
+    {
+      "source": "/business-catering-south",
+      "destination": "/blog/business-catering-south-israel",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/books",
@@ -10,21 +75,26 @@
     {
       "source": "/books/:path*",
       "destination": "https://alegria-books.vercel.app/books/:path*"
-    },
-    { "source": "/((?!api/)(?!.*\\.).*)", "destination": "/index.html" }
+    }
   ],
   "headers": [
     {
-      "source": "/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
-      "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "source": "/(assets/(?:img|brand|icons|js|blog)|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ]
 }
