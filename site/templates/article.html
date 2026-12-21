@@ -467,6 +467,22 @@ body{padding-bottom:var(--ck-h,0px)}
 .ft-l nav button:hover{text-decoration:underline;text-underline-offset:4px}
 .ft-x a{text-decoration:underline;text-underline-offset:4px;padding:0}
 
+/* ===== מי בנה את האתר: פס לבן בתחתית, והקובייה מתחברת פעם אחת כשמגיעים אליה (הבעלים, 21.12) ===== */
+.ft-l{padding-bottom:26px}
+.cr{display:flex;align-items:center;justify-content:center;gap:12px 26px;background:#fff;color:var(--ink);padding:20px 96px;font-size:17px;line-height:1.5}
+.cr b{white-space:nowrap}
+.rbs{width:166px;height:auto;flex:none;overflow:visible;fill:#040635}
+body:not(.a11y-still) .cr.wait .rbs path{opacity:0}
+.cr.go .rbs-r{animation:rbs-r .7s var(--ease) both}
+.cr.go .rbs-b{animation:rbs-b .7s .15s var(--ease) both}
+.cr.go .rbs-s{animation:rbs-s .7s .3s var(--ease) both}
+.cr.go .rbs-n{animation:rbs-n .7s .8s var(--ease) both}
+.cr.go .rbs-t{animation:rbs-n .7s 1s var(--ease) both}
+@keyframes rbs-r{from{opacity:0;transform:translateY(-96px)}}
+@keyframes rbs-b{from{opacity:0;transform:translate(-84px,48px)}}
+@keyframes rbs-s{from{opacity:0;transform:translate(84px,48px)}}
+@keyframes rbs-n{from{opacity:0;transform:translateX(44px)}}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -577,7 +593,7 @@ body{padding-bottom:var(--ck-h,0px)}
   .ft-s{gap:6px}
   .ft-s a{width:44px;height:44px}
   .ft-c{grid-column:1/-1}
-  .ft-l{flex-direction:column;align-items:flex-start;padding-bottom:74px}
+  .ft-l{flex-direction:column;align-items:flex-start;padding-bottom:22px}
   .float-wa{width:42px;height:42px;right:12px;bottom:12px;box-shadow:0 8px 18px -8px rgba(18,140,74,.7)}
   .float-wa img{width:23px;height:23px}
   .float-wa::before{animation:none}
@@ -596,6 +612,11 @@ body{padding-bottom:var(--ck-h,0px)}
   .ck .btn{min-width:0}
   .ft-l nav{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 34px}
   .ft-l nav a,.ft-l nav button{padding-block:11px;text-align:right}
+}
+
+@media (max-width:900px){
+  .cr{flex-direction:column;text-align:center;padding:22px var(--gut) calc(20px + env(safe-area-inset-bottom));font-size:16px}
+  .cr .rbs{width:150px}
 }
 /* ===== עמודי המדיניות (21.12): כותרת, תקציר, תוכן עניינים וסעיפים ממוספרים. שום דבר מעל 44 ===== */
 .lg{padding:clamp(28px,4vw,64px) var(--gut) clamp(48px,6vw,90px);outline:0}
@@ -835,6 +856,10 @@ body{padding-bottom:var(--ck-h,0px)}
       <p>© 2026 קייטרינג אלגריה · כל הזכויות שמורות <span class="draft-note"></span></p>
     </div>
   </div>
+  <div class="cr">
+    <p>האתר נוצר על ידי <b>אר-בי-אס דיגיטל יזמות והשקעות בע״מ</b></p>
+    <svg class="rbs" viewBox="230 405 542 190" role="img" aria-label="הלוגו של רון בן שושן"><defs><linearGradient id="rbs-g" gradientUnits="userSpaceOnUse" x1="612.5" y1="0" x2="765.5" y2="0"><stop stop-color="#384AE0"/><stop offset=".5" stop-color="#1B91E0"/><stop offset="1" stop-color="#01C9D0"/></linearGradient></defs><path class="rbs-r" fill="url(#rbs-g)" d="M651.97 451.7L690.07 429.66L698.35 434.51L660.18 456.58ZM765.51 451.14L745.61 439.84L719.93 454.89L711.36 449.88L738.44 434.18L689.68 407.01L612.48 451.26L612.81 451.45L612.58 451.59L689.02 496.79L708.99 485.62L679.69 468.19L691.71 461.24L719.66 477.6Z"/><path class="rbs-b" d="M666 558.47L627.61 535.56L627.61 525.02L666 547.93ZM627.61 501.94L627.61 492.2L666 515.12L666 524.86ZM607.8 457.81L607.8 546.86L685.81 592.99L685.81 503.63Z"/><path class="rbs-s" d="M711.82 524.03L711.82 513.95L769.8 479.98L769.67 457.09L692 502.39L692.04 558.58L749.89 524.68L749.89 535.31L691.9 569.28L692.04 592.16L769.7 546.87L769.7 490.32Z"/><path class="rbs-n" d="M250.63 515.99L233.32 515.99L233.32 455.52L250.63 455.52ZM291.88 479.5L277.14 479.5L277.14 455.52L291.88 455.52ZM313 501.53L256.03 501.53L256.03 455.52L271.99 455.52L271.99 484.99L297.19 484.99L297.19 455.52L313 455.52ZM335.71 501.53L318.4 501.53L318.4 455.52L335.71 455.52ZM376.96 479.5L362.22 479.5L362.22 455.52L376.96 455.52ZM398.08 501.53L341.11 501.53L341.11 455.52L357.07 455.52L357.07 484.99L382.27 484.99L382.27 455.52L398.08 455.52ZM435.14 515.99L417.82 515.99L417.82 455.52L435.14 455.52ZM479.79 501.53L440.05 501.53L440.05 484.89L458.1 484.89L458.1 472.05L440.44 472.05L440.44 455.52L475.41 455.52L475.41 484.89L479.79 484.89ZM516.03 515.99L498.72 515.99L498.72 455.52L516.03 455.52ZM538.75 501.53L521.43 501.53L521.43 455.52L538.75 455.52ZM579.07 501.53L561.76 501.53L561.76 472.05L543.13 472.05L543.13 455.52L579.07 455.52Z"/><path class="rbs-t" d="M246.74 535.28C246.74 537.15 246.25 538.68 245.27 539.88C244.21 541.14 242.74 541.77 240.85 541.77L236.57 541.77L236.57 556.08L232.92 556.08L232.92 530.35L236.57 530.35L236.57 538.69L240.52 538.69C242.24 538.69 243.1 537.67 243.1 535.61L243.1 530.35L246.74 530.35ZM260.52 548.3L256.86 548.3L256.86 530.35L260.52 530.35ZM286.16 540.47C286.16 543 285.5 544.95 284.19 546.3C282.86 547.63 281.08 548.3 278.84 548.3L269.83 548.3L269.83 544.74L274.31 544.74L270.22 530.35L274.11 530.35L277.88 544.77L278.73 544.77C279.74 544.77 280.61 544.39 281.34 543.63C282.07 542.86 282.44 541.94 282.44 540.88L282.44 530.3L286.16 530.3ZM300.14 540.47L296.49 540.47L296.49 530.35L300.14 530.35ZM313.91 540.47L310.25 540.47L310.25 530.35L313.91 530.35ZM345.81 536.39C345.81 537.63 345.38 538.69 344.53 539.55C343.66 540.38 342.64 540.8 341.47 540.8C340.22 540.8 339.17 540.38 338.32 539.55C337.46 538.69 337.03 537.63 337.03 536.39C337.03 535.15 337.45 534.12 338.29 533.28C339.15 532.44 340.2 532.02 341.47 532.02C342.68 532.02 343.71 532.44 344.54 533.28C345.39 534.12 345.81 535.15 345.81 536.39ZM372.5 540.47L368.84 540.47L368.84 530.35L372.5 530.35ZM386.45 548.3L382.79 548.3L382.79 530.35L386.45 530.35ZM400.6 548.3L396.94 548.3L396.94 530.35L400.6 530.35ZM414.56 540.47L410.91 540.47L410.91 530.35L414.56 530.35ZM436.39 541.74C436.39 543.87 435.82 545.56 434.69 546.78C433.55 548.03 431.96 548.64 429.9 548.64C429.12 548.64 428.5 548.53 428.05 548.3L428.05 544.74C428.58 544.99 429.13 545.11 429.72 545.11C430.51 545.11 431.21 544.8 431.83 544.17C432.43 543.56 432.73 542.81 432.73 541.92L432.73 534.06L423.48 534.06L423.48 524.47L427.15 524.47L427.15 530.35L436.39 530.35ZM468.24 536.39C468.24 537.63 467.81 538.69 466.96 539.55C466.09 540.38 465.07 540.8 463.89 540.8C462.64 540.8 461.6 540.38 460.75 539.55C459.89 538.69 459.46 537.63 459.46 536.39C459.46 535.15 459.88 534.12 460.72 533.28C461.57 532.44 462.63 532.02 463.89 532.02C465.11 532.02 466.14 532.44 466.97 533.28C467.82 534.12 468.24 535.15 468.24 536.39ZM507.47 541.74C507.47 543.87 506.9 545.56 505.77 546.78C504.62 548.03 503.03 548.64 500.99 548.64C500.19 548.64 499.57 548.53 499.1 548.3L499.1 544.74C499.63 544.99 500.19 545.11 500.78 545.11C501.59 545.11 502.29 544.8 502.89 544.17C503.51 543.56 503.82 542.81 503.82 541.92L503.82 534.06L491.46 534.06L491.46 530.35L507.47 530.35ZM495.27 556.08L491.6 556.08L491.6 538.42L495.27 538.42ZM521.43 548.3L517.78 548.3L517.78 530.35L521.43 530.35ZM535.59 548.3L531.93 548.3L531.93 530.35L535.59 530.35ZM549.55 540.47L545.89 540.47L545.89 530.35L549.55 530.35ZM571.61 542.19L568.08 542.19L568.08 530.35L571.61 530.35ZM579.86 541.11C579.86 545.9 577.63 548.3 573.17 548.3L559.92 548.3L559.92 530.35L563.52 530.35L563.52 544.85L572.91 544.85C575.1 544.85 576.2 543.61 576.2 541.14L576.2 530.35L579.86 530.35Z"/></svg>
+  </div>
 </footer>
 
 <a class="float-wa" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><img src="/assets/icons/whatsapp-white.svg" alt=""></a>
@@ -943,6 +968,19 @@ body{padding-bottom:var(--ck-h,0px)}
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]'); if (a && window.fbq) fbq('track', 'Contact', { method: a.protocol === 'tel:' ? 'phone' : 'whatsapp' }); });
   if (consent === 'yes') loadPixel();
   else if (!consent && !/[?&]still\b/.test(location.search)) openCk();
+
+  /* הלוגו של אר-בי-אס בתחתית: מתחבר פעם אחת, כשהוא באמת נראה ולא מאחורי פס העוגיות */
+  const cr = $('.cr');
+  if (cr && !reduce && !a11yOn.has('still')) {
+    cr.classList.add('wait');
+    const seen = () => {
+      const r = cr.getBoundingClientRect();
+      if (r.top + r.height * .75 > innerHeight - (ck.open ? ck.offsetHeight : 0)) return;
+      cr.classList.replace('wait', 'go');
+      ['scroll', 'resize'].forEach(e => removeEventListener(e, seen)); ck.removeEventListener('close', seen);
+    };
+    ['scroll', 'resize'].forEach(e => addEventListener(e, seen, { passive: true })); ck.addEventListener('close', seen); seen();
+  }
 
   /* ===== תנועה: GSAP + ScrollTrigger + SplitText, Lenis רק במחשב ===== */
   if (!window.gsap || reduce || a11yOn.has('still')) { document.documentElement.classList.add('no-pin'); return; }
