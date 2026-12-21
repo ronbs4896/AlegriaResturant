@@ -687,12 +687,27 @@ html:has(.evd[open]){overflow:hidden}
 .fx .mh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 40px;margin-bottom:clamp(22px,2.6vw,38px)}
 .fx .mh p{color:rgba(20,20,20,.8)}
 .fx li[id]{scroll-margin-top:90px}
-/* איך זה עובד */
-.fx-s{padding:var(--sec) var(--gut);background:var(--cream)}
-.fx-s ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:clamp(22px,2.6vw,38px)}
-.fx-s li{border-top:2px solid var(--ink);padding-top:16px}
-.fx-s li > b{display:block;font-size:18px;line-height:1;margin-bottom:clamp(18px,2.4vw,34px)}
-.fx-s p{margin-top:6px;text-wrap:balance;color:rgba(20,20,20,.8);max-width:32ch}
+/* איך זה עובד: פסים (הבעלים בחר, 21.12). כאן המצב המלא; .on נוסף רק מ-JS ופותח תמונה אחת בכל פעם */
+.he{padding:var(--sec) var(--gut);background:var(--cream)}
+.he ol{display:flex;gap:10px;height:clamp(420px,38vw,560px);margin-top:clamp(22px,2.6vw,38px)}
+.he li{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--night);color:#fff}
+.he li > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.he li::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.66) 34%,rgba(0,0,0,0) 68%)}
+.he .tx{position:absolute;z-index:1;right:0;bottom:0;padding:22px}
+.he .tx b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font-size:18px;line-height:1;margin-bottom:14px}
+.he .tx p{margin-top:4px;font-size:18px}
+.he button{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:none;border:0;cursor:pointer}
+.he button:focus-visible{outline:3px solid #fff;outline-offset:-7px}
+.he .br{display:none}
+.he.on li{transition:flex-grow .7s var(--ease)}
+.he.on li.act{flex-grow:4.4}
+.he.on li > img{transition:object-position .7s var(--ease),translate .7s var(--ease)}
+.he.on .tx{width:100%}
+.he.on .tx p{opacity:0;height:0;margin:0;overflow:hidden;white-space:nowrap}
+.he.on .act .tx{width:auto}
+.he.on .act .tx p{opacity:1;height:1.5em;margin-top:4px;transition:opacity .4s .3s var(--ease)}
+.he.on .act .tx h3{white-space:nowrap}
+.he.on .br{display:block;position:absolute;z-index:1;right:0;left:0;bottom:0;height:4px;background:#fff;transform:scaleX(0);transform-origin:right}
 /* טוב לדעת */
 .kn{padding:clamp(28px,3.2vw,46px) var(--gut);background:#fff}
 .kn ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -728,14 +743,23 @@ html:has(.evd[open]){overflow:hidden}
 .ep-c > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ep-c .inv{position:relative;width:min(520px,100%)}
 .ep-c .inv p{margin-top:12px;max-width:36ch;text-wrap:balance}.ep-c .fx-b{justify-content:center}
+/* שלב 2 סגור: צד ימין של הטלפון, עם הלוגו והכותרת */
+@media (min-width:881px) and (max-width:1700px){.he.on li:nth-child(2):not(.act) > img{object-position:55% 10%!important}}
 @media (max-width:1100px) and (min-width:881px){.ep-m ul{grid-template-columns:1fr 1fr}.fx h3{font-size:19px}}
 @media (max-width:880px){
   .fx .mh{display:block}.fx .mh p{margin-top:8px}
-  .fx-s ol{grid-template-columns:1fr;gap:0}
-  .fx-s li{display:grid;grid-template-columns:34px 1fr;border-top:1px solid var(--hair-2);padding:16px 0}
-  .fx-s li:first-child{border-top:2px solid var(--ink)}
-  .fx-s li > b{grid-row:1/3;margin:0;font-size:19px;line-height:1.25}
-  .fx-s li p{grid-column:2}
+  .he ol{flex-direction:column;height:620px;gap:8px}
+  .he.on li.act{flex-grow:4.6}
+  .he.on li > img{width:100%;height:max(100%,330px);top:50%;bottom:auto;left:0;translate:0 -50%}
+  .he li:nth-child(2) > img{object-position:100% 10%!important}   /* הטלפון משמאל לכותרת */
+  .he li:nth-child(3) > img{object-position:85% 20%!important}
+  .he.on li:nth-child(3):not(.act) > img{translate:0 -28%}   /* הפנים של הטבחים ולא רק הגוף */
+  .he .tx,.he.on .tx,.he.on .act .tx{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;width:100%;padding:14px}
+  .he .tx b{margin:0;grid-row:1/3}
+  .he .tx h3{align-self:center}
+  .he.on li:not(.act) .tx h3{grid-row:1/3}
+  .he .tx p{font-size:17px}
+  .he li::after{background:linear-gradient(to top,rgba(0,0,0,.84),rgba(0,0,0,.6) 40%,rgba(0,0,0,.1))}
   .kn ul{grid-template-columns:1fr}
   .kn li,.kn li:first-child{padding:14px 0;border:0;border-top:1px solid var(--hair-2)}
   .kn li:first-child{border-top:0}
@@ -880,7 +904,7 @@ html:has(.evd[open]){overflow:hidden}
 <section class="ep-h"><img src="/assets/img/gen/shabbat-chatan.webp" alt="שולחן שבת עם חלות, דג וסלטים" width="1536" height="717" style="object-position:0 60%" fetchpriority="high"><div class="inv"><div><h1>קייטרינג לאירועים</h1><p class="lead">אירועי חברה, שבת חתן, אזכרות וימי הולדת. מבשלים בקריית&nbsp;גת ומביאים למקום, חם ובזמן.</p><div class="fx-b"><a class="btn btn--primary" href="/contact?for=event">יצירת קשר</a><a class="btn btn--secondary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2." target="_blank" rel="noopener">וואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div></div></div></section>
 <section class="ep-m"><h2>איזה אירוע אתם מתכננים?</h2><ul data-stagger><li id="company"><img src="/assets/img/real/salads-table.webp" alt="שולחן עץ מלא בקערות סלטים" width="1400" height="2099" style="object-position:50% 85%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-briefcase" aria-hidden="true"></i><h3>אירועי חברה</h3><p>ערב צוות או הרמת כוסית לחג.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אירועי חברה" aria-label="לפרטים על אירועי חברה">לפרטים</a></div></div></li><li id="shabbat"><img src="/assets/img/gen/shabbat-chatan.webp" alt="שולחן שבת עם חלות, דג וסלטים" width="1536" height="717" style="object-position:30% 60%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-wine" aria-hidden="true"></i><h3>שבת חתן</h3><p>קידוש וסעודה, בבית הכנסת או באולם.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="שבת חתן" aria-label="לפרטים על שבת חתן">לפרטים</a></div></div></li><li id="azkara"><img src="/assets/img/gen/azkara.webp" alt="שולחן ערוך עם אורז, עדשים וסלט" width="1536" height="1024" style="object-position:50% 80%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-flower" aria-hidden="true"></i><h3>אזכרה</h3><p>סעודה מכובדת שמגיעה בזמן.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אזכרה" aria-label="לפרטים על אזכרה">לפרטים</a></div></div></li><li id="birthday"><img src="/assets/img/real/party.webp" alt="כריכים וירקות חתוכים על שולחן" width="2000" height="934" style="object-position:40% 50%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-party" aria-hidden="true"></i><h3>ימי הולדת</h3><p>בבית, בגינה או באולם.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="ימי הולדת" aria-label="לפרטים על ימי הולדת">לפרטים</a></div></div></li></ul><div class="mid"><a class="btn btn--secondary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אירוע אחר">אירוע אחר</a></div></section>
 <section class="ep-k"><div class="mh"><h2>מהמטבח שלנו</h2><p>קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים.</p></div><ul><li><div class="ph"><img src="/assets/img/real/tagine-beef.webp" alt="" width="1400" height="1750" style="object-position:50% 86%" loading="lazy" decoding="async"></div><p>קוסקוס עם בשר</p></li><li><div class="ph"><img src="/assets/img/real/tagine-veg.webp" alt="" width="1400" height="1750" style="object-position:50% 88%" loading="lazy" decoding="async"></div><p>קוסקוס עם ירקות</p></li><li><div class="ph"><img src="/assets/img/real/salads-table.webp" alt="" width="1400" height="2099" style="object-position:50% 80%" loading="lazy" decoding="async"></div><p>סלטים מרוקאים</p></li><li><div class="ph"><img src="/assets/img/real/party-close.webp" alt="" width="1400" height="1270" style="object-position:45% 60%" loading="lazy" decoding="async"></div><p>כריכים</p></li></ul></section>
-<section class="fx-s"><h2>איך זה עובד</h2><ol data-stagger><li><b>1</b><h3>מספרים לנו על האירוע</h3><p>תאריך, מקום וכמה אורחים.</p></li><li><b>2</b><h3>סוגרים תפריט</h3><p>מה יהיה על השולחן וכמה מכל דבר.</p></li><li><b>3</b><h3>אנחנו מבשלים</h3><p>הכול מתבשל במטבח שלנו בקריית&nbsp;גת.</p></li><li><b>4</b><h3>האוכל מגיע למקום</h3><p>חם ובזמן.</p></li></ol></section>
+<section class="he" id="how"><h2>איך זה עובד</h2><ol><li><img src="/assets/img/gen/how-notes.webp" alt="פנקס פתוח עם תאריך, מקום ואורחים, ולידו טלפון ולוח שנה" width="1536" height="1024" style="object-position:49% 50%" loading="lazy" decoding="async"><div class="tx"><b>1</b><h3>מספרים לנו על האירוע</h3><p>תאריך, מקום וכמה אורחים.</p></div><button type="button" aria-label="שלב 1: מספרים לנו על האירוע" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-menu.webp" alt="טלפון עם התפריט של קייטרינג אלגריה, בין קערות סלטים" width="1920" height="1280" style="object-position:50% 10%" loading="lazy" decoding="async"><div class="tx"><b>2</b><h3>סוגרים תפריט</h3><p>מה יהיה על השולחן וכמה מכל דבר.</p></div><button type="button" aria-label="שלב 2: סוגרים תפריט" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-kitchen.webp" alt="טבחים מבשלים במטבח מקצועי" width="1536" height="1030" style="object-position:50% 20%" loading="lazy" decoding="async"><div class="tx"><b>3</b><h3>אנחנו מבשלים</h3><p>הכול מתבשל במטבח שלנו בקריית&nbsp;גת.</p></div><button type="button" aria-label="שלב 3: אנחנו מבשלים" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-table.webp" alt="שולחן ערוך עם קוסקוס, בשר וסלטים" width="1536" height="1024" style="object-position:50% 50%" loading="lazy" decoding="async"><div class="tx"><b>4</b><h3>האוכל מגיע למקום</h3><p>חם ובזמן.</p></div><button type="button" aria-label="שלב 4: האוכל מגיע למקום" hidden></button><i class="br" aria-hidden="true"></i></li></ol></section>
 <section class="kn"><ul><li><h3>כשר מהדרין</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li><li><h3>מעל 20 שנות ניסיון</h3><p>בהסעדה למפעלים ובאירועים פרטיים.</p></li><li><h3>כמה אוכל להזמין?</h3><p><a href="/blog/how-much-food-per-guest-event-catering">מדריך הכמויות שלנו</a></p></li></ul></section>
 <section class="ep-c"><img src="/assets/img/real/salads-top.webp" alt="קערות סלטים על שולחן עץ, מלמעלה" width="2200" height="1467" style="object-position:50% 45%" loading="lazy" decoding="async"><div class="inv"><div><h2>ספרו לנו על האירוע</h2><p>משאירים פרטים או כותבים בוואטסאפ, ואנחנו חוזרים אליכם.</p><div class="fx-b"><a class="btn btn--primary" href="/contact?for=event">יצירת קשר</a><a class="btn btn--secondary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2." target="_blank" rel="noopener">וואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div></div></div></section>
 <dialog class="evd" id="evd" aria-labelledby="h-evd" data-lenis-prevent>
@@ -963,6 +987,28 @@ html:has(.evd[open]){overflow:hidden}
     const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16) : 300;
     track.scrollBy({ left: btn.dataset.car === 'next' ? -step : step, behavior: reduce ? 'auto' : 'smooth' });
   }));
+
+  /* ===== איך זה עובד: התמונות נפתחות לפי הסדר, פעם אחת. ריחוף, לחיצה או מקלדת לוקחים שליטה ===== */
+  (() => {
+    const how = $('#how'), li = $$('li', how), bt = $$('button', how), br = $$('.br', how), N = li.length; let off = null;
+    const start = () => {
+      if (reduce || !window.gsap || !window.ScrollTrigger || document.body.classList.contains('a11y-still')) return;
+      gsap.registerPlugin(ScrollTrigger); how.classList.add('on'); bt.forEach(b => b.hidden = false);
+      let t = null, free = false; const ac = new AbortController(), s = { signal: ac.signal };
+      const c = gsap.context(() => {
+        const open = i => { li.forEach((l, j) => { l.classList.toggle('act', j === i); l.classList.toggle('done', j <= i); }); bt.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); gsap.set(br, { scaleX: 0 }); };
+        const play = i => { open(i); if (i === N - 1) return; t = gsap.fromTo(br[i], { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: 'none', onComplete: () => !free && play(i + 1) }); };
+        const take = i => { free = true; t && t.kill(); open(i); };
+        open(0); ScrollTrigger.create({ trigger: $('ol', how), start: 'top 60%', end: 'bottom 20%', onEnter: () => free || t || play(0), onToggle: q => t && !free && t.paused(!q.isActive) });
+        bt.forEach((b, i) => { b.addEventListener('click', () => take(i), s); b.addEventListener('focus', () => b.matches(':focus-visible') && take(i), s); if (matchMedia('(hover:hover)').matches) b.addEventListener('pointerenter', () => take(i), s); });
+      }, how);
+      off = () => { ac.abort(); t && t.kill(); c.revert(); bt.forEach(b => b.hidden = true); how.classList.remove('on'); li.forEach(l => l.classList.remove('act', 'done')); off = null; ScrollTrigger.refresh(); };
+    };
+    try { if (/still/.test(localStorage.getItem('alegria-a11y') || '')) document.body.classList.add('a11y-still'); } catch {}
+    start();
+    /* "עצירת אנימציות" מחזירה את הסקשן למצב המלא */
+    new MutationObserver(() => { const s = document.body.classList.contains('a11y-still'); if (s && off) off(); else if (!s && !off) start(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  })();
 
   /* ===== חלון הפנייה על אירוע: שם פרטי ומשפחה, נייד תקין והודעה. נשלח לאותה כתובת של עמוד הקשר ===== */
   (() => {
