@@ -52,7 +52,6 @@ legend{padding:0}
 .hi-article{--i:url(/assets/icons/ui/article.svg)}
 .hi-badge-check{--i:url(/assets/icons/ui/badge-check.svg)}
 .hi-briefcase{--i:url(/assets/icons/ui/briefcase.svg)}
-.hi-building{--i:url(/assets/icons/ui/building.svg)}
 .hi-calendar-check{--i:url(/assets/icons/ui/calendar-check.svg)}
 .hi-chat{--i:url(/assets/icons/ui/chat.svg)}
 .hi-chevron-down{--i:url(/assets/icons/ui/chevron-down.svg)}
@@ -272,6 +271,7 @@ body.a11y-still *{animation:none!important;transition:none!important}
 @media (min-width:761px) and (max-width:1024px){.nm li > span{max-width:8.4em}.nm li:nth-child(-n+2) > span{min-height:2.7em}.nm ul{grid-template-columns:24% 24%}}
 
 /* ===== מפעלים שעובדים איתנו ===== */
+.hero + .nm{padding-top:clamp(40px,5vw,76px)}   /* כשהמפעלים מוסתרים המספרים באים מיד אחרי הפתיחה */
 .clients .h2{text-align:center;margin-bottom:clamp(22px,2.6vw,36px)}
 .logos{list-style:none;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:1px;border:1px solid var(--hair);background:var(--hair);border-radius:22px;overflow:hidden}
 .logos li{--lg:clamp(54px,4.6vw,68px);grid-column:span 5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;height:clamp(104px,9vw,134px);padding:12px;background:#fff;text-align:center;transition:background var(--t2) var(--ease)}
@@ -774,11 +774,10 @@ html:has(.evd[open]){overflow:hidden}
               <a class="mega-link" href="/#reviews"><span class="ic"><i class="hi hi-quote"></i></span><span><b>ביקורות</b><span>4.8 בגוגל</span></span></a>
             </div>
             <div class="mega-col">
-              <a class="mega-link" href="/#clients"><span class="ic"><i class="hi hi-building"></i></span><span><b>מפעלים שעובדים איתנו</b><span>מעל 20 מפעלים</span></span></a>
-              <a class="mega-link" href="/#team"><span class="ic"><i class="hi hi-users"></i></span><span><b>מי אנחנו</b><span>הצוות מאחורי קייטרינג אלגריה</span></span></a>
+              <a class="mega-link" href="/about"><span class="ic"><i class="hi hi-users"></i></span><span><b>מי אנחנו</b><span>הצוות מאחורי קייטרינג אלגריה</span></span></a>
+              <a class="mega-link" href="/#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
             </div>
             <div class="mega-col">
-              <a class="mega-link" href="/#faq"><span class="ic"><i class="hi hi-help"></i></span><span><b>שאלות נפוצות</b><span>כשרות, ביטולים, איך מתחילים</span></span></a>
               <a class="mega-link" href="/blog"><span class="ic"><i class="hi hi-article"></i></span><span><b>מאמרים</b><span>כדאי לקרוא לפני שבוחרים ספק</span></span></a>
             </div>
             <a class="mega-feature" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%91%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">
@@ -800,7 +799,7 @@ html:has(.evd[open]){overflow:hidden}
         </div>
       </li>
       <li><a class="nav-link" href="/#friday">מכירת שישי</a></li>
-      <li><a class="nav-link" href="/#team">מי אנחנו</a></li>
+      <li><a class="nav-link" href="/about">מי אנחנו</a></li>
       <li><a class="nav-link" href="/blog">מאמרים</a></li>
       <li><a class="nav-link" href="/contact">צור קשר</a></li>
     </ul>
@@ -828,7 +827,7 @@ html:has(.evd[open]){overflow:hidden}
         <li><button class="dr-item" data-go="factories"><span class="ic"><i class="hi hi-factory"></i></span><span>הסעדה למפעלים<small>מ-50 ועד 1,000 עובדים</small></span><i class="hi hi-chevron-left go"></i></button></li>
         <li><button class="dr-item" data-go="events"><span class="ic"><i class="hi hi-party"></i></span><span>אירועים<small>חברה, שבת חתן, אזכרה, ימי הולדת</small></span><i class="hi hi-chevron-left go"></i></button></li>
         <li><a class="dr-item" href="/#friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
-        <li><a class="dr-item" href="/#team" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
+        <li><a class="dr-item" href="/about" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
         <li><a class="dr-item" href="/contact" data-close><span class="ic"><i class="hi hi-chat"></i></span><span>צור קשר</span></a></li>
       </ul>
@@ -845,7 +844,7 @@ html:has(.evd[open]){overflow:hidden}
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">הסעדה למפעלים</h3>
       <ul class="dr-list">
-                <li><a class="dr-item" href="/#clients" data-close><span class="ic"><i class="hi hi-building"></i></span><span>מפעלים שעובדים איתנו</span></a></li>
+                
         <li><a class="dr-item" href="/#areas" data-close><span class="ic"><i class="hi hi-map"></i></span><span>אזורי השירות</span></a></li>
         <li><a class="dr-item" href="/#faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
       </ul>
@@ -869,7 +868,7 @@ html:has(.evd[open]){overflow:hidden}
   <div class="wrap">
     <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li><li><a href="/#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/#team">מי אנחנו</a></li><li><a href="/#clients">מפעלים שעובדים איתנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li></ul></div>
+      <div><h3>שירותים</h3><ul><li><a href="/#areas">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/#friday">מכירת שישי</a></li><li><a href="/#events">אירועי חברה</a></li><li><a href="/#events">שבת חתן</a></li><li><a href="/#events">אזכרה</a></li><li><a href="/#events">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/#faq">שאלות נפוצות</a></li><li><a href="/contact">צור קשר</a></li></ul></div>
       <div class="ft-c"><h3>יצירת קשר</h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
