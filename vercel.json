@@ -47,11 +47,6 @@
       "permanent": false
     },
     {
-      "source": "/about",
-      "destination": "/#team",
-      "permanent": false
-    },
-    {
       "source": "/faq",
       "destination": "/#faq",
       "permanent": false
