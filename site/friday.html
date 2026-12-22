@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--seo--><title>מכירת שישי - קייטרינג אלגריה</title>
-<meta name="description" content="קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים לשולחן השבת, כשר מהדרין. כל שישי 7:00-14:00, הזית 118 קריית גת. הזמנות בוואטסאפ ובטלפון 054-543-7526.">
+<meta name="description" content="קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים לשולחן השבת. כשר, בשרי. כל שישי 7:00-14:00, הזית 118 קריית גת. הזמנות בוואטסאפ ובטלפון 054-543-7526.">
 <link rel="canonical" href="https://www.alegriacatering.co.il/friday">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="קייטרינג אלגריה">
 <meta property="og:title" content="מכירת שישי - קייטרינג אלגריה">
-<meta property="og:description" content="קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים לשולחן השבת, כשר מהדרין. כל שישי 7:00-14:00, הזית 118 קריית גת. הזמנות בוואטסאפ ובטלפון 054-543-7526.">
+<meta property="og:description" content="קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים לשולחן השבת. כשר, בשרי. כל שישי 7:00-14:00, הזית 118 קריית גת. הזמנות בוואטסאפ ובטלפון 054-543-7526.">
 <meta property="og:url" content="https://www.alegriacatering.co.il/friday">
 <meta property="og:image" content="https://www.alegriacatering.co.il/assets/brand/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -674,6 +674,19 @@ html:has(.evd[open]){overflow:hidden}
   .cr{flex-direction:column;text-align:center;padding:22px var(--gut) calc(20px + env(safe-area-inset-bottom));font-size:16px}
   .cr .rbs{width:150px}
 }
+/* ===== תעודת הכשרות (22.12): חלון במרכז המסך, והתעודה שלמה בלי חיתוך. נכנס מ-build.py רק כשיש צילום ===== */
+.tb-kc{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.tb-kc u{margin-inline-start:6px;text-underline-offset:3px;color:#fff}
+.tb-kc:hover u,.tb-kc:focus-visible u{text-decoration-thickness:2px}
+html:has(.kc[open]){overflow:hidden}
+.kc{width:min(620px,100vw - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.kc::backdrop{background:rgba(0,0,0,.58)}
+.kc-in{position:relative;padding:18px 18px 18px}
+.kc h2{margin:6px 6px 14px;font-size:19px;line-height:1.3}
+.kc-x{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px}
+.kc-x:hover{background:var(--cream)}
+.kc img{display:block;width:100%;height:auto;max-height:calc(100dvh - 160px);object-fit:contain;border-radius:12px}
+.kc-pdf{display:inline-flex;align-items:center;min-height:44px;margin:6px 6px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 /* ===== עמוד מכירת שישי (21.12, הבעלים בחר את הטאג'ינים) =====
    כותרת 44 במחשב ו-28 בטלפון, טקסט 16 עד 20. אסימטריה רק בתמונות. המצב המלא ב-CSS, התנועה רק מ-JS */
 .fx{overflow:clip;font-size:clamp(17px,1.3vw,19px);line-height:1.55}
@@ -765,7 +778,7 @@ html:has(.evd[open]){overflow:hidden}
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
     <div class="tb-r">
-      <span><i class="hi hi-badge-check"></i>כשר מהדרין</span>
+      <button class="tb-kc" type="button" data-kc aria-haspopup="dialog"><i class="hi hi-badge-check"></i>כשר<u>לתעודת הכשרות</u></button>
       <span><i class="hi hi-location"></i>הסעדה למפעלים בפריסה ארצית</span>
     </div>
   </div>
@@ -777,6 +790,11 @@ html:has(.evd[open]){overflow:hidden}
   <div><button class="btn btn--primary" type="button" data-consent="no">דחייה</button><button class="btn btn--primary" type="button" data-consent="yes">אישור</button></div>
 </dialog>
 
+<dialog class="kc" id="kc" aria-labelledby="kcT" data-lenis-prevent><div class="kc-in">
+  <h2 id="kcT">תעודת הכשרות</h2><button class="kc-x" type="button" aria-label="סגירה"><i class="hi hi-close" aria-hidden="true"></i></button>
+  <img src="/assets/img/kashrut-certificate.webp" alt="תעודת הכשרות של קייטרינג אלגריה" width="1000" height="1414" loading="lazy">
+  <a class="kc-pdf" href="/assets/img/kashrut-certificate.pdf" target="_blank" rel="noopener">פתיחה כקובץ PDF</a>
+</div></dialog>
 <header class="header" id="top">
   <div class="wrap">
     <button class="ibtn ibtn--line burger" id="openMenu" aria-label="פתיחת התפריט" aria-controls="drawer" aria-expanded="false"><i class="hi hi-menu"></i></button>
@@ -849,6 +867,7 @@ html:has(.evd[open]){overflow:hidden}
         <li><a class="dr-item" href="/friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
         <li><a class="dr-item" href="/about" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
+      <li><button class="dr-item" type="button" data-kc aria-haspopup="dialog"><span class="ic"><i class="hi hi-badge-check"></i></span><span>תעודת כשרות</span></button></li>
       </ul>
       <div class="dr-foot">
         <a class="btn btn--primary" href="/contact">יצירת קשר</a>
@@ -888,7 +907,7 @@ html:has(.evd[open]){overflow:hidden}
 <li><i class="hi hi-clock" aria-hidden="true"></i><h3>שישי, <bdi dir="ltr">7:00–14:00</bdi></h3><p>בשבת סגור.</p></li>
 <li><i class="hi hi-location" aria-hidden="true"></i><h3>הזית 118, קריית&nbsp;גת</h3><p><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">ניווט</a></p></li>
 <li><i class="hi hi-phone" aria-hidden="true"></i><h3>הזמנות בטלפון</h3><p><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></p></li>
-<li><i class="hi hi-badge-check" aria-hidden="true"></i><h3>כשר מהדרין</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li></ul></section>
+<li><i class="hi hi-badge-check" aria-hidden="true"></i><h3>כשר</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li></ul></section>
 <section class="fd-m"><img src="/assets/img/real/salads-wide.webp" alt="קערות סלטים על שולחן עץ, מלמעלה" width="1262" height="840" style="object-position:40% 50%" loading="lazy" decoding="async"><div class="tx"><h2>מגוון גדול של סלטים מרוקאים</h2><p>לשולחן השבת, לצד הקוסקוס והטאג'ין.</p><div class="fx-b"><a class="btn btn--light" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%9E%D7%9B%D7%99%D7%A8%D7%AA%20%D7%A9%D7%99%D7%A9%D7%99." target="_blank" rel="noopener">להזמנה בוואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a><a class="btn btn--ghost" href="/contact?for=friday">יצירת קשר</a></div></div></section>
 <section class="rv"><h2 class="sr-only">מה כותבים עלינו בגוגל</h2><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><blockquote>קניתי אוכל לשבת אתמול בבוקר
 שירות מדהים אנשי צוות חמים ומגוון מאוד גדול של אוכל בשפע.
@@ -955,6 +974,13 @@ html:has(.evd[open]){overflow:hidden}
   $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
   $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
+  /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
+  const kc = $('#kc');
+  if (kc) {
+    $$('[data-kc]').forEach(b => b.addEventListener('click', () => { closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
+    $('.kc-x', kc).addEventListener('click', () => kc.close());
+    kc.addEventListener('click', e => { if (e.target === kc) kc.close(); });
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeA11y(); } });
 
   /* קרוסלות: חצים שזזים כרטיס אחד */

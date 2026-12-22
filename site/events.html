@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--seo--><title>קייטרינג לאירועים - קייטרינג אלגריה</title>
-<meta name="description" content="קייטרינג לאירועי חברה, שבת חתן, אזכרות וימי הולדת. אוכל מרוקאי, כשר מהדרין. מבשלים בקריית גת ומביאים למקום, חם ובזמן. מעל 20 שנות ניסיון.">
+<meta name="description" content="קייטרינג לאירועי חברה, שבת חתן, אזכרות וימי הולדת. אוכל מרוקאי כשר. מבשלים בקריית גת ומביאים למקום, חם ובזמן. מעל 20 שנות ניסיון.">
 <link rel="canonical" href="https://www.alegriacatering.co.il/events">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="קייטרינג אלגריה">
 <meta property="og:title" content="קייטרינג לאירועים - קייטרינג אלגריה">
-<meta property="og:description" content="קייטרינג לאירועי חברה, שבת חתן, אזכרות וימי הולדת. אוכל מרוקאי, כשר מהדרין. מבשלים בקריית גת ומביאים למקום, חם ובזמן. מעל 20 שנות ניסיון.">
+<meta property="og:description" content="קייטרינג לאירועי חברה, שבת חתן, אזכרות וימי הולדת. אוכל מרוקאי כשר. מבשלים בקריית גת ומביאים למקום, חם ובזמן. מעל 20 שנות ניסיון.">
 <meta property="og:url" content="https://www.alegriacatering.co.il/events">
 <meta property="og:image" content="https://www.alegriacatering.co.il/assets/brand/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -675,6 +675,19 @@ html:has(.evd[open]){overflow:hidden}
   .cr{flex-direction:column;text-align:center;padding:22px var(--gut) calc(20px + env(safe-area-inset-bottom));font-size:16px}
   .cr .rbs{width:150px}
 }
+/* ===== תעודת הכשרות (22.12): חלון במרכז המסך, והתעודה שלמה בלי חיתוך. נכנס מ-build.py רק כשיש צילום ===== */
+.tb-kc{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.tb-kc u{margin-inline-start:6px;text-underline-offset:3px;color:#fff}
+.tb-kc:hover u,.tb-kc:focus-visible u{text-decoration-thickness:2px}
+html:has(.kc[open]){overflow:hidden}
+.kc{width:min(620px,100vw - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.kc::backdrop{background:rgba(0,0,0,.58)}
+.kc-in{position:relative;padding:18px 18px 18px}
+.kc h2{margin:6px 6px 14px;font-size:19px;line-height:1.3}
+.kc-x{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px}
+.kc-x:hover{background:var(--cream)}
+.kc img{display:block;width:100%;height:auto;max-height:calc(100dvh - 160px);object-fit:contain;border-radius:12px}
+.kc-pdf{display:inline-flex;align-items:center;min-height:44px;margin:6px 6px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 /* ===== עמוד האירועים, אפשרות 1: הזמנות (21.12) =====
    כותרת 44 במחשב ו-28 בטלפון, טקסט 16 עד 20 */
 .fx{overflow:clip;font-size:clamp(17px,1.3vw,19px);line-height:1.55}
@@ -786,7 +799,7 @@ html:has(.evd[open]){overflow:hidden}
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
     <div class="tb-r">
-      <span><i class="hi hi-badge-check"></i>כשר מהדרין</span>
+      <button class="tb-kc" type="button" data-kc aria-haspopup="dialog"><i class="hi hi-badge-check"></i>כשר<u>לתעודת הכשרות</u></button>
       <span><i class="hi hi-location"></i>הסעדה למפעלים בפריסה ארצית</span>
     </div>
   </div>
@@ -798,6 +811,11 @@ html:has(.evd[open]){overflow:hidden}
   <div><button class="btn btn--primary" type="button" data-consent="no">דחייה</button><button class="btn btn--primary" type="button" data-consent="yes">אישור</button></div>
 </dialog>
 
+<dialog class="kc" id="kc" aria-labelledby="kcT" data-lenis-prevent><div class="kc-in">
+  <h2 id="kcT">תעודת הכשרות</h2><button class="kc-x" type="button" aria-label="סגירה"><i class="hi hi-close" aria-hidden="true"></i></button>
+  <img src="/assets/img/kashrut-certificate.webp" alt="תעודת הכשרות של קייטרינג אלגריה" width="1000" height="1414" loading="lazy">
+  <a class="kc-pdf" href="/assets/img/kashrut-certificate.pdf" target="_blank" rel="noopener">פתיחה כקובץ PDF</a>
+</div></dialog>
 <header class="header" id="top">
   <div class="wrap">
     <button class="ibtn ibtn--line burger" id="openMenu" aria-label="פתיחת התפריט" aria-controls="drawer" aria-expanded="false"><i class="hi hi-menu"></i></button>
@@ -870,6 +888,7 @@ html:has(.evd[open]){overflow:hidden}
         <li><a class="dr-item" href="/friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
         <li><a class="dr-item" href="/about" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
+      <li><button class="dr-item" type="button" data-kc aria-haspopup="dialog"><span class="ic"><i class="hi hi-badge-check"></i></span><span>תעודת כשרות</span></button></li>
       </ul>
       <div class="dr-foot">
         <a class="btn btn--primary" href="/contact">יצירת קשר</a>
@@ -908,7 +927,7 @@ html:has(.evd[open]){overflow:hidden}
 <section class="ep-m"><h2>איזה אירוע אתם מתכננים?</h2><ul data-stagger><li id="company"><img src="/assets/img/real/salads-table.webp" alt="שולחן עץ מלא בקערות סלטים" width="1400" height="2099" style="object-position:50% 85%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-briefcase" aria-hidden="true"></i><h3>אירועי חברה</h3><p>ערב צוות או הרמת כוסית לחג.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אירועי חברה" aria-label="לפרטים על אירועי חברה">לפרטים</a></div></div></li><li id="shabbat"><img src="/assets/img/gen/shabbat-chatan.webp" alt="שולחן שבת עם חלות, דג וסלטים" width="1536" height="717" style="object-position:30% 60%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-wine" aria-hidden="true"></i><h3>שבת חתן</h3><p>קידוש וסעודה, בבית הכנסת או באולם.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="שבת חתן" aria-label="לפרטים על שבת חתן">לפרטים</a></div></div></li><li id="azkara"><img src="/assets/img/gen/azkara.webp" alt="שולחן ערוך עם אורז, עדשים וסלט" width="1536" height="1024" style="object-position:50% 80%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-flower" aria-hidden="true"></i><h3>אזכרה</h3><p>סעודה מכובדת שמגיעה בזמן.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אזכרה" aria-label="לפרטים על אזכרה">לפרטים</a></div></div></li><li id="birthday"><img src="/assets/img/real/party.webp" alt="כריכים וירקות חתוכים על שולחן" width="2000" height="934" style="object-position:40% 50%" loading="lazy" decoding="async"><div class="inv"><div><i class="hi hi-party" aria-hidden="true"></i><h3>ימי הולדת</h3><p>בבית, בגינה או באולם.</p><a class="btn btn--sm btn--primary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="ימי הולדת" aria-label="לפרטים על ימי הולדת">לפרטים</a></div></div></li></ul><div class="mid"><a class="btn btn--secondary" href="/contact?for=event" role="button" aria-haspopup="dialog" data-ev="אירוע אחר">אירוע אחר</a></div></section>
 <section class="ep-k"><div class="mh"><h2>מהמטבח שלנו</h2><p>קוסקוס, טאג'ין ומגוון גדול של סלטים מרוקאים.</p></div><ul><li><div class="ph"><img src="/assets/img/real/tagine-beef.webp" alt="" width="1400" height="1750" style="object-position:50% 86%" loading="lazy" decoding="async"></div><p>קוסקוס עם בשר</p></li><li><div class="ph"><img src="/assets/img/real/tagine-veg.webp" alt="" width="1400" height="1750" style="object-position:50% 88%" loading="lazy" decoding="async"></div><p>קוסקוס עם ירקות</p></li><li><div class="ph"><img src="/assets/img/real/salads-table.webp" alt="" width="1400" height="2099" style="object-position:50% 80%" loading="lazy" decoding="async"></div><p>סלטים מרוקאים</p></li><li><div class="ph"><img src="/assets/img/real/party-close.webp" alt="" width="1400" height="1270" style="object-position:45% 60%" loading="lazy" decoding="async"></div><p>כריכים</p></li></ul></section>
 <section class="he" id="how"><h2>איך זה עובד</h2><ol><li><img src="/assets/img/gen/how-notes.webp" alt="פנקס פתוח עם תאריך, מקום ואורחים, ולידו טלפון ולוח שנה" width="1536" height="1024" style="object-position:49% 50%" loading="lazy" decoding="async"><div class="tx"><b>1</b><h3>מספרים לנו על האירוע</h3><p>תאריך, מקום וכמה אורחים.</p></div><button type="button" aria-label="שלב 1: מספרים לנו על האירוע" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-menu.webp" alt="טלפון עם התפריט של קייטרינג אלגריה, בין קערות סלטים" width="1920" height="1280" style="object-position:50% 10%" loading="lazy" decoding="async"><div class="tx"><b>2</b><h3>סוגרים תפריט</h3><p>מה יהיה על השולחן וכמה מכל דבר.</p></div><button type="button" aria-label="שלב 2: סוגרים תפריט" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-kitchen.webp" alt="טבחים מבשלים במטבח מקצועי" width="1536" height="1030" style="object-position:50% 20%" loading="lazy" decoding="async"><div class="tx"><b>3</b><h3>אנחנו מבשלים</h3><p>הכול מתבשל במטבח שלנו בקריית&nbsp;גת.</p></div><button type="button" aria-label="שלב 3: אנחנו מבשלים" hidden></button><i class="br" aria-hidden="true"></i></li><li><img src="/assets/img/gen/how-table.webp" alt="שולחן ערוך עם קוסקוס, בשר וסלטים" width="1536" height="1024" style="object-position:50% 50%" loading="lazy" decoding="async"><div class="tx"><b>4</b><h3>האוכל מגיע למקום</h3><p>חם ובזמן.</p></div><button type="button" aria-label="שלב 4: האוכל מגיע למקום" hidden></button><i class="br" aria-hidden="true"></i></li></ol></section>
-<section class="kn"><ul><li><h3>כשר מהדרין</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li><li><h3>מעל 20 שנות ניסיון</h3><p>בהסעדה למפעלים ובאירועים פרטיים.</p></li><li><h3>כמה אוכל להזמין?</h3><p><a href="/blog/how-much-food-per-guest-event-catering">מדריך הכמויות שלנו</a></p></li></ul></section>
+<section class="kn"><ul><li><h3>כשר</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li><li><h3>מעל 20 שנות ניסיון</h3><p>בהסעדה למפעלים ובאירועים פרטיים.</p></li><li><h3>כמה אוכל להזמין?</h3><p><a href="/blog/how-much-food-per-guest-event-catering">מדריך הכמויות שלנו</a></p></li></ul></section>
 <section class="ep-c"><img src="/assets/img/real/salads-top.webp" alt="קערות סלטים על שולחן עץ, מלמעלה" width="2200" height="1467" style="object-position:50% 45%" loading="lazy" decoding="async"><div class="inv"><div><h2>ספרו לנו על האירוע</h2><p>משאירים פרטים או כותבים בוואטסאפ, ואנחנו חוזרים אליכם.</p><div class="fx-b"><a class="btn btn--primary" href="/contact?for=event">יצירת קשר</a><a class="btn btn--secondary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2." target="_blank" rel="noopener">וואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div></div></div></section>
 <dialog class="evd" id="evd" aria-labelledby="h-evd" data-lenis-prevent>
   <button class="evd-x" type="button" aria-label="סגירה"><i class="hi hi-close" aria-hidden="true"></i></button>
@@ -981,6 +1000,13 @@ html:has(.evd[open]){overflow:hidden}
   $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
   $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
+  /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
+  const kc = $('#kc');
+  if (kc) {
+    $$('[data-kc]').forEach(b => b.addEventListener('click', () => { closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
+    $('.kc-x', kc).addEventListener('click', () => kc.close());
+    kc.addEventListener('click', e => { if (e.target === kc) kc.close(); });
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeA11y(); } });
 
   /* קרוסלות: חצים שזזים כרטיס אחד */

@@ -655,6 +655,19 @@ html:has(.evd[open]){overflow:hidden}
   .cr{flex-direction:column;text-align:center;padding:22px var(--gut) calc(20px + env(safe-area-inset-bottom));font-size:16px}
   .cr .rbs{width:150px}
 }
+/* ===== תעודת הכשרות (22.12): חלון במרכז המסך, והתעודה שלמה בלי חיתוך. נכנס מ-build.py רק כשיש צילום ===== */
+.tb-kc{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.tb-kc u{margin-inline-start:6px;text-underline-offset:3px;color:#fff}
+.tb-kc:hover u,.tb-kc:focus-visible u{text-decoration-thickness:2px}
+html:has(.kc[open]){overflow:hidden}
+.kc{width:min(620px,100vw - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 70px -20px rgba(0,0,0,.5)}
+.kc::backdrop{background:rgba(0,0,0,.58)}
+.kc-in{position:relative;padding:18px 18px 18px}
+.kc h2{margin:6px 6px 14px;font-size:19px;line-height:1.3}
+.kc-x{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:21px}
+.kc-x:hover{background:var(--cream)}
+.kc img{display:block;width:100%;height:auto;max-height:calc(100dvh - 160px);object-fit:contain;border-radius:12px}
+.kc-pdf{display:inline-flex;align-items:center;min-height:44px;margin:6px 6px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 /* ===== עמודי המדיניות (21.12): כותרת, תקציר, תוכן עניינים וסעיפים ממוספרים. שום דבר מעל 44 ===== */
 .lg{padding:clamp(28px,4vw,64px) var(--gut) clamp(48px,6vw,90px);outline:0}
 .lg h1{font-size:clamp(28px,3.3vw,44px);line-height:1.1}
@@ -762,7 +775,7 @@ html:has(.evd[open]){overflow:hidden}
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
     <div class="tb-r">
-      <span><i class="hi hi-badge-check"></i>כשר מהדרין</span>
+      <button class="tb-kc" type="button" data-kc aria-haspopup="dialog"><i class="hi hi-badge-check"></i>כשר<u>לתעודת הכשרות</u></button>
       <span><i class="hi hi-location"></i>הסעדה למפעלים בפריסה ארצית</span>
     </div>
   </div>
@@ -774,6 +787,11 @@ html:has(.evd[open]){overflow:hidden}
   <div><button class="btn btn--primary" type="button" data-consent="no">דחייה</button><button class="btn btn--primary" type="button" data-consent="yes">אישור</button></div>
 </dialog>
 
+<dialog class="kc" id="kc" aria-labelledby="kcT" data-lenis-prevent><div class="kc-in">
+  <h2 id="kcT">תעודת הכשרות</h2><button class="kc-x" type="button" aria-label="סגירה"><i class="hi hi-close" aria-hidden="true"></i></button>
+  <img src="/assets/img/kashrut-certificate.webp" alt="תעודת הכשרות של קייטרינג אלגריה" width="1000" height="1414" loading="lazy">
+  <a class="kc-pdf" href="/assets/img/kashrut-certificate.pdf" target="_blank" rel="noopener">פתיחה כקובץ PDF</a>
+</div></dialog>
 <header class="header" id="top">
   <div class="wrap">
     <button class="ibtn ibtn--line burger" id="openMenu" aria-label="פתיחת התפריט" aria-controls="drawer" aria-expanded="false"><i class="hi hi-menu"></i></button>
@@ -846,6 +864,7 @@ html:has(.evd[open]){overflow:hidden}
         <li><a class="dr-item" href="/friday" data-close><span class="ic"><i class="hi hi-calendar-check"></i></span><span>מכירת שישי</span></a></li>
         <li><a class="dr-item" href="/about" data-close><span class="ic"><i class="hi hi-users"></i></span><span>מי אנחנו</span></a></li>
         <li><a class="dr-item" href="/blog" data-close><span class="ic"><i class="hi hi-article"></i></span><span>מאמרים</span></a></li>
+      <li><button class="dr-item" type="button" data-kc aria-haspopup="dialog"><span class="ic"><i class="hi hi-badge-check"></i></span><span>תעודת כשרות</span></button></li>
       </ul>
       <div class="dr-foot">
         <a class="btn btn--primary" href="/contact">יצירת קשר</a>
@@ -940,6 +959,13 @@ html:has(.evd[open]){overflow:hidden}
   $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
   $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
+  /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
+  const kc = $('#kc');
+  if (kc) {
+    $$('[data-kc]').forEach(b => b.addEventListener('click', () => { closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
+    $('.kc-x', kc).addEventListener('click', () => kc.close());
+    kc.addEventListener('click', e => { if (e.target === kc) kc.close(); });
+  }
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); closeA11y(); } });
 
   /* קרוסלות: חצים שזזים כרטיס אחד */
