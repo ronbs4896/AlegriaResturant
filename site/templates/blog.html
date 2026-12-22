@@ -517,6 +517,8 @@ html:has(.evd[open]){overflow:hidden}
 .dr-item small{font-size:13px}
 .dr-title{font-size:19px;margin-bottom:2px}
 .dr-foot .btn{min-height:46px;font-size:15px}
+/* טקסט לקורא מסך בלבד (22.12) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
@@ -754,19 +756,58 @@ html:has(.kc[open]){overflow:hidden}
   .ps + .lg-mr{order:4}
 }
 
-/* שורת הכותב (הבעלים, 21.12): מימין תמונה ושם, משמאל תאריך אחד. בלי זמן קריאה */
-.lg-by{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px;color:rgba(20,20,20,.8)}
-.lg-by .lg-a{display:flex;align-items:center;gap:10px;color:var(--ink,#141414)}
+/* שורת הכותב (הבעלים, 22.12): תמונה, "רון בן שושן | פורסם: תאריך" ברצף אחד. בלי זמן קריאה.
+   "לא בפונט הכי דק": Straight Light עם קו מתאר דק, כמו באפליקציה (עבה יותר, לא מודגש) */
+.lg-by{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:16px;color:var(--ink,#141414);-webkit-text-stroke:.4px currentColor}
+.lg-by .lg-a{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px;color:var(--ink,#141414)}
+.lg-by .sep{color:rgba(20,20,20,.35);-webkit-text-stroke:0}
 .lg-by .av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--cream,#F5F1EA);font-weight:700;font-size:17px;color:var(--ink,#141414)}
 .lg-by time{white-space:nowrap}
 
 /* בלי תוכן עניינים במאמר (הבעלים, 21.12): עמודה אחת */
 .lg-g.lg-1{grid-template-columns:minmax(0,1fr)}
 
+/* שיתוף מתחת לתמונה (הבעלים, 22.12): עיגולים לבנים עם קו דק והלוגו בצבע שלו */
+.ps .sh{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+.sh-t{font-weight:700;font-size:16px}
+.ps .sh ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.sh :is(a,button){display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#fff;border:1px solid var(--hair-2,rgba(20,20,20,.16));cursor:pointer;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.sh :is(a,button):hover{border-color:var(--ink,#141414)}
+.sh :is(a,button):focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px}
+.ps .sh img{width:22px;height:22px;border-radius:0}
+.sh-m{font-size:15px;color:var(--ink,#141414)}
+.sh-m:empty{display:none}
+
+/* שאלות נפוצות בסוף מאמר (הבעלים, 22.12): רקע בז' וכרטיס לבן לכל שאלה. התשובות גלויות, בלי לפתוח */
+.ps .pf{margin-top:clamp(40px,4.4vw,60px);padding:clamp(22px,3vw,40px);background:var(--cream,#F5F1EA);border-radius:20px}
+.ps .pf > h2{margin:0 0 clamp(16px,1.8vw,24px)}
+.ps .pf > p{margin-bottom:16px}
+.ps .pf-l{display:grid;gap:12px}
+.ps .pf-q{background:#fff;border:1px solid var(--hair-2,rgba(20,20,20,.12));border-radius:16px;padding:18px 20px}
+.ps .pf-q h3{margin:0;display:flex;gap:12px;align-items:flex-start;font-size:19px;line-height:1.35}
+.ps .pf-q h3::before{content:"?";content:"?"/"";flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:-2px;border-radius:50%;background:var(--ink,#141414);color:#fff;font-size:16px;line-height:1}
+.ps .pf-a{margin-top:8px;padding-inline-start:40px;color:rgba(20,20,20,.86)}
+.ps .pf-a > * + *{margin-top:10px}
+
 /* עוד מאמרים בסוף מאמר (הבעלים, 22.12): כרטיסים עם תמונה כמו בדף הבית, לא רשימת קישורים */
 .lg-mr{margin-top:clamp(48px,5vw,84px)}
 .lg-mr h2{font-size:clamp(22px,2vw,28px);line-height:1.25;margin-bottom:clamp(14px,1.6vw,24px)}
 .lg-mr .ar a{text-decoration:none!important}
+
+/* בטלפון (הבעלים, 22.12): כותרת מודגשת ולא ענקית, תיאור ברוחב 90%, השיתוף בשורה אחת.
+   בסוף הקובץ, כדי לגבור על הכללים הרגילים של השיתוף והשאלות שמעליו */
+@media (max-width:880px){
+  .ap h1{font-size:24px;line-height:1.22}
+  .ap .lead{max-width:90%;font-size:16px}
+  .ps .sh{gap:10px}
+  .sh-t{flex-basis:100%}
+  .ps .sh ul{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:2px}
+  .sh :is(a,button){width:42px;height:42px}
+  .ps .pf{padding:20px 14px}
+  .ps .pf-q{padding:16px}
+  .ps .pf-q h3{font-size:18px;gap:10px}
+  .ps .pf-a{padding-inline-start:0}
+}
 .hi-arrow-left{--i:url(/assets/icons/ui/arrow-left.svg)}
 </style>
 </head>
@@ -899,11 +940,11 @@ html:has(.kc[open]){overflow:hidden}
   </div>
 </div>
 
-<main class="lg bl" id="main" tabindex="-1"><h1>מאמרים</h1><p class="lead">מדריכים לבחירת ספק הסעדה, לאירועים ולשבת.</p><ul class="ar">{{cards}}</ul></main>
+<main class="lg bl" id="main" tabindex="-1"><h1>מאמרים</h1><p class="lead">מדריכים לבחירת ספק הסעדה, לאירועים ולשבת.</p><h2 class="sr-only">כל המאמרים</h2><ul class="ar">{{cards}}</ul></main>
 
 <footer class="footer" id="contact">
   <div class="wrap">
-    <div class="ft-k">
+    <h2 class="sr-only">קישורים באתר</h2>       <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
       <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/friday">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/faq">שאלות נפוצות</a></li></ul></div>
       <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
@@ -920,8 +961,9 @@ html:has(.kc[open]){overflow:hidden}
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><img src="/assets/icons/whatsapp-white.svg" alt=""></a>
+<aside aria-label="קיצורים"><a class="float-wa" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><img src="/assets/icons/whatsapp-white.svg" alt=""></a>
 <button class="float-a11y" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><i class="hi hi-accessibility"></i></button>
+</aside>
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="נגישות">
   <h4>נגישות <button class="ibtn ibtn--line" style="width:36px;height:36px" id="a11yClose" aria-label="סגירה"><i class="hi hi-close"></i></button></h4>
   <div class="a11y-grid">

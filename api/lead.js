@@ -116,25 +116,48 @@ export default async function handler(req, res) {
   }
 
   const { subject, html, text } = buildLeadEmail(data)
+  const recipients = to.split(',').map((s) => s.trim()).filter(Boolean)
+  const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '').trim()) ? String(data.email).trim() : undefined
 
-  try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: `קייטרינג אלגריה <${from}>`,
-        to: to.split(',').map((s) => s.trim()).filter(Boolean),
-        subject,
-        html,
-        text,
-      }),
-    })
-    if (!r.ok) {
-      const detail = await r.text().catch(() => '')
-      return res.status(502).json({ error: 'resend_failed', detail })
+  // שולחים קודם מהדומיין המאומת של העסק. אם Resend דוחה (למשל 403 או 422: דומיין לא מאומת בחשבון הזה),
+  // עוברים לשולח הבא, עד כתובת הבדיקה של Resend כמו בגרסה הקודמת. רק 401 (מפתח שגוי) עוצר הכול,
+  // כי שום שולח לא יעזור. שגיאה זמנית (429 או 5xx) מקבלת ניסיון נוסף באותו שולח.
+  const senders = [...new Set([process.env.LEAD_FROM_EMAIL, 'noreply@alegriacatering.co.il', from].filter(Boolean))]
+  const tried = []
+  for (const sender of senders) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let status = 0, body = ''
+      try {
+        const r = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ from: `קייטרינג אלגריה <${sender}>`, to: recipients, subject, html, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+        })
+        status = r.status
+        body = await r.text().catch(() => '')
+        if (r.ok) {
+          let id = ''
+          try { id = JSON.parse(body).id || '' } catch {}
+          // שורה ביומן לכל פנייה, בלי שם, טלפון או מייל. בדיקת הבוקר סופרת את השורות האלה
+          console.log(JSON.stringify({ lead: 'sent', source: String(data.source || ''), sender: senderKind(sender), id, to: recipients.map(maskEmail), tries: tried.length + 1 }))
+          return res.status(200).json({ ok: true })
+        }
+      } catch (e) {
+        body = String(e && e.message || e)
+      }
+      tried.push({ sender: senderKind(sender), status, error: errorName(body) })
+      if (!(status === 429 || status >= 500 || status === 0)) break
+      await new Promise((ok) => setTimeout(ok, 800))
     }
-    return res.status(200).json({ ok: true })
-  } catch {
-    return res.status(500).json({ error: 'send_error' })
+    if (tried.at(-1).status === 401) break   // מפתח שגוי: שולח אחר לא יעזור
   }
+  console.error(JSON.stringify({ lead: 'failed', source: String(data.source || ''), to: recipients.map(maskEmail), tried }))
+  return res.status(502).json({ error: 'resend_failed' })
+}
+
+const senderKind = (s) => (/@resend\.dev$/i.test(s) ? 'test' : 'domain')
+// o…@gmail.com: מספיק כדי לדעת לאיזו תיבה הפנייה הלכה, בלי לכתוב את הכתובת ביומן
+const maskEmail = (s) => String(s).replace(/^(.)[^@]*@/, '$1…@')
+const errorName = (body) => {
+  try { const j = JSON.parse(body); return String(j.name || j.message || '').slice(0, 120) } catch { return String(body).slice(0, 120) }
 }

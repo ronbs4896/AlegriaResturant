@@ -139,10 +139,24 @@ for (const p of posts) {
   put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
     title: esc(p.title), desc: esc(p.desc),
-    meta: `<span class="lg-a">${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span>${esc(p.author || NAME)}</span></span><time datetime="${p.updated || p.date}">${day(p.updated || p.date)}</time>`,
-    body: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>${body}`,
+    // "רון בן שושן | פורסם: תאריך" (הבעלים, 22.12). התאריך הוא יום הפרסום
+    meta: `${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span class="lg-a"><span>${esc(p.author || NAME)}</span><span class="sep" aria-hidden="true">|</span><span>פורסם: <time datetime="${p.date}">${day(p.date)}</time></span></span>`,
+    cover: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>`,
+    su: encodeURIComponent(`${URL_}/blog/${p.slug}`), st: encodeURIComponent(p.title),
+    body: faqBox(body),
     more: posts.filter((o) => o !== p).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
+}
+// שאלות נפוצות בסוף מאמר (הבעלים, 22.12): מ-"## שאלות נפוצות" ועד הכותרת הבאה נכנס לתיבה, וכל שאלה (###) לכרטיס
+function faqBox(html) {
+  return html.replace(/<h2 id="(s\d+)">(שאלות נפוצות[^<]*)<\/h2>([\s\S]*?)(?=<h2[ >]|$)/, (all, id, head, inner) => {
+    const [pre, ...qs] = inner.split(/(?=<h3>)/)
+    if (!qs.length) return all
+    return `<section class="pf" aria-labelledby="${id}"><h2 id="${id}">${head}</h2>${pre.trim()}<div class="pf-l">${qs.map((x) => {
+      const [, q, a] = x.match(/^<h3>([\s\S]*?)<\/h3>([\s\S]*)$/)
+      return `<div class="pf-q"><h3>${q}</h3><div class="pf-a">${a.trim()}</div></div>`
+    }).join('')}</div></section>`
+  })
 }
 const blogDesc = 'מדריכים של קייטרינג אלגריה: בחירת ספק הסעדה למפעל, כמויות אוכל לאירוע ואוכל לשבת.'
 put('blog.html', shrink(fill(tpl.blog, { head: head({ path: '/blog', title: `מאמרים - ${NAME}`, desc: blogDesc, ld: [crumbs(['מאמרים', '/blog'])] }), cards: posts.map((p) => p.card).join('') })))
@@ -156,7 +170,8 @@ const kept = [...curated.keys()].map((s) => posts.find((p) => p.slug === s)).fil
 const homeCards = [...posts.filter((p) => !curated.has(p.slug)).slice(0, Math.max(0, HOME_CARDS - kept.length)), ...kept].map((p) => p.card).join('')
 for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + homeCards + b) : read(f)))
 
-const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
+// מדיניות הביטולים לא נכנסת למפת האתר (22.12): עמוד משפטי שאין סיבה לקדם בחיפוש. העמוד עצמו נשאר וקישור אליו בפוטר.
+const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html' && f !== 'cancellation.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
 // books/ היא מערכת פנימית שמוגשת דרך rewrite ב-vercel.json
 put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /books\n\nSitemap: ${URL_}/sitemap.xml\n`)
