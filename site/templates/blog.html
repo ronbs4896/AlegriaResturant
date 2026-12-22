@@ -738,6 +738,15 @@ html:has(.evd[open]){overflow:hidden}
   .ps td::before{content:none}
   .ps + .lg-n{order:4}
 }
+
+/* שורת הכותב (הבעלים, 21.12): מימין תמונה ושם, משמאל תאריך אחד. בלי זמן קריאה */
+.lg-by{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px;color:rgba(20,20,20,.8)}
+.lg-by .lg-a{display:flex;align-items:center;gap:10px;color:var(--ink,#141414)}
+.lg-by .av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--cream,#F5F1EA);font-weight:700;font-size:17px;color:var(--ink,#141414)}
+.lg-by time{white-space:nowrap}
+
+/* בלי תוכן עניינים במאמר (הבעלים, 21.12): עמודה אחת */
+.lg-g.lg-1{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>

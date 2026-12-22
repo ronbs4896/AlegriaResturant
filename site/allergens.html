@@ -950,8 +950,10 @@ html:has(.evd[open]){overflow:hidden}
 
   /* תוכן העניינים: פתוח במחשב, סגור בטלפון, ונסגר אחרי בחירה */
   const toc = $('.lg-t'), small = matchMedia('(max-width:880px)');
-  const fit = () => { toc.open = !small.matches; }; fit(); small.addEventListener('change', fit);
-  $$('a', toc).forEach(a => a.addEventListener('click', () => { if (small.matches) toc.open = false; }));
+  if (toc) {   /* במאמרים אין תוכן עניינים (הבעלים, 21.12) */
+    const fit = () => { toc.open = !small.matches; }; fit(); small.addEventListener('change', fit);
+    $$('a', toc).forEach(a => a.addEventListener('click', () => { if (small.matches) toc.open = false; }));
+  }
 
   /* חלונית נגישות */
   const a11yBtn = $('#a11yBtn'), a11yPanel = $('#a11yPanel');

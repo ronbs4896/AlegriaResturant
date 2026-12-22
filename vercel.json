@@ -9,42 +9,42 @@
     {
       "source": "/services",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/services/event-catering",
       "destination": "/events",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/services/friday-meals",
       "destination": "/friday",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/services/:slug",
       "destination": "/factories",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/gallery",
       "destination": "/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/testimonials",
       "destination": "/#reviews",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/menu",
       "destination": "/friday",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/business-catering-south",
       "destination": "/blog/business-catering-south-israel",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [
