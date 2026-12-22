@@ -46,7 +46,7 @@ for (const f of readdirSync(join(ROOT, 'public'))) if (/^[a-f0-9]{32}\.txt$/.tes
 const posts = readdirSync(BLOG).filter((f) => /\.mdx?$/.test(f)).map((f) => {
   const { data, body } = parseFrontmatter(readFileSync(join(BLOG, f), 'utf8'))
   return { ...data, body, slug: data.slug || f.replace(/\.mdx?$/, '') }
-}).filter((p) => !p.draft && p.title && /^[a-z0-9-]+$/.test(p.slug)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+}).filter((p) => !p.draft && p.title && /^[a-z0-9-]+$/.test(p.slug)).sort((a, b) => String(b.date).localeCompare(String(a.date)) || Number(a.priority ?? 50) - Number(b.priority ?? 50) || a.slug.localeCompare(b.slug)) // באותו תאריך: priority בכותרת (נמוך קודם), ואז לפי הכתובת
 
 // תמונות מאמר משרת אחר יורדות לאתר בזמן הבנייה: הדפדפן של הגולש לא פונה לשרת חיצוני (כך כתוב במדיניות הפרטיות)
 const images = new Map()
@@ -77,7 +77,6 @@ for (const p of posts) {
   p.pos = c ? c.match(/style="([^"]+)"/)?.[1] || '' : ''
   p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
 }
-const fresh = posts.filter((p) => !curated.has(p.slug)).map((p) => p.card).join('')
 const missing = [...curated.keys()].filter((s) => !posts.some((p) => p.slug === s))
 if (missing.length) throw new Error('כרטיס בדף הבית בלי מאמר: ' + missing)
 
@@ -146,7 +145,9 @@ put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד
 
 // ---------- שאר העמודים ----------
 const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'))
-for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/<ul class="ar"[^>]*>/, (m) => m + fresh) : read(f)))
+// בדף הבית רק HOME_CARDS המאמרים הראשונים, כדי שהקרוסלה לא תתנפח כשמתווספים מאמרים (22.12)
+const HOME_CARDS = 8
+for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + posts.slice(0, HOME_CARDS).map((p) => p.card).join('') + b) : read(f)))
 
 const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
