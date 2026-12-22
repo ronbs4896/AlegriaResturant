@@ -17,7 +17,7 @@ import { parseFrontmatter } from '../src/lib/frontmatter.js'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = join(ROOT, 'site'), DIST = join(ROOT, 'dist'), BLOG = join(ROOT, 'content', 'blog')
 // תמונת הכותב בשורה שמתחת לכותרת. מי שאין לו תמונה מקבל עיגול עם האות הראשונה
-const PHOTO = { 'אושרית בן שושן': '/assets/img/team/oshrit.webp', 'רון בן שושן': '/assets/img/team/ron.webp' }
+const PHOTO = { 'אושרית בן שושן': '/assets/img/team/oshrit.webp', 'רון בן שושן': '/images/authors/ron.webp' }
 const URL_ = 'https://www.alegriacatering.co.il', NAME = 'קייטרינג אלגריה', DEFAULT_COVER = '/assets/img/real/salads-table.webp'
 const read = (f) => readFileSync(join(SITE, f), 'utf8')
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
