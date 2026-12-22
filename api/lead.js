@@ -119,8 +119,9 @@ export default async function handler(req, res) {
   const recipients = to.split(',').map((s) => s.trim()).filter(Boolean)
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '').trim()) ? String(data.email).trim() : undefined
 
-  // שולחים קודם מהדומיין המאומת של העסק. אם Resend דוחה את השולח (403: דומיין לא מאומת בחשבון הזה,
-  // או כתובת הבדיקה שמוסרת רק לבעל החשבון), עוברים לשולח הבא. שגיאה זמנית (429 או 5xx) מקבלת ניסיון נוסף.
+  // שולחים קודם מהדומיין המאומת של העסק. אם Resend דוחה (למשל 403 או 422: דומיין לא מאומת בחשבון הזה),
+  // עוברים לשולח הבא, עד כתובת הבדיקה של Resend כמו בגרסה הקודמת. רק 401 (מפתח שגוי) עוצר הכול,
+  // כי שום שולח לא יעזור. שגיאה זמנית (429 או 5xx) מקבלת ניסיון נוסף באותו שולח.
   const senders = [...new Set([process.env.LEAD_FROM_EMAIL, 'noreply@alegriacatering.co.il', from].filter(Boolean))]
   const tried = []
   for (const sender of senders) {
@@ -148,7 +149,7 @@ export default async function handler(req, res) {
       if (!(status === 429 || status >= 500 || status === 0)) break
       await new Promise((ok) => setTimeout(ok, 800))
     }
-    if (tried.at(-1).status !== 403) break   // לא בעיה של השולח: שולח אחר לא יעזור
+    if (tried.at(-1).status === 401) break   // מפתח שגוי: שולח אחר לא יעזור
   }
   console.error(JSON.stringify({ lead: 'failed', source: String(data.source || ''), to: recipients.map(maskEmail), tried }))
   return res.status(502).json({ error: 'resend_failed' })
