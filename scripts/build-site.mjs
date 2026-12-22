@@ -149,10 +149,10 @@ for (const p of posts) {
 }
 // שאלות נפוצות בסוף מאמר (הבעלים, 22.12): מ-"## שאלות נפוצות" ועד הכותרת הבאה נכנס לתיבה, וכל שאלה (###) לכרטיס
 function faqBox(html) {
-  return html.replace(/<h2 id="(s\d+)">שאלות נפוצות<\/h2>([\s\S]*?)(?=<h2 |$)/, (all, id, inner) => {
+  return html.replace(/<h2 id="(s\d+)">(שאלות נפוצות[^<]*)<\/h2>([\s\S]*?)(?=<h2[ >]|$)/, (all, id, head, inner) => {
     const [pre, ...qs] = inner.split(/(?=<h3>)/)
     if (!qs.length) return all
-    return `<section class="pf" aria-labelledby="${id}"><h2 id="${id}">שאלות נפוצות</h2>${pre.trim()}<div class="pf-l">${qs.map((x) => {
+    return `<section class="pf" aria-labelledby="${id}"><h2 id="${id}">${head}</h2>${pre.trim()}<div class="pf-l">${qs.map((x) => {
       const [, q, a] = x.match(/^<h3>([\s\S]*?)<\/h3>([\s\S]*)$/)
       return `<div class="pf-q"><h3>${q}</h3><div class="pf-a">${a.trim()}</div></div>`
     }).join('')}</div></section>`
