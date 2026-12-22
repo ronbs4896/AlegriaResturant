@@ -139,10 +139,24 @@ for (const p of posts) {
   put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
     title: esc(p.title), desc: esc(p.desc),
-    meta: `<span class="lg-a">${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span>${esc(p.author || NAME)}</span></span><time datetime="${p.updated || p.date}">${day(p.updated || p.date)}</time>`,
-    body: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>${body}`,
+    // "רון בן שושן | פורסם: תאריך" (הבעלים, 22.12). התאריך הוא יום הפרסום
+    meta: `${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span class="lg-a"><span>${esc(p.author || NAME)}</span><span class="sep" aria-hidden="true">|</span><span>פורסם: <time datetime="${p.date}">${day(p.date)}</time></span></span>`,
+    cover: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>`,
+    su: encodeURIComponent(`${URL_}/blog/${p.slug}`), st: encodeURIComponent(p.title),
+    body: faqBox(body),
     more: posts.filter((o) => o !== p).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
+}
+// שאלות נפוצות בסוף מאמר (הבעלים, 22.12): מ-"## שאלות נפוצות" ועד הכותרת הבאה נכנס לתיבה, וכל שאלה (###) לכרטיס
+function faqBox(html) {
+  return html.replace(/<h2 id="(s\d+)">שאלות נפוצות<\/h2>([\s\S]*?)(?=<h2 |$)/, (all, id, inner) => {
+    const [pre, ...qs] = inner.split(/(?=<h3>)/)
+    if (!qs.length) return all
+    return `<section class="pf" aria-labelledby="${id}"><h2 id="${id}">שאלות נפוצות</h2>${pre.trim()}<div class="pf-l">${qs.map((x) => {
+      const [, q, a] = x.match(/^<h3>([\s\S]*?)<\/h3>([\s\S]*)$/)
+      return `<div class="pf-q"><h3>${q}</h3><div class="pf-a">${a.trim()}</div></div>`
+    }).join('')}</div></section>`
+  })
 }
 const blogDesc = 'מדריכים של קייטרינג אלגריה: בחירת ספק הסעדה למפעל, כמויות אוכל לאירוע ואוכל לשבת.'
 put('blog.html', shrink(fill(tpl.blog, { head: head({ path: '/blog', title: `מאמרים - ${NAME}`, desc: blogDesc, ld: [crumbs(['מאמרים', '/blog'])] }), cards: posts.map((p) => p.card).join('') })))
