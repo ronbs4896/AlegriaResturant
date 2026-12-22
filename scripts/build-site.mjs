@@ -16,6 +16,8 @@ import { parseFrontmatter } from '../src/lib/frontmatter.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SITE = join(ROOT, 'site'), DIST = join(ROOT, 'dist'), BLOG = join(ROOT, 'content', 'blog')
+// תמונת הכותב בשורה שמתחת לכותרת. מי שאין לו תמונה מקבל עיגול עם האות הראשונה
+const PHOTO = { 'אושרית בן שושן': '/assets/img/team/oshrit.webp', 'רון בן שושן': '/assets/img/team/ron.webp' }
 const URL_ = 'https://www.alegriacatering.co.il', NAME = 'קייטרינג אלגריה', DEFAULT_COVER = '/assets/img/real/salads-table.webp'
 const read = (f) => readFileSync(join(SITE, f), 'utf8')
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -111,13 +113,11 @@ for (const p of posts) {
       a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
     },
   }, p.body)))
-  const minutes = Math.max(1, Math.round(p.body.split(/\s+/).length / 200))
   const own = typeof p.jsonLd === 'string' && p.jsonLd.trim() ? p.jsonLd : JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, author: { '@type': 'Person', name: p.author || NAME }, publisher: { '@type': 'Organization', name: NAME }, image: URL_ + p.cover })
   put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
     title: esc(p.title), desc: esc(p.desc),
-    meta: `${esc(p.author || NAME)} · ${day(p.date)} · ${minutes === 1 ? 'דקת קריאה' : `${minutes} דקות קריאה`}`,
-    toc: toc.map(([id, t], i) => `<li><a href="#${id}"><span class="n">${i + 1}.</span><span>${esc(heb(t))}</span></a></li>`).join(''),
+    meta: `<span class="lg-a">${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span>${esc(p.author || NAME)}</span></span><time datetime="${p.updated || p.date}">${day(p.updated || p.date)}</time>`,
     body: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>${body}`,
     more: posts.filter((o) => o !== p).slice(0, 5).map((o) => `<li><a href="/blog/${o.slug}">${esc(o.title)}</a></li>`).join(''),
   })))
@@ -130,7 +130,7 @@ put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד
 const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'))
 for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/<ul class="ar"[^>]*>/, (m) => m + fresh) : read(f)))
 
-const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.date])]
+const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
 // books/ היא מערכת פנימית שמוגשת דרך rewrite ב-vercel.json
 put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /books\n\nSitemap: ${URL_}/sitemap.xml\n`)
