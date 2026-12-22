@@ -23,6 +23,11 @@ const read = (f) => readFileSync(join(SITE, f), 'utf8')
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 // בפונט של האתר למקף העברי אין רוחב, ולכן הוא מוחלף במקף רגיל
 const heb = (s) => String(s || '').replace(/\u05be/g, '-')
+// מירכאות ישרות בטקסט בעברית: הפונט Straight מצייר את " כמו גרש, ו-מע"מ יוצא מע'מ. מחליפים בגרשיים עבריים (״), בראשי תיבות ובמירכאות סביב מילים בעברית (22.12)
+const HQ = /(?<=[\u0590-\u05ff])"(?=[\u0590-\u05ff])|(?<=^|[\s(])"(?=[\u0590-\u05ff])|(?<=[\u0590-\u05ff.,:;!?])"(?=$|[\s.,:;!?)])/g
+const gq = (s) => String(s || '').replace(HQ, '\u05f4')
+// אותו דבר בתוך HTML: רק בטקסט שבין התגיות, לא בערכים של מאפיינים
+const gqHtml = (html) => html.replace(/>([^<]+)</g, (m, s) => '>' + gq(s.replace(/&quot;/g, '"')).replace(/"/g, '&quot;') + '<')
 // מספר טלפון בתוך טקסט בעברית: בלי בידוד הוא מתהפך ונשבר בסוף שורה ("ל-054-543-7526" יוצא "054-543-7526-ל"). רק בטקסט, לא בתוך תגיות
 const PHONE = /(^|[^\d])(0\d{1,2}-\d{3}-\d{4})(?!\d)/g
 const tels = (html) => html.replace(/>([^<]+)</g, (m, s) => '>' + s.replace(PHONE, (x, pre, n) => `${pre}<bdi dir="ltr" style="white-space:nowrap">${n}</bdi>`) + '<')
@@ -72,7 +77,7 @@ const curated = new Map([...home.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">[\
 const day = (d) => String(d || '').split('-').reverse().map(Number).join('.')
 for (const p of posts) {
   const c = curated.get(p.slug)
-  p.title = heb(p.title); p.desc = heb(p.description || p.excerpt)
+  p.title = gq(heb(p.title)); p.desc = gq(heb(p.description || p.excerpt))
   p.cover = c ? c.match(/src="([^"]+)"/)[1] : (await local(p.cover)) || DEFAULT_COVER
   p.pos = c ? c.match(/style="([^"]+)"/)?.[1] || '' : ''
   p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
@@ -120,7 +125,7 @@ for (const p of posts) {
   const toc = [], inBody = new Map()
   for (const m of p.body.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)/g)) inBody.set(m[1], await local(m[1]))
   const h = React.createElement
-  const body = tels(heb(renderToStaticMarkup(h(ReactMarkdown, {
+  const body = tels(gqHtml(heb(renderToStaticMarkup(h(ReactMarkdown, {
     remarkPlugins: [remarkGfm],
     components: {
       h1: ({ children }) => h('h2', null, children),
@@ -129,7 +134,7 @@ for (const p of posts) {
       table: ({ children }) => h('div', { className: 'tw' }, h('table', null, children)),
       a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
     },
-  }, p.body))))
+  }, p.body)))))
   const own = typeof p.jsonLd === 'string' && p.jsonLd.trim() ? p.jsonLd : JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, author: { '@type': 'Person', name: p.author || NAME }, publisher: { '@type': 'Organization', name: NAME }, image: URL_ + p.cover })
   put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),

@@ -685,6 +685,8 @@ html:has(.evd[open]){overflow:hidden}
 .lg a:not(.btn):not(.lg-t a){text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .lg table{width:100%;border-collapse:collapse;margin:14px 0 16px;font-size:17px;line-height:1.45;text-align:center}
 .lg th,.lg td{padding:14px 12px;border:1px solid var(--hair-2);vertical-align:middle;text-align:center;overflow-wrap:anywhere}
+/* בטבלאות במאמרים מילה לא נשברת באמצע: anywhere מכווץ את העמודה הראשונה בטלפון (22.12) */
+.ps th,.ps td{overflow-wrap:break-word}
 .lg thead th{background:var(--night);color:#fff}
 .lg tbody th{background:var(--cream)}
 .lg-c bdi,.lg-b bdi{white-space:nowrap}   /* טלפון ושעות לא נשברים באמצע */
