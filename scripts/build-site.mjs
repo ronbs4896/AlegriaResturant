@@ -40,6 +40,7 @@ mkdirSync(DIST, { recursive: true })
 cpSync(join(SITE, 'assets'), join(DIST, 'assets'), { recursive: true })
 if (existsSync(join(ROOT, 'public', 'images'))) cpSync(join(ROOT, 'public', 'images'), join(DIST, 'images'), { recursive: true }) // כתובות של תמונות שכבר בשימוש
 for (const f of readdirSync(SITE)) if (/\.(ico|png|webmanifest)$/.test(f)) cpSync(join(SITE, f), join(DIST, f))
+for (const f of readdirSync(join(ROOT, 'public'))) if (/^[a-f0-9]{32}\.txt$/.test(f)) cpSync(join(ROOT, 'public', f), join(DIST, f)) // מפתח IndexNow, חייב לשבת בשורש האתר (scripts/indexnow.mjs)
 
 // ---------- המאמרים ----------
 const posts = readdirSync(BLOG).filter((f) => /\.mdx?$/.test(f)).map((f) => {
