@@ -23,6 +23,9 @@ const read = (f) => readFileSync(join(SITE, f), 'utf8')
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 // בפונט של האתר למקף העברי אין רוחב, ולכן הוא מוחלף במקף רגיל
 const heb = (s) => String(s || '').replace(/\u05be/g, '-')
+// מספר טלפון בתוך טקסט בעברית: בלי בידוד הוא מתהפך ונשבר בסוף שורה ("ל-054-543-7526" יוצא "054-543-7526-ל"). רק בטקסט, לא בתוך תגיות
+const PHONE = /(^|[^\d])(0\d{1,2}-\d{3}-\d{4})(?!\d)/g
+const tels = (html) => html.replace(/>([^<]+)</g, (m, s) => '>' + s.replace(PHONE, (x, pre, n) => `${pre}<bdi dir="ltr" style="white-space:nowrap">${n}</bdi>`) + '<')
 const put = (f, s) => { const p = join(DIST, f); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s) }
 // החלפה בלי משמעות מיוחדת לסימן $
 const fill = (t, o) => Object.entries(o).reduce((s, [k, v]) => { if (!s.includes(`{{${k}}}`)) throw new Error(`חסר {{${k}}} בתבנית`); return s.split(`{{${k}}}`).join(v) }, t)
@@ -103,7 +106,7 @@ for (const p of posts) {
   const toc = [], inBody = new Map()
   for (const m of p.body.matchAll(/!\[[^\]]*\]\((https?:[^)\s]+)/g)) inBody.set(m[1], await local(m[1]))
   const h = React.createElement
-  const body = heb(renderToStaticMarkup(h(ReactMarkdown, {
+  const body = tels(heb(renderToStaticMarkup(h(ReactMarkdown, {
     remarkPlugins: [remarkGfm],
     components: {
       h1: ({ children }) => h('h2', null, children),
@@ -112,7 +115,7 @@ for (const p of posts) {
       table: ({ children }) => h('div', { className: 'tw' }, h('table', null, children)),
       a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
     },
-  }, p.body)))
+  }, p.body))))
   const own = typeof p.jsonLd === 'string' && p.jsonLd.trim() ? p.jsonLd : JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, datePublished: p.date, author: { '@type': 'Person', name: p.author || NAME }, publisher: { '@type': 'Organization', name: NAME }, image: URL_ + p.cover })
   put(`blog/${p.slug}.html`, shrink(fill(tpl.article, {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
