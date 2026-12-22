@@ -145,9 +145,11 @@ put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד
 
 // ---------- שאר העמודים ----------
 const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'))
-// בדף הבית רק HOME_CARDS המאמרים הראשונים, כדי שהקרוסלה לא תתנפח כשמתווספים מאמרים (22.12)
+// בדף הבית עד HOME_CARDS כרטיסים: הכרטיסים הקבועים מ-site/index.html נשארים לפי הסדר שלהם, ומאמרים חדשים ממלאים רק את המקומות הפנויים לפניהם (22.12)
 const HOME_CARDS = 8
-for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + posts.slice(0, HOME_CARDS).map((p) => p.card).join('') + b) : read(f)))
+const kept = [...curated.keys()].map((s) => posts.find((p) => p.slug === s)).filter(Boolean)
+const homeCards = [...posts.filter((p) => !curated.has(p.slug)).slice(0, Math.max(0, HOME_CARDS - kept.length)), ...kept].map((p) => p.card).join('')
+for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + homeCards + b) : read(f)))
 
 const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
