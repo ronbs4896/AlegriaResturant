@@ -24,6 +24,9 @@ jobs:
         with:
           ref: ${{ github.event.deployment.sha || github.sha }}
           fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: העמודים שהשתנו בפריסה הזאת
         if: github.event_name == 'deployment_status'
         env:
