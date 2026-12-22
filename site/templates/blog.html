@@ -517,6 +517,8 @@ html:has(.evd[open]){overflow:hidden}
 .dr-item small{font-size:13px}
 .dr-title{font-size:19px;margin-bottom:2px}
 .dr-foot .btn{min-height:46px;font-size:15px}
+/* טקסט לקורא מסך בלבד (22.12) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
@@ -899,11 +901,11 @@ html:has(.kc[open]){overflow:hidden}
   </div>
 </div>
 
-<main class="lg bl" id="main" tabindex="-1"><h1>מאמרים</h1><p class="lead">מדריכים לבחירת ספק הסעדה, לאירועים ולשבת.</p><ul class="ar">{{cards}}</ul></main>
+<main class="lg bl" id="main" tabindex="-1"><h1>מאמרים</h1><p class="lead">מדריכים לבחירת ספק הסעדה, לאירועים ולשבת.</p><h2 class="sr-only">כל המאמרים</h2><ul class="ar">{{cards}}</ul></main>
 
 <footer class="footer" id="contact">
   <div class="wrap">
-    <div class="ft-k">
+    <h2 class="sr-only">קישורים באתר</h2>       <div class="ft-k">
       <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
       <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="/#areas">אזורי השירות</a></li><li><a href="/friday">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/faq">שאלות נפוצות</a></li></ul></div>
       <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
@@ -920,8 +922,9 @@ html:has(.kc[open]){overflow:hidden}
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><img src="/assets/icons/whatsapp-white.svg" alt=""></a>
+<aside aria-label="קיצורים"><a class="float-wa" href="https://wa.me/972545437526" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><img src="/assets/icons/whatsapp-white.svg" alt=""></a>
 <button class="float-a11y" id="a11yBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><i class="hi hi-accessibility"></i></button>
+</aside>
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="נגישות">
   <h4>נגישות <button class="ibtn ibtn--line" style="width:36px;height:36px" id="a11yClose" aria-label="סגירה"><i class="hi hi-close"></i></button></h4>
   <div class="a11y-grid">

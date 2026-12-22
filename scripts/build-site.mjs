@@ -156,7 +156,8 @@ const kept = [...curated.keys()].map((s) => posts.find((p) => p.slug === s)).fil
 const homeCards = [...posts.filter((p) => !curated.has(p.slug)).slice(0, Math.max(0, HOME_CARDS - kept.length)), ...kept].map((p) => p.card).join('')
 for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + homeCards + b) : read(f)))
 
-const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
+// מדיניות הביטולים לא נכנסת למפת האתר (22.12): עמוד משפטי שאין סיבה לקדם בחיפוש. העמוד עצמו נשאר וקישור אליו בפוטר.
+const urls = [['/', 1], ...pages.filter((f) => f !== 'index.html' && f !== 'cancellation.html').map((f) => ['/' + f.replace('.html', '')]), ['/blog'], ...posts.map((p) => [`/blog/${p.slug}`, 0, p.updated || p.date])]
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, , d]) => `  <url><loc>${URL_}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`)
 // books/ היא מערכת פנימית שמוגשת דרך rewrite ב-vercel.json
 put('robots.txt', `User-agent: *\nAllow: /\nDisallow: /books\n\nSitemap: ${URL_}/sitemap.xml\n`)
