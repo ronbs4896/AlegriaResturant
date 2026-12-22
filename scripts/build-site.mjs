@@ -101,6 +101,20 @@ ${ld.map((j) => `<script type="application/ld+json">${j.replace(/</g, '\\u003c')
 
 const crumbs = (...c) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[NAME, '/'], ...c].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: URL_ + p })) })
 const text = (n) => (typeof n === 'string' ? n : Array.isArray(n) ? n.map(text).join('') : n?.props ? text(n.props.children) : '')
+// מידות של תמונה מקומית (webp או png), כדי שהטקסט לא יקפוץ כשהתמונה נטענת (22.12)
+const dims = (src) => {
+  const f = [join(ROOT, 'public', src), join(DIST, src)].find((x) => existsSync(x))
+  if (!f) return {}
+  const b = readFileSync(f)
+  if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const c = b.toString('ascii', 12, 16)
+    if (c === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) }
+    if (c === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff }
+    if (c === 'VP8L') { const n = b.readUInt32LE(21); return { width: 1 + (n & 0x3fff), height: 1 + ((n >>> 14) & 0x3fff) } }
+  }
+  if (b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }
+  return {}
+}
 const tpl = { article: read('templates/article.html'), blog: read('templates/blog.html'), nf: read('templates/404.html') }
 
 for (const p of posts) {
@@ -112,7 +126,7 @@ for (const p of posts) {
     components: {
       h1: ({ children }) => h('h2', null, children),
       h2: ({ children }) => { const id = `s${toc.length + 1}`; toc.push([id, text(children)]); return h('h2', { id }, children) },
-      img: ({ src, alt }) => { const u = /^https?:/.test(src) ? inBody.get(src) : src; return u ? h('img', { src: u, alt: alt || '', loading: 'lazy' }) : null },
+      img: ({ src, alt }) => { const u = /^https?:/.test(src) ? inBody.get(src) : src; return u ? h('img', { src: u, alt: alt || '', loading: 'lazy', ...dims(u) }) : null },
       table: ({ children }) => h('div', { className: 'tw' }, h('table', null, children)),
       a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
     },
