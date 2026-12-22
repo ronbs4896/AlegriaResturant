@@ -40,6 +40,7 @@ mkdirSync(DIST, { recursive: true })
 cpSync(join(SITE, 'assets'), join(DIST, 'assets'), { recursive: true })
 if (existsSync(join(ROOT, 'public', 'images'))) cpSync(join(ROOT, 'public', 'images'), join(DIST, 'images'), { recursive: true }) // כתובות של תמונות שכבר בשימוש
 for (const f of readdirSync(SITE)) if (/\.(ico|png|webmanifest)$/.test(f)) cpSync(join(SITE, f), join(DIST, f))
+for (const f of readdirSync(join(ROOT, 'public'))) if (/^[a-f0-9]{32}\.txt$/.test(f)) cpSync(join(ROOT, 'public', f), join(DIST, f)) // מפתח IndexNow, חייב לשבת בשורש האתר (scripts/indexnow.mjs)
 
 // ---------- המאמרים ----------
 const posts = readdirSync(BLOG).filter((f) => /\.mdx?$/.test(f)).map((f) => {
@@ -122,7 +123,7 @@ for (const p of posts) {
     title: esc(p.title), desc: esc(p.desc),
     meta: `<span class="lg-a">${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span>${esc(p.author || NAME)}</span></span><time datetime="${p.updated || p.date}">${day(p.updated || p.date)}</time>`,
     body: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>${body}`,
-    more: posts.filter((o) => o !== p).slice(0, 5).map((o) => `<li><a href="/blog/${o.slug}">${esc(o.title)}</a></li>`).join(''),
+    more: posts.filter((o) => o !== p).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
 }
 const blogDesc = 'מדריכים של קייטרינג אלגריה: בחירת ספק הסעדה למפעל, כמויות אוכל לאירוע ואוכל לשבת.'
