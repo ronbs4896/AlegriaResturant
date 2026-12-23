@@ -927,7 +927,7 @@ html:has(.kc[open]){overflow:hidden}
   <div class="wrap qs">
     <div class="qs-i" data-reveal><img src="/assets/img/real/plate-chicken-black.webp" alt="צלחת עוף עם חומוס וירקות, ולידה סלטים ולחם" loading="lazy"></div>
     <div><h2 class="h2" id="h-faq">שאלות נפוצות</h2>
-      <div data-stagger><details name="faq" open><summary>מאיזה גודל מפעל אתם עובדים?<i aria-hidden="true"></i></summary><p>ממפעלים ומשרדים של 50 עובדים, ועד אתרים של 1,000 עובדים.</p></details><details name="faq"><summary>האוכל כשר?<i aria-hidden="true"></i></summary><p>כן, בתעודת כשרות של הרבנות קריית גת. המטבח בשרי, בלי מוצרי חלב בכלל.</p></details><details name="faq"><summary>איך העובדים בוחרים ארוחה?<i aria-hidden="true"></i></summary><p>באפליקציה של קייטרינג אלגריה, בטלפון או בדפדפן. התפריט לשבוע הבא מתפרסם מראש, וכל עובד בוחר מה יאכל בכל יום.</p></details><details name="faq"><summary>מה קורה עם עובד שלא בחר?<i aria-hidden="true"></i></summary><p>הנציג במפעל רואה מי לא בחר, ויכול לבחור בשמו.</p></details><details name="faq"><summary>אפשר לבטל ארוחה?<i aria-hidden="true"></i></summary><p>נציג המפעל מבטל עד 20:00 ביום העבודה שלפני. לארוחה של יום ראשון, עד חמישי ב-20:00.</p></details><details name="faq"><summary>איך מתחילים?<i aria-hidden="true"></i></summary><p>כותבים לנו כמה עובדים יש ואיפה המפעל. נחזור אליכם עם הצעה.</p></details></div>
+      <div data-stagger><details name="faq" open><summary>מאיזה גודל מפעל אתם עובדים?<i aria-hidden="true"></i></summary><p>ממפעלים ומשרדים של 50 עובדים, ועד אתרים של 1,000 עובדים.</p></details><details name="faq"><summary>האוכל כשר?<i aria-hidden="true"></i></summary><p>כן, בתעודת כשרות של הרבנות קריית גת. המטבח בשרי, בלי מוצרי חלב בכלל. <a href="/assets/img/kashrut-certificate.pdf" data-kc>לצפייה בתעודה</a></p></details><details name="faq"><summary>איך העובדים בוחרים ארוחה?<i aria-hidden="true"></i></summary><p>באפליקציה של קייטרינג אלגריה, בטלפון או בדפדפן. התפריט לשבוע הבא מתפרסם מראש, וכל עובד בוחר מה יאכל בכל יום.</p></details><details name="faq"><summary>מה קורה עם עובד שלא בחר?<i aria-hidden="true"></i></summary><p>הנציג במפעל רואה מי לא בחר, ויכול לבחור בשמו.</p></details><details name="faq"><summary>אפשר לבטל ארוחה?<i aria-hidden="true"></i></summary><p>נציג המפעל מבטל עד 20:00 ביום העבודה שלפני. לארוחה של יום ראשון, עד חמישי ב-20:00.</p></details><details name="faq"><summary>איך מתחילים?<i aria-hidden="true"></i></summary><p>כותבים לנו כמה עובדים יש ואיפה המפעל. נחזור אליכם עם הצעה.</p></details></div>
       <div class="qs-m"><a class="btn btn--secondary" href="/faq">לכל השאלות</a></div></div>
   </div>
 </section>
@@ -1009,7 +1009,7 @@ html:has(.kc[open]){overflow:hidden}
   /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
   const kc = $('#kc');
   if (kc) {
-    $$('[data-kc]').forEach(b => b.addEventListener('click', () => { closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
+    $$('[data-kc]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
     $('.kc-x', kc).addEventListener('click', () => kc.close());
     kc.addEventListener('click', e => { if (e.target === kc) kc.close(); });
   }

@@ -967,7 +967,7 @@ html:has(.kc[open]){overflow:hidden}
   /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
   const kc = $('#kc');
   if (kc) {
-    $$('[data-kc]').forEach(b => b.addEventListener('click', () => { closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
+    $$('[data-kc]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); closeMenu(); kc.showModal(); $('.kc-x', kc).focus({ preventScroll: true }); }));
     $('.kc-x', kc).addEventListener('click', () => kc.close());
     kc.addEventListener('click', e => { if (e.target === kc) kc.close(); });
   }
