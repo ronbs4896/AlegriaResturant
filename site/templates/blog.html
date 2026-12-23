@@ -826,14 +826,25 @@ html:has(.kc[open]){overflow:hidden}
   .ap-b,.ap-s{display:block;grid-row:1/5;align-self:stretch}
   .ap-b{grid-column:1}
   .ap-s{grid-column:3}
-  .ap-b > a,.ap-s > div{position:sticky;top:96px}
+  .ap-b > div,.ap-s > div{position:sticky;top:96px}
   /* הגובה נגמר מעל כפתורי הוואטסאפ והנגישות שצפים בפינות */
-  .ap-b > a{display:flex;flex-direction:column;height:min(620px,calc(100vh - 270px));min-height:400px;border-radius:20px;overflow:hidden;padding:26px 20px 20px;background:#dbe1e1;color:var(--ink,#141414);text-align:center;text-decoration:none!important}
-  .ap-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-  .ap-b :is(strong,span,.btn){position:relative}
-  .ap-b strong{font-size:clamp(22px,1.9vw,28px);line-height:1.15}
-  .ap-b span{margin-top:8px;text-wrap:balance;font-size:17px;line-height:1.4;-webkit-text-stroke:.4px currentColor}
-  .ap-b .btn{align-self:center;margin-top:16px}
+  .ap-b > div{display:flex;flex-direction:column;height:min(620px,calc(100vh - 270px));border-radius:20px;overflow:hidden;background:var(--night,#111);color:#fff}
+  /* התמונה מקבלת את הגובה שנשאר, והשירותים תמיד מופיעים במלואם */
+  .ap-p{position:relative;flex:1 1 0;min-height:0}
+  .ap-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ap-p::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,17,17,0) 45%,#111)}
+  .ap-c{flex:none;padding:12px clamp(14px,1.25vw,22px) 18px}
+  .ap-c h2{font-size:23px;line-height:1.2}
+  .ap-c p{margin-top:2px;font-size:16px;line-height:1.4;-webkit-text-stroke:.4px currentColor}
+  .ap-c ul{list-style:none;margin:8px 0 14px}
+  .ap-c li + li{border-top:1px solid rgba(255,255,255,.16)}
+  .ap-c li a{display:flex;align-items:center;gap:9px;white-space:nowrap;min-height:43px;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none!important}
+  .ap-c li a .hi{font-size:20px}
+  .ap-c li a .hi-chevron-left{font-size:16px;margin-inline-start:auto;transition:translate var(--t2) var(--ease)}
+  .ap-c li a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:5px}
+  .ap-c li a:hover .hi-chevron-left{translate:-4px 0}
+  .ap-c :is(li a,.btn):focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .ap-c .btn{display:flex;width:100%;padding:0 12px}
   .ap-t{font-weight:700;font-size:18px;margin-bottom:14px}
   .ap-s ul{list-style:none;display:grid;gap:18px}
   .ap-s a{display:block;text-decoration:none!important;font-weight:700;font-size:17px;line-height:1.3}
@@ -841,7 +852,7 @@ html:has(.kc[open]){overflow:hidden}
   .ap-s a:hover span,.ap-s a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
 }
 /* במסך נמוך שלושה כרטיסים לא נכנסים מעל כפתור הנגישות */
-@media (min-width:1200px) and (max-height:780px){.ap-s li:nth-child(3){display:none}}
+@media (min-width:1200px) and (max-height:780px){.ap-s li:nth-child(3),.ap-p{display:none}.ap-b > div{height:auto}.ap-c{padding-top:18px}}
 .hi-arrow-left{--i:url(/assets/icons/ui/arrow-left.svg)}
 </style>
 </head>
