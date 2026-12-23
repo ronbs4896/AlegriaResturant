@@ -119,6 +119,34 @@ const dims = (src) => {
   if (b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }
   return {}
 }
+// הצדדים של המאמר במחשב (הבעלים, 23.12): מימין באנר לאורך לפי הנושא, ומשמאל שלושה מאמרים מאותו נושא.
+// הקטגוריה לא מספיקה: ב"מדריכים" יש גם מפעלים וגם אירועים. מאמר חדש שלא ברשימה מקבל את הבאנר של המפעלים
+const EVENTS = { // הכותרת בבאנר, והמקום בעמוד האירועים
+  'azkara-catering': ['קייטרינג לאזכרה', 'azkara'],
+  'bar-mitzvah-catering': ['קייטרינג לבר מצווה', ''],
+  'bar-mitzvah-synagogue': ['קידוש לבר מצווה', ''],
+  'birthday-catering-home': ['קייטרינג ליום הולדת', 'birthday'],
+  'catering-kiryat-gat': ['קייטרינג לאירועים', ''],
+  'corporate-event-catering': ['קייטרינג לאירוע חברה', 'company'],
+  'how-much-food-per-guest-event-catering': ['קייטרינג לאירועים', ''],
+  'moroccan-event-catering': ['קייטרינג מרוקאי לאירוע', ''],
+  'shabbat-chatan-catering': ['קייטרינג לשבת חתן', 'shabbat'],
+  'shabbat-chatan-menu': ['קייטרינג לשבת חתן', 'shabbat'],
+}
+const topicOf = (p) => (EVENTS[p.slug] ? 'events' : p.category === 'אוכל לשבת' ? 'friday' : 'factories')
+const BANNER = {
+  factories: ['הסעדה למפעלים', 'ארוחות צהריים חמות וכשרות לעובדים, בתפריט שמתחלף כל שבוע'],
+  friday: ['מכירת שישי', 'אוכל מוכן לשבת, כל שישי 7:00 עד 14:00, הזית 118 קריית גת'],
+  events: ['', 'מטבח כשר בקריית גת, מעל 20 שנה'],
+}
+const banner = (p) => {
+  const t = topicOf(p), [title, line] = BANNER[t], [name, at] = EVENTS[p.slug] || [title, '']
+  return `<a href="/${t}${at && `#${at}`}"><img src="/assets/img/banner/${t}.webp" alt="" width="720" height="1560" loading="lazy"><strong>${esc(name)}</strong><span>${esc(line)}</span><b class="btn btn--primary">לפרטים</b></a>`
+}
+// השלושה הבאים באותו נושא, במעגל: כך כל מאמר מקבל קישורים, גם הישנים. הכותרת קצרה: עד הנקודתיים, הפסיק או סימן השאלה
+const sideOf = (p) => { const g = posts.filter((o) => topicOf(o) === topicOf(p)), i = g.indexOf(p); return [1, 2, 3].map((n) => g[(i + n) % g.length]).filter((o, n, a) => o !== p && a.indexOf(o) === n) }
+const short = (t) => { const m = t.match(/^[^:,?]+\??/)[0].trim(); return m.length < 10 ? t : m }
+
 const tpl = { article: read('templates/article.html'), blog: read('templates/blog.html'), nf: read('templates/404.html') }
 
 for (const p of posts) {
@@ -144,7 +172,9 @@ for (const p of posts) {
     cover: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>`,
     su: encodeURIComponent(`${URL_}/blog/${p.slug}`), st: encodeURIComponent(p.title),
     body: faqBox(body),
-    more: posts.filter((o) => o !== p).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
+    banner: banner(p),
+    side: sideOf(p).map((o) => `<li><a href="/blog/${o.slug}"><img src="${esc(o.cover)}" alt="" loading="lazy"${o.pos ? ` style="${o.pos}"` : ''}><span>${esc(short(o.title))}</span></a></li>`).join(''),
+    more: posts.filter((o) => o !== p && !sideOf(p).includes(o)).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
 }
 // שאלות נפוצות בסוף מאמר (הבעלים, 22.12): מ-"## שאלות נפוצות" ועד הכותרת הבאה נכנס לתיבה, וכל שאלה (###) לכרטיס
