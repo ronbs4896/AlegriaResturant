@@ -808,6 +808,40 @@ html:has(.kc[open]){overflow:hidden}
   .ps .pf-q h3{font-size:18px;gap:10px}
   .ps .pf-a{padding-inline-start:0}
 }
+
+/* המאמר במרכז (הבעלים, 23.12): "מימין לשמאל אבל ממורכז", באנר לאורך מימין ומאמרים מאותו נושא משמאל.
+   רק במחשב. שתי עמודות הצד באותו רוחב, אחרת המאמר לא באמת במרכז. בטלפון ובטאבלט הצדדים מוסתרים */
+.ap-b,.ap-s{display:none}
+@media (min-width:881px){
+  .ap > :is(h1,.lead,.lg-by),.ap .ps{width:100%;max-width:800px;margin-inline:auto}
+  .ap h1{font-size:clamp(30px,2.7vw,40px);line-height:1.15}
+  .ap .lead{margin-top:14px}
+}
+@media (min-width:1200px){
+  .ap{--side:clamp(204px,17vw,320px);display:grid;grid-template-columns:var(--side) minmax(0,820px) var(--side);column-gap:clamp(34px,3.4vw,64px);justify-content:space-between;align-items:start}
+  .ap .lg-g,.ap .lg-x{display:contents}
+  .ap > :is(h1,.lead,.lg-by),.ap .ps{grid-column:2;max-width:none;margin-inline:0}
+  .ap .ps{margin-top:clamp(24px,2.4vw,36px)}
+  .ap .lg-mr{grid-column:1/-1;grid-row:5}
+  .ap-b,.ap-s{display:block;grid-row:1/5;align-self:stretch}
+  .ap-b{grid-column:1}
+  .ap-s{grid-column:3}
+  .ap-b > a,.ap-s > div{position:sticky;top:96px}
+  /* הגובה נגמר מעל כפתורי הוואטסאפ והנגישות שצפים בפינות */
+  .ap-b > a{display:flex;flex-direction:column;height:min(620px,calc(100vh - 270px));min-height:400px;border-radius:20px;overflow:hidden;padding:26px 20px 20px;background:#dbe1e1;color:var(--ink,#141414);text-align:center;text-decoration:none!important}
+  .ap-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+  .ap-b :is(strong,span,.btn){position:relative}
+  .ap-b strong{font-size:clamp(22px,1.9vw,28px);line-height:1.15}
+  .ap-b span{margin-top:8px;text-wrap:balance;font-size:17px;line-height:1.4;-webkit-text-stroke:.4px currentColor}
+  .ap-b .btn{align-self:center;margin-top:16px}
+  .ap-t{font-weight:700;font-size:18px;margin-bottom:14px}
+  .ap-s ul{list-style:none;display:grid;gap:18px}
+  .ap-s a{display:block;text-decoration:none!important;font-weight:700;font-size:17px;line-height:1.3}
+  .ap-s img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:8px}
+  .ap-s a:hover span,.ap-s a:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+}
+/* במסך נמוך שלושה כרטיסים לא נכנסים מעל כפתור הנגישות */
+@media (min-width:1200px) and (max-height:780px){.ap-s li:nth-child(3){display:none}}
 </style>
 </head>
 <body>
