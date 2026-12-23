@@ -119,29 +119,15 @@ const dims = (src) => {
   if (b.readUInt32BE(0) === 0x89504e47) return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) }
   return {}
 }
-// הצדדים של המאמר במחשב (הבעלים, 23.12): מימין באנר לאורך לפי הנושא, ומשמאל שלושה מאמרים מאותו נושא.
-// הקטגוריה לא מספיקה: ב"מדריכים" יש גם מפעלים וגם אירועים. מאמר חדש שלא ברשימה מקבל את הבאנר של המפעלים
-const EVENTS = { // הכותרת בבאנר, והמקום בעמוד האירועים
-  'azkara-catering': ['קייטרינג לאזכרה', 'azkara'],
-  'bar-mitzvah-catering': ['קייטרינג לבר מצווה', ''],
-  'bar-mitzvah-synagogue': ['קידוש לבר מצווה', ''],
-  'birthday-catering-home': ['קייטרינג ליום הולדת', 'birthday'],
-  'catering-kiryat-gat': ['קייטרינג לאירועים', ''],
-  'corporate-event-catering': ['קייטרינג לאירוע חברה', 'company'],
-  'how-much-food-per-guest-event-catering': ['קייטרינג לאירועים', ''],
-  'moroccan-event-catering': ['קייטרינג מרוקאי לאירוע', ''],
-  'shabbat-chatan-catering': ['קייטרינג לשבת חתן', 'shabbat'],
-  'shabbat-chatan-menu': ['קייטרינג לשבת חתן', 'shabbat'],
-}
-const topicOf = (p) => (EVENTS[p.slug] ? 'events' : p.category === 'אוכל לשבת' ? 'friday' : 'factories')
-const BANNER = {
-  factories: ['הסעדה למפעלים', 'ארוחות צהריים חמות וכשרות לעובדים, בתפריט שמתחלף כל שבוע'],
-  friday: ['מכירת שישי', 'אוכל מוכן לשבת, כל שישי 7:00 עד 14:00, הזית 118 קריית גת'],
-  events: ['', 'מטבח כשר בקריית גת, מעל 20 שנה'],
-}
+// הצדדים של המאמר במחשב (הבעלים, 23.12): מימין באנר עם כל השירותים ("יותר מקצועי ויציג את השירותים"),
+// ומשמאל שלושה מאמרים מאותו נושא. התמונה והכפתור בבאנר לפי הנושא.
+// הקטגוריה לא מספיקה: ב"מדריכים" יש גם מפעלים וגם אירועים. מאמר חדש שלא ברשימה נחשב מאמר על מפעלים
+const EVENTS = new Set(['azkara-catering', 'bar-mitzvah-catering', 'bar-mitzvah-synagogue', 'birthday-catering-home', 'catering-kiryat-gat', 'corporate-event-catering', 'how-much-food-per-guest-event-catering', 'moroccan-event-catering', 'shabbat-chatan-catering', 'shabbat-chatan-menu'])
+const topicOf = (p) => (EVENTS.has(p.slug) ? 'events' : p.category === 'אוכל לשבת' ? 'friday' : 'factories')
+const SERVICES = [['/factories', 'factory', 'הסעדה למפעלים'], ['/friday', 'pot', 'מכירת שישי'], ['/events#company', 'briefcase', 'אירועי חברה'], ['/events#shabbat', 'wine', 'שבת חתן'], ['/events#azkara', 'flower', 'אזכרה'], ['/events#birthday', 'party', 'ימי הולדת']]
 const banner = (p) => {
-  const t = topicOf(p), [title, line] = BANNER[t], [name, at] = EVENTS[p.slug] || [title, '']
-  return `<a href="/${t}${at && `#${at}`}"><img src="/assets/img/banner/${t}.webp" alt="" width="720" height="1560" loading="lazy"><strong>${esc(name)}</strong><span>${esc(line)}</span><b class="btn btn--primary">לפרטים</b></a>`
+  const t = topicOf(p), [label, msg] = t === 'friday' ? ['להזמנה לשישי', 'היי, אשמח להזמין ממכירת שישי.'] : ['הצעת מחיר', `היי, קראתי באתר את המאמר "${p.title}" ואשמח להצעת מחיר.`]
+  return `<div><div class="ap-p"><img src="/assets/img/banner/services-${t}.webp" alt="" width="720" height="520" loading="lazy"></div><div class="ap-c"><h2>השירותים שלנו</h2><p>מטבח כשר, מעל 20 שנה</p><ul>${SERVICES.map(([u, i, n]) => `<li><a href="${u}"><i class="hi hi-${i}" aria-hidden="true"></i><span>${n}</span><i class="hi hi-chevron-left" aria-hidden="true"></i></a></li>`).join('')}</ul><a class="btn btn--light" href="https://wa.me/972545437526?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20">${label}</a></div></div>`
 }
 // השלושה הבאים באותו נושא, במעגל: כך כל מאמר מקבל קישורים, גם הישנים. הכותרת קצרה: עד הנקודתיים, הפסיק או סימן השאלה
 const sideOf = (p) => { const g = posts.filter((o) => topicOf(o) === topicOf(p)), i = g.indexOf(p); return [1, 2, 3].map((n) => g[(i + n) % g.length]).filter((o, n, a) => o !== p && a.indexOf(o) === n) }
