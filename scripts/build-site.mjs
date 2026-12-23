@@ -158,7 +158,8 @@ function faqBox(html) {
     }).join('')}</div></section>`
   })
 }
-const blogDesc = 'מדריכים של קייטרינג אלגריה: בחירת ספק הסעדה למפעל, כמויות אוכל לאירוע ואוכל לשבת.'
+// 23.12: ארבעה נושאים במקום שלושה, ומה קוראים בכל אחד (היה 81 תווים)
+const blogDesc = 'מדריכים של קייטרינג אלגריה: איך בוחרים ספק הסעדה למפעל, כמה אוכל להזמין לאירוע, מה מגישים בשבת חתן ובאזכרה, ומה קונים לשבת בקריית גת.'
 put('blog.html', shrink(fill(tpl.blog, { head: head({ path: '/blog', title: `מאמרים - ${NAME}`, desc: blogDesc, ld: [crumbs(['מאמרים', '/blog'])] }), cards: posts.map((p) => p.card).join('') })))
 put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד לא נמצא - ${NAME}`, desc: '', noindex: true }) })))
 
