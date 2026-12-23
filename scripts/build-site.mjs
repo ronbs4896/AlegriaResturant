@@ -78,6 +78,8 @@ const day = (d) => String(d || '').split('-').reverse().map(Number).join('.')
 for (const p of posts) {
   const c = curated.get(p.slug)
   p.title = gq(heb(p.title)); p.desc = gq(heb(p.description || p.excerpt))
+  // המשפט שנקטע ברשימה שבצד. למאמר בלי teaser חותכים את התיאור במילה שלמה
+  p.teaser = p.teaser ? gq(heb(p.teaser)) : p.desc.slice(0, 66).replace(/[\s,.:]+\S*$/, '') + '…'
   p.cover = c ? c.match(/src="([^"]+)"/)[1] : (await local(p.cover)) || DEFAULT_COVER
   p.pos = c ? c.match(/style="([^"]+)"/)?.[1] || '' : ''
   p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
@@ -127,7 +129,7 @@ const topicOf = (p) => (EVENTS.has(p.slug) ? 'events' : p.category === 'אוכל
 const SERVICES = [['/factories', 'factory', 'הסעדה למפעלים'], ['/friday', 'pot', 'מכירת שישי'], ['/events#company', 'briefcase', 'אירועי חברה'], ['/events#shabbat', 'wine', 'שבת חתן'], ['/events#azkara', 'flower', 'אזכרה'], ['/events#birthday', 'party', 'ימי הולדת']]
 const banner = (p) => {
   const t = topicOf(p), [label, msg] = t === 'friday' ? ['להזמנה לשישי', 'היי, אשמח להזמין ממכירת שישי.'] : ['הצעת מחיר', `היי, קראתי באתר את המאמר "${p.title}" ואשמח להצעת מחיר.`]
-  return `<div><div class="ap-p"><img src="/assets/img/banner/services-${t}.webp" alt="" width="720" height="520" loading="lazy"></div><div class="ap-c"><h2>השירותים שלנו</h2><p>מטבח כשר, מעל 20 שנה</p><ul>${SERVICES.map(([u, i, n]) => `<li><a href="${u}"><i class="hi hi-${i}" aria-hidden="true"></i><span>${n}</span><i class="hi hi-chevron-left" aria-hidden="true"></i></a></li>`).join('')}</ul><a class="btn btn--light" href="https://wa.me/972545437526?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20">${label}</a></div></div>`
+  return `<div><div class="ap-p"><img src="/assets/img/banner/services-${t}.webp" alt="" width="720" height="520" loading="lazy"></div><div class="ap-c"><h2>השירותים שלנו</h2><ul>${SERVICES.map(([u, i, n]) => `<li><a href="${u}"><i class="hi hi-${i}" aria-hidden="true"></i><span>${n}</span><i class="hi hi-chevron-left" aria-hidden="true"></i></a></li>`).join('')}</ul><a class="btn btn--light" href="https://wa.me/972545437526?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20">${label}</a></div></div>`
 }
 // השלושה הבאים באותו נושא, במעגל: כך כל מאמר מקבל קישורים, גם הישנים. הכותרת קצרה: עד הנקודתיים, הפסיק או סימן השאלה
 const sideOf = (p) => { const g = posts.filter((o) => topicOf(o) === topicOf(p)), i = g.indexOf(p); return [1, 2, 3].map((n) => g[(i + n) % g.length]).filter((o, n, a) => o !== p && a.indexOf(o) === n) }
@@ -159,7 +161,7 @@ for (const p of posts) {
     su: encodeURIComponent(`${URL_}/blog/${p.slug}`), st: encodeURIComponent(p.title),
     body: faqBox(body),
     banner: banner(p),
-    side: sideOf(p).map((o) => `<li><a href="/blog/${o.slug}"><img src="${esc(o.cover)}" alt="" loading="lazy"${o.pos ? ` style="${o.pos}"` : ''}><span>${esc(short(o.title))}</span></a></li>`).join(''),
+    side: sideOf(p).map((o) => `<li><a href="/blog/${o.slug}"><img src="${esc(o.cover)}" alt="" loading="lazy"${o.pos ? ` style="${o.pos}"` : ''}><span>${esc(short(o.title))}</span><small>${esc(o.teaser)}</small></a></li>`).join(''),
     more: posts.filter((o) => o !== p && !sideOf(p).includes(o)).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
 }
