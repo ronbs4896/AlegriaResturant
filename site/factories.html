@@ -708,11 +708,17 @@ html:has(.kc[open]){overflow:hidden}
 .nu li:first-child{border:0;padding-right:0}
 .nu b{font-size:clamp(24px,2.5vw,36px);line-height:1.1}
 .nu span{color:rgba(20,20,20,.8);text-wrap:balance}
-/* איך זה עובד */
+/* איך זה עובד. האייקון בתחילת השורה, המספר בסופה */
+.hi-phone-check{--i:url(/assets/icons/ui/phone-check.svg)}
+.hi-pot{--i:url(/assets/icons/ui/pot.svg)}
+.hi-lunch-tray{--i:url(/assets/icons/ui/lunch-tray.svg)}
 .fx-s{padding:var(--sec) var(--gut);background:var(--cream)}
 .fx-s ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:clamp(22px,2.6vw,38px)}
-.fx-s li{border-top:2px solid var(--ink);padding-top:16px}
-.fx-s li > b{display:block;font-size:18px;line-height:1;margin-bottom:clamp(18px,2.4vw,34px)}
+.fx-s li{display:grid;grid-template-columns:1fr auto;align-content:start;border-top:2px solid var(--ink);padding-top:18px}
+.fx-s li > .hi{grid-area:1/1;font-size:40px;margin-bottom:clamp(14px,1.4vw,20px)}
+.fx-s li > b{grid-area:1/2;font-size:18px;line-height:1}
+.fx-s li > h3,.fx-s li > p{grid-column:1/-1}
+@media (min-width:881px){.fx-s .hi-phone-check{translate:6px 0}}   /* הטלפון צר מהשאר: מיושר לקו של הכותרת */
 .fx p{text-wrap:pretty}
 .fa-m p span{white-space:nowrap}
 .fx-s p{margin-top:6px;text-wrap:balance;color:rgba(20,20,20,.8);max-width:32ch}
@@ -753,10 +759,12 @@ html:has(.kc[open]){overflow:hidden}
   .nu li:nth-child(odd){border:0;padding-right:0}
   .fx .mh{display:block}.fx .mh p{margin-top:8px}
   .fx-s ol{grid-template-columns:1fr;gap:0}
-  .fx-s li{display:grid;grid-template-columns:34px 1fr;border-top:1px solid var(--hair-2);padding:16px 0}
+  .fx-s li{grid-template-columns:46px 1fr auto;border-top:1px solid var(--hair-2);padding:16px 0}
   .fx-s li:first-child{border-top:2px solid var(--ink)}
-  .fx-s li > b{grid-row:1/3;margin:0;font-size:19px;line-height:1.25}
-  .fx-s li p{grid-column:2}
+  .fx-s li > .hi{grid-area:1/1/3/2;font-size:32px;margin:0}
+  .fx-s li > b{grid-area:1/3;line-height:1.3}
+  .fx-s li > h3{grid-area:1/2}
+  .fx-s li > p{grid-area:2/2/3/4}
   .phn{width:min(66vw,260px)}
   .fa-h{height:auto;padding:34px 0 0}
   .fa-h .tx{position:static;translate:none;width:auto;padding-inline:var(--gut)}
@@ -913,7 +921,7 @@ html:has(.kc[open]){overflow:hidden}
 <main class="fx" id="main" tabindex="-1">
 <section class="fa-h"><div class="tx"><h1>הסעדה למפעלים</h1><p class="lead">קייטרינג למפעלים של 50 עד 1,000 עובדים: ארוחת צהריים חמה, בחמגשיות אישיות או בתפזורת. כל עובד בוחר מראש מה יאכל, והתפריט מתחלף כל שבוע.</p><div class="fx-b"><a class="btn btn--light" href="/contact?for=factory">יצירת קשר</a><a class="btn btn--ghost" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%9C%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">וואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div></div><ul class="sl"><li><div class="sk"><img src="/assets/img/real/plate-fish.webp" alt="צלחת עם אורז ועוף" width="1400" height="1750" style="object-position:40% 100%" fetchpriority="high"></div></li><li><div class="sk"><img src="/assets/img/real/kitchen-pot.webp" alt="מצקת מעל סיר תבשיל" width="1400" height="2099" style="object-position:50% 72%" fetchpriority="high"></div></li><li><div class="sk"><img src="/assets/img/real/plate-chicken-black.webp" alt="צלחת עוף עם חומוס וירקות" width="1200" height="1500" style="object-position:52% 100%" fetchpriority="high"></div></li></ul></section>
 <ul class="nu"><li><b>3,000</b><span>ארוחות ביום</span></li><li><b>יותר מ-20</b><span>מפעלים</span></li><li><b>יותר מ-20</b><span>שנות ניסיון</span></li><li><b>כשר</b><span>מטבח בשרי, בלי מוצרי חלב</span></li></ul>
-<section class="fx-s"><h2>איך זה עובד</h2><ol data-stagger><li><b>1</b><h3>מספרים לנו על המפעל</h3><p>כמה עובדים יש, איפה אתם ומה אוהבים לאכול אצלכם.</p></li><li><b>2</b><h3>העובדים בוחרים</h3><p>כל עובד בוחר באפליקציה מה יאכל בכל יום.</p></li><li><b>3</b><h3>אנחנו מבשלים</h3><p>לפי הבחירות של העובדים, במטבח שלנו בקריית גת.</p></li><li><b>4</b><h3>אוכלים צהריים</h3><p>כל עובד מקבל את הארוחה שבחר.</p></li></ol></section>
+<section class="fx-s"><h2>איך זה עובד</h2><ol data-stagger><li><b>1</b><i class="hi hi-factory" aria-hidden="true"></i><h3>מספרים לנו על המפעל</h3><p>כמה עובדים יש, איפה אתם ומה אוהבים לאכול אצלכם.</p></li><li><b>2</b><i class="hi hi-phone-check" aria-hidden="true"></i><h3>העובדים בוחרים</h3><p>כל עובד בוחר באפליקציה מה יאכל בכל יום.</p></li><li><b>3</b><i class="hi hi-pot" aria-hidden="true"></i><h3>אנחנו מבשלים</h3><p>לפי הבחירות של העובדים, במטבח שלנו בקריית גת.</p></li><li><b>4</b><i class="hi hi-lunch-tray" aria-hidden="true"></i><h3>אוכלים צהריים</h3><p>כל עובד מקבל את הארוחה שבחר.</p></li></ol></section>
 <section class="fa-m"><div class="mh"><h2>תפריט לדוגמה</h2><p>כך יכול להיראות שבוע אצלכם. את התפריט מתאימים לצורכי המפעל.</p></div><ul class="sl"><li><div class="sk"><img src="/assets/img/dish/plate-schnitzel.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום ראשון</h3><p><b>שניצל</b><br><span>פירה,</span> <span>אפונה וגזר</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-meatballs-tomato.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום שני</h3><p><b>קציצות ברוטב עגבניות</b><br><span>אורז לבן,</span> <span>שעועית ירוקה</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-pargit.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום שלישי</h3><p><b>פרגית</b><br><span>תפוחי אדמה אפויים,</span> <span>לקט ירקות</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-beef-chickpeas.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום רביעי</h3><p><b>בשר עם חומוס</b><br><span>קוסקוס,</span> <span>ירקות לקוסקוס</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-salmon.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום חמישי</h3><p><b>דג סלמון</b><br><span>פתיתים,</span> <span>שעועית צהובה</span></p></div></li></ul></section>
 <section class="fa-a"><div class="tx"><h2>העובדים בוחרים מהטלפון</h2><p>התפריט לשבוע הבא מתפרסם מראש. כל עובד בוחר עיקרית, פחמימה וירק לכל יום.</p><p>הנציג במפעל רואה מי עוד לא בחר, ויכול לבחור בשמו.</p></div><div class="pc"><img src="/assets/img/real/lunch-plate.webp" alt="צלחת צהריים על שולחן עץ" width="2000" height="2500" style="object-position:50% 88%" loading="lazy" decoding="async"></div><div class="phn"><img src="/assets/img/app/phone-choose.webp" alt="מסך הבחירה באפליקציה: עובד בוחר עיקרית, פחמימה וירק" width="600" height="1298" loading="lazy" decoding="async"></div></section>
 <section class="sec" id="faq" aria-labelledby="h-faq">
