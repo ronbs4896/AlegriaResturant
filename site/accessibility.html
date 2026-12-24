@@ -788,8 +788,8 @@ html:has(.kc[open]){overflow:hidden}
 </div>
 
 <dialog class="ck" id="ck" aria-labelledby="ckT">
-  <h2 id="ckT" tabindex="-1" autofocus>עוגיות פרסום</h2>
-  <p>באישורכם נפעיל עוגיות של מטא, כדי למדוד את הפרסום שלנו ולהציג לכם פרסומות. בלי אישור הן לא נטענות. <a href="/cookies">מדיניות העוגיות</a></p>
+  <h2 id="ckT" tabindex="-1" autofocus>עוגיות מדידה ופרסום</h2>
+  <p>באישורכם נפעיל עוגיות של גוגל למדידת השימוש באתר, ושל מטא למדידת הפרסום ולהצגת פרסומות. בלי אישור הן לא נטענות. <a href="/cookies">מדיניות העוגיות</a></p>
   <div><button class="btn btn--primary" type="button" data-consent="no">דחייה</button><button class="btn btn--primary" type="button" data-consent="yes">אישור</button></div>
 </dialog>
 
@@ -1032,32 +1032,53 @@ html:has(.kc[open]){overflow:hidden}
     mem.set('alegria-a11y', a11yOn.size ? [...a11yOn] : null);
   }));
 
-  /* ===== עוגיות פרסום: הפיקסל של מטא נטען רק אחרי אישור, ורק בדומיין של האתר ===== */
-  const PIXEL = '1360351789609095', CK = 'alegria-consent', ck = $('#ck'), HALF_YEAR = 182 * 864e5;
+  /* ===== עוגיות מדידה ופרסום: גוגל אנליטיקס והפיקסל של מטא נטענים רק אחרי אישור, ורק בדומיין של האתר ===== */
+  const GA = 'G-QSL1CCC1KF', PIXEL = '1360351789609095';   // GA: מזהה המדידה, G- ואחריו אותיות וספרות. בלי מזהה live.py עוצר
+  /* ASK: מספר הבקשה. כלי חדש מעלה אותו באחד, וכולם נשאלים שוב (כך כתוב במדיניות). 2 = נוסף גוגל, 24.12.2026 */
+  const CK = 'alegria-consent', ASK = 2, ck = $('#ck'), HALF_YEAR = 182 * 864e5, OURS = /(^|\.)alegriacatering\.co\.il$/.test(location.hostname);
+  const load = src => document.head.append(Object.assign(document.createElement('script'), { async: true, src }));
+  const loadGA = () => {
+    if (window.gtag || !GA || !OURS) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };   // חייב להיות arguments: ממערך רגיל גוגל מתעלמת בשקט
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });   // מדידה בלבד, בלי פרסום של גוגל
+    /* none: העוגייה נשמרת רק ל-www, ולא נשלחת גם לאפליקציה שב-app. התוקף כמו של האישור */
+    gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_domain: 'none', cookie_expires: HALF_YEAR / 1000 });
+    gtag('js', new Date()); gtag('config', GA);
+    load('https://www.googletagmanager.com/gtag/js?id=' + GA);
+  };
   const loadPixel = () => {
-    if (window.fbq || !/(^|\.)alegriacatering\.co\.il$/.test(location.hostname)) return;
+    if (window.fbq || !OURS) return;
     const n = window.fbq = window._fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    document.head.append(Object.assign(document.createElement('script'), { async: true, src: 'https://connect.facebook.net/en_US/fbevents.js' }));
+    load('https://connect.facebook.net/en_US/fbevents.js');
     fbq('set', 'autoConfig', false, PIXEL);   // בלי איסוף אוטומטי של לחיצות ושדות: רק האירועים שכתובים במדיניות
     fbq('init', PIXEL); fbq('track', 'PageView');
   };
-  const dropPixel = () => {
-    ['_fbp', '_fbc'].forEach(c => ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(d => document.cookie = `${c}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${d ? ';domain=' + d : ''}`));
+  const allow = () => { loadGA(); loadPixel(); };
+  const drop = () => {
+    window['ga-disable-' + GA] = true;   // עוצר את גוגל לפני ניקוי העוגיות, אחרת היא כותבת אותן שוב ביציאה מהעמוד
+    document.cookie.split('; ').map(c => c.split('=')[0]).filter(c => /^_(fbp|fbc|ga|ga_.+)$/.test(c)).forEach(c =>
+      ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(d => document.cookie = `${c}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${d ? ';domain=' + d : ''}`));
     ['lastExternalReferrer', 'lastExternalReferrerTime'].forEach(k => mem.set(k, null));
   };
-  const saved = mem.get(CK), consent = saved && Date.now() - saved.at < HALF_YEAR ? saved.v : null;
+  const saved = mem.get(CK), consent = saved && saved.n === ASK && Date.now() - saved.at < HALF_YEAR ? saved.v : null;
   const openCk = () => ck.open || ck.show();
   new ResizeObserver(() => document.documentElement.style.setProperty('--ck-h', (ck.open ? ck.offsetHeight : 0) + 'px')).observe(ck);
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.consent; mem.set(CK, { v, at: Date.now() }); ck.close();
-    if (v === 'yes') loadPixel(); else { dropPixel(); if (window.fbq) location.reload(); }
+    const v = b.dataset.consent; mem.set(CK, { v, n: ASK, at: Date.now() }); ck.close();
+    if (v === 'yes') allow(); else { drop(); if (window.fbq || window.gtag) location.reload(); }
   }));
   $$('[data-consent-open]').forEach(b => b.addEventListener('click', openCk));
   addEventListener('keydown', e => { if (e.key === 'Escape' && ck.open) ck.close(); });
-  /* אירועי הטופס והוואטסאפ, רק אם הפיקסל נטען */
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]'); if (a && window.fbq) fbq('track', 'Contact', { method: a.protocol === 'tel:' ? 'phone' : 'whatsapp' }); });
-  if (consent === 'yes') loadPixel();
+  /* וואטסאפ וטלפון, רק אם הכלים נטענו. רק המספר שלנו: כפתור השיתוף במאמרים הוא wa.me בלי מספר, והוא אינו פנייה */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="https://wa.me/972"],a[href^="tel:"]'); if (!a) return;
+    const phone = a.protocol === 'tel:';
+    if (window.fbq) fbq('track', 'Contact', { method: phone ? 'phone' : 'whatsapp' });
+    if (window.gtag) gtag('event', phone ? 'phone_click' : 'whatsapp_click');
+  });
+  if (consent === 'yes') allow();
   else if (!consent && !/[?&]still\b/.test(location.search)) openCk();
 
   /* הלוגו של אר-בי-אס בתחתית: מתחבר פעם אחת, כשהוא באמת נראה ולא מאחורי פס העוגיות */
