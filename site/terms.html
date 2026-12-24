@@ -1112,20 +1112,20 @@ html:has(.kc[open]){overflow:hidden}
 
   /* הפתיחה נכנסת ב-CSS (new.css, "הפתיחה של כל עמוד"). כאן רק מה שנכנס בגלילה.
      מה שכבר על המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום: אחרת הוא נעלם וחוזר */
-  const below = (e, p) => e.getBoundingClientRect().top > innerHeight * p;
+  const below = e => e.getBoundingClientRect().top > innerHeight;
   /* מספרים שנספרים */
-  $$('[data-count]').filter(e => below(e, .92)).forEach(el => {
+  $$('[data-count]').filter(e => below(e)).forEach(el => {
     const end = +el.dataset.count, o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' },
       onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('he-IL') });
   });
 
   /* כניסה של סקשנים ושל קבוצות כרטיסים */
-  $$('[data-reveal]').filter(e => below(e, .88)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-stagger]').filter(e => below(e, .86)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
+  $$('[data-reveal]').filter(e => below(e)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('[data-stagger]').filter(e => below(e)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
 
   /* כותרות הסקשנים: מילה אחרי מילה */
-  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h, .9)).forEach(h => {
+  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h)).forEach(h => {
     const s = new SplitText(h, { type: 'words' });
     gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, onComplete: () => s.revert(), scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });

@@ -1024,8 +1024,8 @@ html:has(.kc[open]){overflow:hidden}
   const live = !!(window.gsap && window.ScrollTrigger) && !reduce && !(() => { try { return /still/.test(localStorage.getItem('alegria-a11y') || ''); } catch { return false; } })();
   if (live) gsap.registerPlugin(ScrollTrigger);
   const T = { duration: .7, ease: 'power3.out' };
-  /* מה שכבר עבר את קו ההתחלה כשהסקריפט רץ כבר צויר על המסך, ולכן נשאר במקום (אחרת הוא נעלם וחוזר) */
-  const on = (trigger, start) => { const t = trigger.nodeType ? trigger : $(trigger); return t.getBoundingClientRect().top > innerHeight * parseFloat(start.split(' ')[1]) / 100 && { trigger: t, start, once: true }; };
+  /* מה שנמצא בתוך המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום גם אם עוד לא הגיע לקו ההתחלה (אחרת הוא נעלם וחוזר) */
+  const on = (trigger, start) => { const t = trigger.nodeType ? trigger : $(trigger); return t.getBoundingClientRect().top > innerHeight && { trigger: t, start, once: true }; };
   /* מקום בשורה: פריטים שעומדים זה ליד זה נכנסים אחד אחרי השני. בטלפון, אחד מתחת לשני, כל אחד לבד */
   const nth = e => [...e.parentNode.children].filter(x => x.offsetTop === e.offsetTop).indexOf(e);
   /* תזוזה למקום, בלי שקיפות */
@@ -1069,7 +1069,7 @@ html:has(.kc[open]){overflow:hidden}
     if (calm()) return;
     gsap.registerPlugin(ScrollTrigger);
     next();   // הכניסה של המנה הראשונה ב-new.css
-    $$('.fd-c .row img').forEach((x, i) => gsap.from(x, { x: -90, rotate: -8, autoAlpha: 0, duration: .9, delay: i * .12, clearProps: 'all', scrollTrigger: { trigger: '.fd-c', start: 'top 75%' } }));
+    $$('.fd-c .row img').forEach((x, i) => move(x, '.fd-c', { x: -90, rotate: -8, autoAlpha: 0, duration: .9, delay: i * .12, clearProps: 'all' }, 'top 75%'));
   })();
   /* חלונית נגישות */
   const a11yBtn = $('#a11yBtn'), a11yPanel = $('#a11yPanel');
@@ -1158,20 +1158,20 @@ html:has(.kc[open]){overflow:hidden}
 
   /* הפתיחה נכנסת ב-CSS (new.css, "הפתיחה של כל עמוד"). כאן רק מה שנכנס בגלילה.
      מה שכבר על המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום: אחרת הוא נעלם וחוזר */
-  const below = (e, p) => e.getBoundingClientRect().top > innerHeight * p;
+  const below = e => e.getBoundingClientRect().top > innerHeight;
   /* מספרים שנספרים */
-  $$('[data-count]').filter(e => below(e, .92)).forEach(el => {
+  $$('[data-count]').filter(e => below(e)).forEach(el => {
     const end = +el.dataset.count, o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' },
       onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('he-IL') });
   });
 
   /* כניסה של סקשנים ושל קבוצות כרטיסים */
-  $$('[data-reveal]').filter(e => below(e, .88)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-stagger]').filter(e => below(e, .86)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
+  $$('[data-reveal]').filter(e => below(e)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('[data-stagger]').filter(e => below(e)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
 
   /* כותרות הסקשנים: מילה אחרי מילה */
-  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h, .9)).forEach(h => {
+  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h)).forEach(h => {
     const s = new SplitText(h, { type: 'words' });
     gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, onComplete: () => s.revert(), scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });
