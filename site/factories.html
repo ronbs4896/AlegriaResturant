@@ -25,6 +25,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/assets/fonts/Straight-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Straight-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(/[?&]still\b/.test(location.search)||/still/.test(localStorage.getItem('alegria-a11y')||''))document.documentElement.classList.add('calm')}catch(e){}</script>
 <style>
 /* ===== פונטים: Straight לעברית ולספרות, Heebo ללטינית. בלי U+05BE (מקף עברי) ===== */
 @font-face{font-family:"Straight";src:url(/assets/fonts/Straight-Light.woff2) format("woff2");font-weight:100 549;font-display:swap;size-adjust:88%;
@@ -539,6 +540,30 @@ html:has(.evd[open]){overflow:hidden}
 /* טקסט לקורא מסך בלבד (22.12) */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* אייקון שמצטייר (motion.py): הקווים עצמם בתוך העמוד, במקום מסכה */
+svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
+
+/* ===== הפתיחה של כל עמוד (24.12): נכנסת מהציור הראשון, ולכן ב-CSS. ב-GSAP היא חיכתה לסקריפטים: בטלפון הכותרת
+   הופיעה, נעלמה אחרי חצי שנייה ונכנסה שוב. calm נוסף ב-head כשביקשו ?still או "עצירת אנימציות" ===== */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.calm) :is(.hero .ln,.hero .lead,.hero-cta,.ct-g > *,.fa-h .tx > *,.ab-h .tx > *,.fd-h .tx > *,.ep-h .inv,.nu li){animation:in-up .7s calc(var(--n,0)*80ms) var(--ease) backwards}
+  .hero .ln:nth-child(2),:is(.fa-h,.ab-h,.fd-h) .tx > :nth-child(2),.nu li:nth-child(2){--n:1}
+  .hero .lead,.ct-g > *,:is(.fa-h,.fd-h) .tx > :nth-child(3),.nu li:nth-child(3){--n:2}
+  .hero-cta,.ct-g > :nth-child(2),.nu li:nth-child(4){--n:3}
+  html:not(.calm) :is(.hero-bg img,.ep-h > img){animation:in-zoom 1.8s cubic-bezier(.2,.7,.3,1) backwards}
+  html:not(.calm) .ab-h > img{animation:in-side .8s var(--ease) backwards}
+  html:not(.calm) .sg .pl{animation:in-pop .9s var(--ease) backwards}
+  html:not(.calm) .sg figure:first-of-type{animation:in-up .8s .1s var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl img,.fq-t button){--y:-100%;animation:in-slide 1.1s calc(var(--n,0)*100ms) var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl li:nth-child(even) img,.fq-t button:nth-child(even)){--y:100%}
+  .fa-h .sl li:nth-child(2) img,.fq-t button:nth-child(2){--n:1}.fa-h .sl li:nth-child(3) img,.fq-t button:nth-child(3){--n:2}.fq-t button:nth-child(4){--n:3}
+}
+@keyframes in-up{from{opacity:0;transform:translateY(20px)}}
+@keyframes in-side{from{opacity:0;transform:translateX(-60px)}}
+@keyframes in-pop{from{opacity:0;transform:scale(.7)}}
+@keyframes in-zoom{from{transform:scale(1.07)}}
+@keyframes in-slide{from{transform:translateY(var(--y))}}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -708,9 +733,6 @@ html:has(.kc[open]){overflow:hidden}
 .nu li:first-child{border:0;padding-right:0}
 .nu b{font-size:clamp(24px,2.5vw,36px);line-height:1.1}
 .nu span{color:rgba(20,20,20,.8);text-wrap:balance}
-.hi-phone-check{--i:url(/assets/icons/ui/phone-check.svg)}
-.hi-pot{--i:url(/assets/icons/ui/pot.svg)}
-.hi-lunch-tray{--i:url(/assets/icons/ui/lunch-tray.svg)}
 .fx p{text-wrap:pretty}
 .fa-m p span{white-space:nowrap}
 /* איך זה עובד: כרטיס לכל שלב. בציורים המידות ב-em, ורוחב הציור הוא 40em */
@@ -975,8 +997,8 @@ html:has(.kc[open]){overflow:hidden}
 
 <main class="fx" id="main" tabindex="-1">
 <section class="fa-h"><div class="tx"><h1>הסעדה למפעלים</h1><p class="lead">קייטרינג למפעלים של 50 עד 1,000 עובדים: ארוחת צהריים חמה, בחמגשיות אישיות או בתפזורת. כל עובד בוחר מראש מה יאכל, והתפריט מתחלף כל שבוע.</p><div class="fx-b"><a class="btn btn--light" href="/contact?for=factory">יצירת קשר</a><a class="btn btn--ghost" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%94%D7%A1%D7%A2%D7%93%D7%94%20%D7%9C%D7%9E%D7%A4%D7%A2%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95." target="_blank" rel="noopener">וואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div></div><ul class="sl"><li><div class="sk"><img src="/assets/img/real/plate-fish.webp" alt="צלחת עם אורז ועוף" width="1400" height="1750" style="object-position:40% 100%" fetchpriority="high"></div></li><li><div class="sk"><img src="/assets/img/real/kitchen-pot.webp" alt="מצקת מעל סיר תבשיל" width="1400" height="2099" style="object-position:50% 72%" fetchpriority="high"></div></li><li><div class="sk"><img src="/assets/img/real/plate-chicken-black.webp" alt="צלחת עוף עם חומוס וירקות" width="1200" height="1500" style="object-position:52% 100%" fetchpriority="high"></div></li></ul></section>
-<ul class="nu"><li><b>3,000</b><span>ארוחות ביום</span></li><li><b>יותר מ-20</b><span>מפעלים</span></li><li><b>יותר מ-20</b><span>שנות ניסיון</span></li><li><b>כשר</b><span>מטבח בשרי, בלי מוצרי חלב</span></li></ul>
-<section class="hw"><h2>איך זה עובד</h2><ol data-stagger><li><div class="fr" aria-hidden="true"><div class="sc s1"><div class="nt"><div class="rw"><i class="hi hi-users" aria-hidden="true"></i><span>כמה עובדים</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><i class="hi hi-location" aria-hidden="true"></i><span>איפה המפעל</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><i class="hi hi-serving" aria-hidden="true"></i><span>מה אוהבים לאכול</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div></div></div></div><b class="no">1</b><div class="tx"><h3><i class="hi hi-factory" aria-hidden="true"></i>מספרים לנו על המפעל</h3><p>כמה עובדים יש, איפה אתם ומה אוהבים לאכול אצלכם.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s2"><div class="ph"><div class="dy">יום ראשון</div><div class="rw"><s><img src="/assets/img/dish/schnitzel.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>שניצל</b><small>עיקרית</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><s><img src="/assets/img/dish/mashed-potatoes.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>פירה</b><small>פחמימה</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><s><img src="/assets/img/dish/peas-carrots.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>אפונה וגזר</b><small>ירק</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div></div></div></div><b class="no">2</b><div class="tx"><h3><i class="hi hi-phone-check" aria-hidden="true"></i>העובדים בוחרים</h3><p>כל עובד בוחר באפליקציה מה יאכל בכל יום.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s3"><img src="/assets/img/real/kitchen-pot.webp" alt="" width="1400" height="2099" style="object-position:46% 78%" loading="lazy" decoding="async"></div></div><b class="no">3</b><div class="tx"><h3><i class="hi hi-pot" aria-hidden="true"></i>אנחנו מבשלים</h3><p>לפי הבחירות של העובדים, במטבח שלנו בקריית גת.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s4"><div class="ty"><s><img src="/assets/img/dish/schnitzel.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><s><img src="/assets/img/dish/mashed-potatoes.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><s><img src="/assets/img/dish/peas-carrots.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s></div></div></div><b class="no">4</b><div class="tx"><h3><i class="hi hi-lunch-tray" aria-hidden="true"></i>אוכלים צהריים</h3><p>כל עובד מקבל את הארוחה שבחר.</p></div></li></ol></section>
+<ul class="nu"><li><b data-count="3000">3,000</b><span>ארוחות ביום</span></li><li><b>יותר מ-20</b><span>מפעלים</span></li><li><b>יותר מ-20</b><span>שנות ניסיון</span></li><li><b>כשר</b><span>מטבח בשרי, בלי מוצרי חלב</span></li></ul>
+<section class="hw"><h2>איך זה עובד</h2><ol data-stagger><li><div class="fr" aria-hidden="true"><div class="sc s1"><div class="nt"><div class="rw"><i class="hi hi-users" aria-hidden="true"></i><span>כמה עובדים</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><i class="hi hi-location" aria-hidden="true"></i><span>איפה המפעל</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><i class="hi hi-serving" aria-hidden="true"></i><span>מה אוהבים לאכול</span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div></div></div></div><b class="no">1</b><div class="tx"><h3><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13.5V9c0-.943 0-1.414-.293-1.707S7.943 7 7 7H5c-.943 0-1.414 0-1.707.293S3 8.057 3 9v9c0 1.886 0 2.828.586 3.414S5.114 22 7 22h2m0-8.5l3.317-1.658c1.1-.55 1.65-.826 2.077-.643a1 1 0 0 1 .252.155c.354.3.354.915.354 2.146l3.106-1.553c1.297-.648 1.945-.973 2.42-.68s.474 1.019.474 2.47V18c0 1.886 0 2.828-.586 3.414S18.886 22 17 22H9m0-8.5V22M3 10h6m4-8H8c-.943 0-1.414 0-1.707.293S6 3.057 6 4m10-2h1m-6 3h6"/></svg>מספרים לנו על המפעל</h3><p>כמה עובדים יש, איפה אתם ומה אוהבים לאכול אצלכם.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s2"><div class="ph"><div class="dy">יום ראשון</div><div class="rw"><s><img src="/assets/img/dish/schnitzel.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>שניצל</b><small>עיקרית</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><s><img src="/assets/img/dish/mashed-potatoes.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>פירה</b><small>פחמימה</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div><div class="rw"><s><img src="/assets/img/dish/peas-carrots.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><span><b>אפונה וגזר</b><small>ירק</small></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.7-9.4"/></svg></em></div></div></div></div><b class="no">2</b><div class="tx"><h3><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path pathLength="1" d="M13.5 2h-3c-2.357 0-3.536 0-4.268.732S5.5 4.643 5.5 7v10c0 2.357 0 3.535.732 4.268S8.143 22 10.5 22h3c2.357 0 3.535 0 4.268-.732c.732-.733.732-1.911.732-4.268V7c0-2.357 0-3.536-.732-4.268C17.035 2 15.857 2 13.5 2Z"/><path pathLength="1" d="M9.2 11.4l2 2l3.6-4"/><path pathLength="1" d="M12 18.750h.01"/></g></svg>העובדים בוחרים</h3><p>כל עובד בוחר באפליקציה מה יאכל בכל יום.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s3"><img src="/assets/img/real/kitchen-pot.webp" alt="" width="1400" height="2099" style="object-position:46% 78%" loading="lazy" decoding="async"></div></div><b class="no">3</b><div class="tx"><h3><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path pathLength="1" stroke-linejoin="round" d="M16.333 9.5H7.667c-1.564 0-2.346 0-2.885.413a2 2 0 0 0-.369.37C4 10.82 4 11.603 4 13.167c0 3.127 0 4.69.827 5.768c.212.277.46.526.738.738c1.077.827 2.64.827 5.768.827h1.334c3.127 0 4.69 0 5.768-.827c.277-.212.526-.46.738-.738c.827-1.077.827-2.64.827-5.768c0-1.564 0-2.346-.413-2.884a2 2 0 0 0-.37-.37c-.538-.413-1.32-.413-2.884-.413m3.667 2h2m-20 0h2"/><path pathLength="1" d="M4 6.5h16m-5 0c0-.932 0-1.398-.152-1.765a2 2 0 0 0-1.083-1.083C13.398 3.5 12.932 3.5 12 3.5s-1.398 0-1.765.152a2 2 0 0 0-1.083 1.083C9 5.102 9 5.568 9 6.5"/></g></svg>אנחנו מבשלים</h3><p>לפי הבחירות של העובדים, במטבח שלנו בקריית גת.</p></div></li><li><div class="fr" aria-hidden="true"><div class="sc s4"><div class="ty"><s><img src="/assets/img/dish/schnitzel.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><s><img src="/assets/img/dish/mashed-potatoes.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s><s><img src="/assets/img/dish/peas-carrots.webp" alt="" width="360" height="360" loading="lazy" decoding="async"></s></div></div></div><b class="no">4</b><div class="tx"><h3><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path pathLength="1" d="M7.400 7.500h9.200c1.200 0 1.800 0 2.270.3s.75.83 1.250 1.900l1.500 3.200c.55 1.170.3 1.850-1 1.850H3.380c-1.300 0-1.550-.68-1-1.850l1.500-3.200c.5-1.070.77-1.600 1.250-1.900s1.070-.3 2.270-.3Z"/><path pathLength="1" d="M3.200 14.750l.55 2.850c.32 1.300.95 1.900 2.250 1.900h12c1.300 0 1.930-.6 2.250-1.900l.55-2.850"/><path pathLength="1" d="M13 7.500v7.250"/><path pathLength="1" d="M7.300 12.200l1-1.900"/><path pathLength="1" d="M9.700 12.200l1-1.900"/><path pathLength="1" d="M15.9 10h.01"/><path pathLength="1" d="M18 10h.01"/><path pathLength="1" d="M17 12.25h.01"/><path pathLength="1" d="M8.500 4.700V3"/><path pathLength="1" d="M12 4.700V2.500"/><path pathLength="1" d="M15.500 4.700V3"/></g></svg>אוכלים צהריים</h3><p>כל עובד מקבל את הארוחה שבחר.</p></div></li></ol></section>
 <section class="fa-m"><div class="mh"><h2>תפריט לדוגמה</h2><p>כך יכול להיראות שבוע אצלכם. את התפריט מתאימים לצורכי המפעל.</p></div><ul class="sl"><li><div class="sk"><img src="/assets/img/dish/plate-schnitzel.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום ראשון</h3><p><b>שניצל</b><br><span>פירה,</span> <span>אפונה וגזר</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-meatballs-tomato.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום שני</h3><p><b>קציצות ברוטב עגבניות</b><br><span>אורז לבן,</span> <span>שעועית ירוקה</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-pargit.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום שלישי</h3><p><b>פרגית</b><br><span>תפוחי אדמה אפויים,</span> <span>לקט ירקות</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-beef-chickpeas.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום רביעי</h3><p><b>בשר עם חומוס</b><br><span>קוסקוס,</span> <span>ירקות לקוסקוס</span></p></div></li><li><div class="sk"><img src="/assets/img/dish/plate-salmon.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></div><div class="nm"><h3>יום חמישי</h3><p><b>דג סלמון</b><br><span>פתיתים,</span> <span>שעועית צהובה</span></p></div></li></ul></section>
 <section class="fa-a"><div class="tx"><h2>העובדים בוחרים מהטלפון</h2><p>התפריט לשבוע הבא מתפרסם מראש. כל עובד בוחר עיקרית, פחמימה וירק לכל יום.</p><p>הנציג במפעל רואה מי עוד לא בחר, ויכול לבחור בשמו.</p></div><div class="pc"><img src="/assets/img/real/lunch-plate.webp" alt="צלחת צהריים על שולחן עץ" width="2000" height="2500" style="object-position:50% 88%" loading="lazy" decoding="async"></div><div class="phn"><img src="/assets/img/app/phone-choose.webp" alt="מסך הבחירה באפליקציה: עובד בוחר עיקרית, פחמימה וירק" width="600" height="1298" loading="lazy" decoding="async"></div></section>
 <section class="sec" id="faq" aria-labelledby="h-faq">
@@ -1067,17 +1089,41 @@ html:has(.kc[open]){overflow:hidden}
     track.scrollBy({ left: btn.dataset.car === 'next' ? -step : step, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* הסעדה למפעלים: כניסה רגועה לתמונות. בלי תנועה כשביקשו להפחית, ב-?still ובעצירת אנימציות */
-  if (window.gsap && window.ScrollTrigger && !reduce && !/still/.test(localStorage.getItem('alegria-a11y') || '')) {
-    gsap.registerPlugin(ScrollTrigger); const E = 'power3.out', C = 'opacity,transform';
-    gsap.from('.fa-h .tx > *', { y: 18, opacity: 0, stagger: .07, duration: .6, ease: E, clearProps: C });
-    gsap.from('.fa-h .sl', { x: -60, opacity: 0, duration: .7, ease: E, clearProps: C });
-    gsap.from('.fa-m li', { opacity: 0, stagger: .08, duration: .5, clearProps: 'opacity', scrollTrigger: { trigger: '.fa-m .sl', start: 'top 80%' } });
-    gsap.from('.fa-a .pc,.fa-c > img', { opacity: 0, duration: .7, ease: E, clearProps: 'opacity', scrollTrigger: { trigger: '.fa-a', start: 'top 75%' } });
+  /* ===== תנועה בעמודי השירות (24.12): עוזרים משותפים. נכנס לפני הסקריפט של העמוד, דרך motion.py =====
+     בלי GSAP, כשביקשו להפחית תנועה, ב-?still וב"עצירת אנימציות": live כבוי, ואין שום הסתרה ב-CSS, אז הכול גלוי */
+  const live = !!(window.gsap && window.ScrollTrigger) && !reduce && !(() => { try { return /still/.test(localStorage.getItem('alegria-a11y') || ''); } catch { return false; } })();
+  if (live) gsap.registerPlugin(ScrollTrigger);
+  const T = { duration: .7, ease: 'power3.out' };
+  /* מה שכבר עבר את קו ההתחלה כשהסקריפט רץ כבר צויר על המסך, ולכן נשאר במקום (אחרת הוא נעלם וחוזר) */
+  const on = (trigger, start) => { const t = trigger.nodeType ? trigger : $(trigger); return t.getBoundingClientRect().top > innerHeight * parseFloat(start.split(' ')[1]) / 100 && { trigger: t, start, once: true }; };
+  /* מקום בשורה: פריטים שעומדים זה ליד זה נכנסים אחד אחרי השני. בטלפון, אחד מתחת לשני, כל אחד לבד */
+  const nth = e => [...e.parentNode.children].filter(x => x.offsetTop === e.offsetTop).indexOf(e);
+  /* תזוזה למקום, בלי שקיפות */
+  const move = (els, trigger, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.from(els, { ...T, clearProps: 'opacity,transform', ...v, scrollTrigger: s }); };
+  /* כניסה: זזה למקום ומתבהרת */
+  const rise = (els, trigger, v, start) => move(els, trigger, { opacity: 0, ...v }, start);
+  /* תמונה שנפתחת. from הוא החיתוך ההתחלתי: למעלה, ימין, למטה, שמאל. נחשפת התמונה עצמה, ולכן שום דבר לא גולש מהמסגרת */
+  const open = (img, trigger, from, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo(img, { clipPath: `inset(${from})` }, { ...T, clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', ...v, scrollTrigger: s }); };
+  /* אייקון שמצטייר, חלק אחרי חלק. הקווים בתוך העמוד (motion.py), עם pathLength=1 */
+  const ink = (svg, trigger, delay = 0, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo($$('path', svg), { strokeDasharray: '1 1.2', strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: .9, ease: 'power1.out', stagger: { amount: .4 }, delay, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger: s }); };
+
+  /* ===== הסעדה למפעלים (24.12) ===== */
+  if (live) {
+    const wide = innerWidth > 880;
+    $$('.hw li').forEach(li => ink($('h3 svg.hi', li), li, nth(li) * .15 + .1));
+    rise('.fa-m .mh p', '.fa-m .mh', { y: 12 }, 'top 90%');
+    /* השבוע: הצלחות נכנסות מראשון עד חמישי. במחשב כל רצועה מתמלאת מלמטה, ובטלפון כל מנה נכנסת מהצד שלה */
+    $$('.fa-m li').forEach((li, i) => { const d = wide ? i * .14 : 0, t = wide ? '.fa-m .sl' : li;
+      move($('img', li), t, { ...(wide ? { yPercent: 100 } : { xPercent: i % 2 ? 100 : -100 }), duration: .9, delay: d }, 'top 78%');
+      move($('.nm', li), t, { opacity: 0, delay: d + .4, clearProps: 'opacity' }, 'top 78%'); });
+    rise('.fa-a .tx p', '.fa-a .tx', { y: 16, stagger: .1 });
+    move('.fa-a .pc img', '.fa-a .pc', { scale: 1.14, duration: 1.5, ease: 'power2.out' }, 'top 78%');
+    rise('.fa-a .phn', '.fa-a .pc', { y: 150, duration: 1, delay: .2 }, 'top 66%');
+    rise('.fa-c > img', '.fa-c', { x: -70 }, 'top 76%'); rise('.fa-c .tx > :not(h2)', '.fa-c h2', { y: 16, stagger: .1, delay: .25 }, 'top 86%');
   }
 
   /* "איך זה עובד": הסימונים נדלקים, והמנות נכנסות לחמגשית. פעם אחת, בלי נעילת גלילה */
-  if (window.gsap && window.ScrollTrigger && !reduce && !/still/.test(localStorage.getItem('alegria-a11y') || '')) document.querySelectorAll('.hw .sc').forEach((sc, i) => ScrollTrigger.create({ trigger: sc, start: 'top 82%', once: true, onEnter: () => {
+  if (live) document.querySelectorAll('.hw .sc').forEach((sc, i) => ScrollTrigger.create({ trigger: sc, start: 'top 82%', once: true, onEnter: () => {
     const d = innerWidth > 880 ? i * .3 : 0, pop = sc.querySelectorAll('em'), img = sc.querySelectorAll('.ty img'), pot = sc.matches('.s3') && sc.querySelector('img');
     if (pop.length) gsap.from(pop, { scale: 0, duration: .4, stagger: .22, delay: d + .25, ease: 'back.out(2)', clearProps: 'transform' });
     if (img.length) gsap.from(img, { y: -46, opacity: 0, duration: .55, stagger: .16, delay: d + .15, ease: 'power3.out', clearProps: 'opacity,transform' });
@@ -1167,22 +1213,24 @@ html:has(.kc[open]){overflow:hidden}
     }));
   }
 
-  /* פתיחה: הכותרת מילה אחרי מילה */
+  /* הפתיחה נכנסת ב-CSS (new.css, "הפתיחה של כל עמוד"). כאן רק מה שנכנס בגלילה.
+     מה שכבר על המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום: אחרת הוא נעלם וחוזר */
+  const below = (e, p) => e.getBoundingClientRect().top > innerHeight * p;
   /* מספרים שנספרים */
-  $$('[data-count]').forEach(el => {
+  $$('[data-count]').filter(e => below(e, .92)).forEach(el => {
     const end = +el.dataset.count, o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' },
       onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('he-IL') });
   });
 
   /* כניסה של סקשנים ושל קבוצות כרטיסים */
-  $$('[data-reveal]').forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-stagger]').forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
+  $$('[data-reveal]').filter(e => below(e, .88)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('[data-stagger]').filter(e => below(e, .86)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
 
   /* כותרות הסקשנים: מילה אחרי מילה */
-  if (window.SplitText) $$('.sec .h2').forEach(h => {
+  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h, .9)).forEach(h => {
     const s = new SplitText(h, { type: 'words' });
-    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, scrollTrigger: { trigger: h, start: 'top 90%' } });
+    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, onComplete: () => s.revert(), scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });
 })();
 </script>

@@ -25,6 +25,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/assets/fonts/Straight-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Straight-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(/[?&]still\b/.test(location.search)||/still/.test(localStorage.getItem('alegria-a11y')||''))document.documentElement.classList.add('calm')}catch(e){}</script>
 <style>
 /* ===== פונטים: Straight לעברית ולספרות, Heebo ללטינית. בלי U+05BE (מקף עברי) ===== */
 @font-face{font-family:"Straight";src:url(/assets/fonts/Straight-Light.woff2) format("woff2");font-weight:100 549;font-display:swap;size-adjust:88%;
@@ -71,7 +72,6 @@ legend{padding:0}
 .hi-briefcase{--i:url(/assets/icons/ui/briefcase.svg)}
 .hi-chevron-down{--i:url(/assets/icons/ui/chevron-down.svg)}
 .hi-chevron-right{--i:url(/assets/icons/ui/chevron-right.svg)}
-.hi-clock{--i:url(/assets/icons/ui/clock.svg)}
 .hi-close{--i:url(/assets/icons/ui/close.svg)}
 .hi-contrast{--i:url(/assets/icons/ui/contrast.svg)}
 .hi-factory{--i:url(/assets/icons/ui/factory.svg)}
@@ -540,6 +540,30 @@ html:has(.evd[open]){overflow:hidden}
 /* טקסט לקורא מסך בלבד (22.12) */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* אייקון שמצטייר (motion.py): הקווים עצמם בתוך העמוד, במקום מסכה */
+svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
+
+/* ===== הפתיחה של כל עמוד (24.12): נכנסת מהציור הראשון, ולכן ב-CSS. ב-GSAP היא חיכתה לסקריפטים: בטלפון הכותרת
+   הופיעה, נעלמה אחרי חצי שנייה ונכנסה שוב. calm נוסף ב-head כשביקשו ?still או "עצירת אנימציות" ===== */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.calm) :is(.hero .ln,.hero .lead,.hero-cta,.ct-g > *,.fa-h .tx > *,.ab-h .tx > *,.fd-h .tx > *,.ep-h .inv,.nu li){animation:in-up .7s calc(var(--n,0)*80ms) var(--ease) backwards}
+  .hero .ln:nth-child(2),:is(.fa-h,.ab-h,.fd-h) .tx > :nth-child(2),.nu li:nth-child(2){--n:1}
+  .hero .lead,.ct-g > *,:is(.fa-h,.fd-h) .tx > :nth-child(3),.nu li:nth-child(3){--n:2}
+  .hero-cta,.ct-g > :nth-child(2),.nu li:nth-child(4){--n:3}
+  html:not(.calm) :is(.hero-bg img,.ep-h > img){animation:in-zoom 1.8s cubic-bezier(.2,.7,.3,1) backwards}
+  html:not(.calm) .ab-h > img{animation:in-side .8s var(--ease) backwards}
+  html:not(.calm) .sg .pl{animation:in-pop .9s var(--ease) backwards}
+  html:not(.calm) .sg figure:first-of-type{animation:in-up .8s .1s var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl img,.fq-t button){--y:-100%;animation:in-slide 1.1s calc(var(--n,0)*100ms) var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl li:nth-child(even) img,.fq-t button:nth-child(even)){--y:100%}
+  .fa-h .sl li:nth-child(2) img,.fq-t button:nth-child(2){--n:1}.fa-h .sl li:nth-child(3) img,.fq-t button:nth-child(3){--n:2}.fq-t button:nth-child(4){--n:3}
+}
+@keyframes in-up{from{opacity:0;transform:translateY(20px)}}
+@keyframes in-side{from{opacity:0;transform:translateX(-60px)}}
+@keyframes in-pop{from{opacity:0;transform:scale(.7)}}
+@keyframes in-zoom{from{transform:scale(1.07)}}
+@keyframes in-slide{from{transform:translateY(var(--y))}}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -907,10 +931,10 @@ html:has(.kc[open]){overflow:hidden}
 <main class="fx" id="main" tabindex="-1">
 <section class="fd-h" id="dishes"><div class="tx"><h1>מכירת שישי בקייטרינג אלגריה</h1><p class="lead">יותר מ-50 סוגי מנות לשולחן השבת: בשר, דגים, תוספות וסלטים מרוקאים, וגם קוסקוס וטאג'ין. הכול מתבשל במטבח שלנו בקריית&nbsp;גת.</p><div class="fx-b"><a class="btn btn--primary" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%9E%D7%9B%D7%99%D7%A8%D7%AA%20%D7%A9%D7%99%D7%A9%D7%99." target="_blank" rel="noopener">להזמנה בוואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a><a class="btn btn--secondary" href="/contact?for=friday">יצירת קשר</a></div></div><div class="sg"><i class="pl" aria-hidden="true"></i><figure class="d on"><img src="/assets/img/real/tagine-beef-cut.webp" alt="" width="1100" height="905" fetchpriority="high"><figcaption>קוסקוס עם בשר</figcaption></figure><figure class="d"><img src="/assets/img/real/tagine-blue-cut.webp" alt="" width="1100" height="1095" loading="lazy" decoding="async"><figcaption>קוסקוס עם ירקות</figcaption></figure><figure class="d"><img src="/assets/img/real/tagine-white-cut.webp" alt="" width="1056" height="1100" loading="lazy" decoding="async"><figcaption>אורז עם בשר</figcaption></figure><figure class="d"><img src="/assets/img/real/salads-set.webp" alt="" width="1100" height="850" loading="lazy" decoding="async"><figcaption>סלטים מרוקאים</figcaption></figure><div class="th"><button type="button" aria-label="קוסקוס עם בשר" aria-pressed="true"><img src="/assets/img/real/tagine-beef-cut.webp" alt="" width="1100" height="905" loading="lazy" decoding="async"></button><button type="button" aria-label="קוסקוס עם ירקות" aria-pressed="false"><img src="/assets/img/real/tagine-blue-cut.webp" alt="" width="1100" height="1095" loading="lazy" decoding="async"></button><button type="button" aria-label="אורז עם בשר" aria-pressed="false"><img src="/assets/img/real/tagine-white-cut.webp" alt="" width="1056" height="1100" loading="lazy" decoding="async"></button><button type="button" aria-label="סלטים מרוקאים" aria-pressed="false"><img src="/assets/img/real/salads-set.webp" alt="" width="1100" height="850" loading="lazy" decoding="async"></button></div></div></section>
 <section class="nf"><h2 class="sr-only">מתי ואיפה</h2><ul>
-<li><i class="hi hi-clock" aria-hidden="true"></i><h3>שישי, <bdi dir="ltr">7:00–14:00</bdi></h3><p>בשבת סגור.</p></li>
-<li><i class="hi hi-location" aria-hidden="true"></i><h3>הזית 118, קריית&nbsp;גת</h3><p><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">ניווט</a></p></li>
-<li><i class="hi hi-phone" aria-hidden="true"></i><h3>הזמנות בטלפון</h3><p><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></p></li>
-<li><i class="hi hi-badge-check" aria-hidden="true"></i><h3>כשר</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li></ul></section>
+<li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2 2"/></g></svg><h3>שישי, <bdi dir="ltr">7:00–14:00</bdi></h3><p>בשבת סגור.</p></li>
+<li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path pathLength="1" d="M13.618 21.367A2.37 2.37 0 0 1 12 22a2.37 2.37 0 0 1-1.617-.633C6.412 17.626 1.09 13.447 3.685 7.38C5.09 4.1 8.458 2 12.001 2s6.912 2.1 8.315 5.38c2.592 6.06-2.717 10.259-6.698 13.987Z"/><path pathLength="1" d="M15.5 11a3.5 3.5 0 1 1-7 0a3.5 3.5 0 0 1 7 0Z"/></g></svg><h3>הזית 118, קריית&nbsp;גת</h3><p><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">ניווט</a></p></li>
+<li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="m8.043 9.89l.287-.344c.802-.963 1.203-1.444 1.347-1.98a2.53 2.53 0 0 0-.022-1.388c-.161-.532-.577-1-1.41-1.937c-.604-.68-.906-1.019-1.267-1.15a1.5 1.5 0 0 0-.95-.028c-.368.11-.69.43-1.332 1.074l-.82.82c-.452.451-.677.676-.792.99s-.092.594-.046 1.155c.605 7.375 6.485 13.256 13.86 13.86c.561.046.842.07 1.155-.046c.314-.115.54-.34.99-.791l.82-.82c.643-.643.965-.965 1.074-1.333a1.5 1.5 0 0 0-.028-.95c-.13-.361-.47-.663-1.15-1.267c-.936-.832-1.405-1.249-1.936-1.41a2.53 2.53 0 0 0-1.388-.022c-.537.144-1.018.545-1.98 1.348l-.345.287A9.49 9.49 0 0 1 8.043 9.89Z"/></svg><h3>הזמנות בטלפון</h3><p><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></p></li>
+<li><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path pathLength="1" d="M18.99 19H19m-.01 0c-.622.617-1.75.464-2.542.464c-.972 0-1.44.19-2.133.883C13.725 20.937 12.934 22 12 22s-1.725-1.063-2.315-1.653c-.694-.693-1.162-.883-2.133-.883c-.791 0-1.92.154-2.543-.464c-.627-.622-.473-1.756-.473-2.552c0-1.007-.22-1.47-.937-2.186C2.533 13.196 2 12.662 2 12s.533-1.196 1.6-2.262c.64-.64.936-1.274.936-2.186c0-.791-.154-1.92.464-2.543c.622-.627 1.756-.473 2.552-.473c.912 0 1.546-.297 2.186-.937C10.804 2.533 11.338 2 12 2s1.196.533 2.262 1.6c.64.64 1.274.936 2.186.936c.791 0 1.92-.154 2.543.464c.627.622.473 1.756.473 2.552c0 1.007.22 1.47.937 2.186C21.467 10.804 22 11.338 22 12s-.533 1.196-1.6 2.262c-.716.717-.936 1.18-.936 2.186c0 .796.154 1.93-.473 2.552Z"/><path pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M9 12.893s1.2.652 1.8 1.607c0 0 1.8-3.75 4.2-5"/></g></svg><h3>כשר</h3><p>המטבח בשרי, בלי מוצרי חלב.</p></li></ul></section>
 <section class="fd-m"><img src="/assets/img/real/salads-wide.webp" alt="קערות סלטים על שולחן עץ, מלמעלה" width="1262" height="840" style="object-position:40% 50%" loading="lazy" decoding="async"><div class="tx"><h2>סלטים מרוקאים לשולחן השבת</h2><p>לצד הקוסקוס, הטאג'ין ומנות הבשר והדגים.</p><div class="fx-b"><a class="btn btn--light" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%9E%D7%9B%D7%99%D7%A8%D7%AA%20%D7%A9%D7%99%D7%A9%D7%99." target="_blank" rel="noopener">להזמנה בוואטסאפ<img src="/assets/icons/whatsapp.svg" alt="" width="20" height="20"></a><a class="btn btn--ghost" href="/contact?for=friday">יצירת קשר</a></div></div></section>
 <section class="rv"><h2 class="sr-only">מה כותבים עלינו בגוגל</h2><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><blockquote>קניתי אוכל לשבת אתמול בבוקר
 שירות מדהים אנשי צוות חמים ומגוון מאוד גדול של אוכל בשפע.
@@ -995,6 +1019,33 @@ html:has(.kc[open]){overflow:hidden}
     track.scrollBy({ left: btn.dataset.car === 'next' ? -step : step, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
+  /* ===== תנועה בעמודי השירות (24.12): עוזרים משותפים. נכנס לפני הסקריפט של העמוד, דרך motion.py =====
+     בלי GSAP, כשביקשו להפחית תנועה, ב-?still וב"עצירת אנימציות": live כבוי, ואין שום הסתרה ב-CSS, אז הכול גלוי */
+  const live = !!(window.gsap && window.ScrollTrigger) && !reduce && !(() => { try { return /still/.test(localStorage.getItem('alegria-a11y') || ''); } catch { return false; } })();
+  if (live) gsap.registerPlugin(ScrollTrigger);
+  const T = { duration: .7, ease: 'power3.out' };
+  /* מה שכבר עבר את קו ההתחלה כשהסקריפט רץ כבר צויר על המסך, ולכן נשאר במקום (אחרת הוא נעלם וחוזר) */
+  const on = (trigger, start) => { const t = trigger.nodeType ? trigger : $(trigger); return t.getBoundingClientRect().top > innerHeight * parseFloat(start.split(' ')[1]) / 100 && { trigger: t, start, once: true }; };
+  /* מקום בשורה: פריטים שעומדים זה ליד זה נכנסים אחד אחרי השני. בטלפון, אחד מתחת לשני, כל אחד לבד */
+  const nth = e => [...e.parentNode.children].filter(x => x.offsetTop === e.offsetTop).indexOf(e);
+  /* תזוזה למקום, בלי שקיפות */
+  const move = (els, trigger, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.from(els, { ...T, clearProps: 'opacity,transform', ...v, scrollTrigger: s }); };
+  /* כניסה: זזה למקום ומתבהרת */
+  const rise = (els, trigger, v, start) => move(els, trigger, { opacity: 0, ...v }, start);
+  /* תמונה שנפתחת. from הוא החיתוך ההתחלתי: למעלה, ימין, למטה, שמאל. נחשפת התמונה עצמה, ולכן שום דבר לא גולש מהמסגרת */
+  const open = (img, trigger, from, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo(img, { clipPath: `inset(${from})` }, { ...T, clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', ...v, scrollTrigger: s }); };
+  /* אייקון שמצטייר, חלק אחרי חלק. הקווים בתוך העמוד (motion.py), עם pathLength=1 */
+  const ink = (svg, trigger, delay = 0, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo($$('path', svg), { strokeDasharray: '1 1.2', strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: .9, ease: 'power1.out', stagger: { amount: .4 }, delay, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger: s }); };
+
+  /* ===== מכירת שישי (24.12): אייקונים שמצטיירים, צילום הסלטים נפתח מהצד של הטקסט, והכוכבים נדלקים אחד אחד ===== */
+  if (live) {
+    $$('.nf li').forEach(li => { const d = nth(li) * .12; ink($('svg.hi', li), li, d, 'top 90%'); rise($$('h3, p', li), li, { y: 12, stagger: .06, delay: d + .15 }, 'top 90%'); });
+    open('.fd-m > img', '.fd-m', '0% 0% 0% 100%', { duration: 1 }, 'top 74%'); rise('.fd-m .tx > :not(h2)', '.fd-m .tx', { y: 16, stagger: .1 });
+    move('.rv .stars i', '.rv', { scale: 0, duration: .4, stagger: .12, ease: 'back.out(2)' });
+    rise('.rv blockquote, .rv .by', '.rv', { y: 18, stagger: .15, delay: .5 });
+    rise('.fd-c .tx > :not(h2)', '.fd-c .tx', { y: 16, stagger: .1 });
+  }
+
   /* ===== מכירת שישי: המנות מתחלפות, אחת יוצאת והבאה נכנסת. סיבוב אחד, וחוזרים למנה הראשונה =====
      לחיצה, ריחוף על כפתורי התמונות או מקלדת עוצרים את הסיבוב. בלי תנועה (העדפת מערכת, "עצירת אנימציות" או ?still) המנה מתחלפת רק בלחיצה, בלי מעבר */
   (() => {
@@ -1017,7 +1068,7 @@ html:has(.kc[open]){overflow:hidden}
     if (matchMedia('(hover:hover)').matches) th.addEventListener('pointerenter', stop);
     if (calm()) return;
     gsap.registerPlugin(ScrollTrigger);
-    tl = gsap.timeline().from(d[0], { y: 40, autoAlpha: 0, duration: .8, clearProps: 'all' }); gsap.from('.sg .pl', { scale: .7, autoAlpha: 0, duration: .9, clearProps: 'all' }); next();
+    next();   // הכניסה של המנה הראשונה ב-new.css
     $$('.fd-c .row img').forEach((x, i) => gsap.from(x, { x: -90, rotate: -8, autoAlpha: 0, duration: .9, delay: i * .12, clearProps: 'all', scrollTrigger: { trigger: '.fd-c', start: 'top 75%' } }));
   })();
   /* חלונית נגישות */
@@ -1105,22 +1156,24 @@ html:has(.kc[open]){overflow:hidden}
     }));
   }
 
-  /* פתיחה: הכותרת מילה אחרי מילה */
+  /* הפתיחה נכנסת ב-CSS (new.css, "הפתיחה של כל עמוד"). כאן רק מה שנכנס בגלילה.
+     מה שכבר על המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום: אחרת הוא נעלם וחוזר */
+  const below = (e, p) => e.getBoundingClientRect().top > innerHeight * p;
   /* מספרים שנספרים */
-  $$('[data-count]').forEach(el => {
+  $$('[data-count]').filter(e => below(e, .92)).forEach(el => {
     const end = +el.dataset.count, o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' },
       onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('he-IL') });
   });
 
   /* כניסה של סקשנים ושל קבוצות כרטיסים */
-  $$('[data-reveal]').forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-stagger]').forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
+  $$('[data-reveal]').filter(e => below(e, .88)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('[data-stagger]').filter(e => below(e, .86)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
 
   /* כותרות הסקשנים: מילה אחרי מילה */
-  if (window.SplitText) $$('.sec .h2').forEach(h => {
+  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h, .9)).forEach(h => {
     const s = new SplitText(h, { type: 'words' });
-    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, scrollTrigger: { trigger: h, start: 'top 90%' } });
+    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, onComplete: () => s.revert(), scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });
 })();
 </script>
