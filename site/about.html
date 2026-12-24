@@ -25,6 +25,7 @@
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/assets/fonts/Straight-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Straight-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(/[?&]still\b/.test(location.search)||/still/.test(localStorage.getItem('alegria-a11y')||''))document.documentElement.classList.add('calm')}catch(e){}</script>
 <style>
 /* ===== פונטים: Straight לעברית ולספרות, Heebo ללטינית. בלי U+05BE (מקף עברי) ===== */
 @font-face{font-family:"Straight";src:url(/assets/fonts/Straight-Light.woff2) format("woff2");font-weight:100 549;font-display:swap;size-adjust:88%;
@@ -539,6 +540,30 @@ html:has(.evd[open]){overflow:hidden}
 /* טקסט לקורא מסך בלבד (22.12) */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
+/* אייקון שמצטייר (motion.py): הקווים עצמם בתוך העמוד, במקום מסכה */
+svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
+
+/* ===== הפתיחה של כל עמוד (24.12): נכנסת מהציור הראשון, ולכן ב-CSS. ב-GSAP היא חיכתה לסקריפטים: בטלפון הכותרת
+   הופיעה, נעלמה אחרי חצי שנייה ונכנסה שוב. calm נוסף ב-head כשביקשו ?still או "עצירת אנימציות" ===== */
+@media (prefers-reduced-motion:no-preference){
+  html:not(.calm) :is(.hero .ln,.hero .lead,.hero-cta,.ct-g > *,.fa-h .tx > *,.ab-h .tx > *,.fd-h .tx > *,.ep-h .inv,.nu li){animation:in-up .7s calc(var(--n,0)*80ms) var(--ease) backwards}
+  .hero .ln:nth-child(2),:is(.fa-h,.ab-h,.fd-h) .tx > :nth-child(2),.nu li:nth-child(2){--n:1}
+  .hero .lead,.ct-g > *,:is(.fa-h,.fd-h) .tx > :nth-child(3),.nu li:nth-child(3){--n:2}
+  .hero-cta,.ct-g > :nth-child(2),.nu li:nth-child(4){--n:3}
+  html:not(.calm) :is(.hero-bg img,.ep-h > img){animation:in-zoom 1.8s cubic-bezier(.2,.7,.3,1) backwards}
+  html:not(.calm) .ab-h > img{animation:in-side .8s var(--ease) backwards}
+  html:not(.calm) .sg .pl{animation:in-pop .9s var(--ease) backwards}
+  html:not(.calm) .sg figure:first-of-type{animation:in-up .8s .1s var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl img,.fq-t button){--y:-100%;animation:in-slide 1.1s calc(var(--n,0)*100ms) var(--ease) backwards}
+  html:not(.calm) :is(.fa-h .sl li:nth-child(even) img,.fq-t button:nth-child(even)){--y:100%}
+  .fa-h .sl li:nth-child(2) img,.fq-t button:nth-child(2){--n:1}.fa-h .sl li:nth-child(3) img,.fq-t button:nth-child(3){--n:2}.fq-t button:nth-child(4){--n:3}
+}
+@keyframes in-up{from{opacity:0;transform:translateY(20px)}}
+@keyframes in-side{from{opacity:0;transform:translateX(-60px)}}
+@keyframes in-pop{from{opacity:0;transform:scale(.7)}}
+@keyframes in-zoom{from{transform:scale(1.07)}}
+@keyframes in-slide{from{transform:translateY(var(--y))}}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -986,13 +1011,32 @@ html:has(.kc[open]){overflow:hidden}
     track.scrollBy({ left: btn.dataset.car === 'next' ? -step : step, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* מי אנחנו: כניסה רגועה לתמונות. בלי תנועה כשביקשו להפחית, ב-?still ובעצירת אנימציות */
-  if (window.gsap && window.ScrollTrigger && !reduce && !/still/.test(localStorage.getItem('alegria-a11y') || '')) {
-    gsap.registerPlugin(ScrollTrigger); const E = 'power3.out', C = 'opacity,transform';
-    gsap.from('.ab-h .tx > *', { y: 18, opacity: 0, stagger: .07, duration: .6, ease: E, clearProps: C });
-    gsap.from('.ab-h > img', { x: -60, opacity: 0, duration: .7, ease: E, clearProps: C });
-    $$('.ab .f1,.ab .f2').forEach(e => gsap.from(e, { y: 50, opacity: 0, duration: .7, ease: E, clearProps: C, scrollTrigger: { trigger: e, start: 'top 88%' } }));
-    gsap.from('.ab-p li', { opacity: 0, stagger: .08, duration: .5, clearProps: 'opacity', scrollTrigger: { trigger: '.ab-p ul', start: 'top 80%' } });
+  /* ===== תנועה בעמודי השירות (24.12): עוזרים משותפים. נכנס לפני הסקריפט של העמוד, דרך motion.py =====
+     בלי GSAP, כשביקשו להפחית תנועה, ב-?still וב"עצירת אנימציות": live כבוי, ואין שום הסתרה ב-CSS, אז הכול גלוי */
+  const live = !!(window.gsap && window.ScrollTrigger) && !reduce && !(() => { try { return /still/.test(localStorage.getItem('alegria-a11y') || ''); } catch { return false; } })();
+  if (live) gsap.registerPlugin(ScrollTrigger);
+  const T = { duration: .7, ease: 'power3.out' };
+  /* מה שנמצא בתוך המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום גם אם עוד לא הגיע לקו ההתחלה (אחרת הוא נעלם וחוזר) */
+  const on = (trigger, start) => { const t = trigger.nodeType ? trigger : $(trigger); return t.getBoundingClientRect().top > innerHeight && { trigger: t, start, once: true }; };
+  /* מקום בשורה: פריטים שעומדים זה ליד זה נכנסים אחד אחרי השני. בטלפון, אחד מתחת לשני, כל אחד לבד */
+  const nth = e => [...e.parentNode.children].filter(x => x.offsetTop === e.offsetTop).indexOf(e);
+  /* תזוזה למקום, בלי שקיפות */
+  const move = (els, trigger, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.from(els, { ...T, clearProps: 'opacity,transform', ...v, scrollTrigger: s }); };
+  /* כניסה: זזה למקום ומתבהרת */
+  const rise = (els, trigger, v, start) => move(els, trigger, { opacity: 0, ...v }, start);
+  /* תמונה שנפתחת. from הוא החיתוך ההתחלתי: למעלה, ימין, למטה, שמאל. נחשפת התמונה עצמה, ולכן שום דבר לא גולש מהמסגרת */
+  const open = (img, trigger, from, v, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo(img, { clipPath: `inset(${from})` }, { ...T, clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', ...v, scrollTrigger: s }); };
+  /* אייקון שמצטייר, חלק אחרי חלק. הקווים בתוך העמוד (motion.py), עם pathLength=1 */
+  const ink = (svg, trigger, delay = 0, start = 'top 82%') => { const s = on(trigger, start); if (s) gsap.fromTo($$('path', svg), { strokeDasharray: '1 1.2', strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: .9, ease: 'power1.out', stagger: { amount: .4 }, delay, clearProps: 'strokeDasharray,strokeDashoffset', scrollTrigger: s }); };
+
+  /* ===== מי אנחנו: כניסה רגועה לתמונות (24.12: גם "כך אנחנו עובדים" ו"בואו נכיר") ===== */
+  if (live) {
+    rise('.ab-s .tx p', '.ab-s .tx', { y: 16, stagger: .1 });
+    /* המסגרת האלכסונית עומדת במקום, והצילום מתיישב בתוכה */
+    $$('.ab .f1, .ab .f2').forEach(e => { rise(e, e, { y: 50 }, 'top 88%'); move($('img', e), e, { scale: 1.14, duration: 1.5, ease: 'power2.out' }, 'top 88%'); });
+    move('.ab-p li', '.ab-p ul', { opacity: 0, stagger: .1, clearProps: 'opacity' }, 'top 80%');
+    rise('.ab-f li', '.ab-f ul', { x: 26, stagger: .12 }, 'top 86%');
+    rise('.ab-c > img', '.ab-c', { x: -70 }, 'top 76%'); rise('.ab-c .tx > :not(h2)', '.ab-c h2', { y: 16, stagger: .1, delay: .25 }, 'top 86%');
   }
 
   /* חלונית נגישות */
@@ -1080,22 +1124,24 @@ html:has(.kc[open]){overflow:hidden}
     }));
   }
 
-  /* פתיחה: הכותרת מילה אחרי מילה */
+  /* הפתיחה נכנסת ב-CSS (new.css, "הפתיחה של כל עמוד"). כאן רק מה שנכנס בגלילה.
+     מה שכבר על המסך כשהסקריפט רץ כבר צויר, ולכן נשאר במקום: אחרת הוא נעלם וחוזר */
+  const below = e => e.getBoundingClientRect().top > innerHeight;
   /* מספרים שנספרים */
-  $$('[data-count]').forEach(el => {
+  $$('[data-count]').filter(e => below(e)).forEach(el => {
     const end = +el.dataset.count, o = { v: 0 };
     gsap.to(o, { v: end, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' },
       onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('he-IL') });
   });
 
   /* כניסה של סקשנים ושל קבוצות כרטיסים */
-  $$('[data-reveal]').forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
-  $$('[data-stagger]').forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
+  $$('[data-reveal]').filter(e => below(e)).forEach(el => gsap.from(el, { y: 34, opacity: 0, clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  $$('[data-stagger]').filter(e => below(e)).forEach(g => gsap.from(g.children, { y: 30, opacity: 0, stagger: .09, clearProps: 'opacity,transform', scrollTrigger: { trigger: g, start: 'top 86%' } }));
 
   /* כותרות הסקשנים: מילה אחרי מילה */
-  if (window.SplitText) $$('.sec .h2').forEach(h => {
+  if (window.SplitText) $$('.sec .h2, .fx h2, .ab h2').filter(h => !h.matches('.sr-only') && !h.closest('dialog') && below(h)).forEach(h => {
     const s = new SplitText(h, { type: 'words' });
-    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, scrollTrigger: { trigger: h, start: 'top 90%' } });
+    gsap.from(s.words, { yPercent: 50, opacity: 0, stagger: .05, duration: .6, onComplete: () => s.revert(), scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
   });
 })();
 </script>
