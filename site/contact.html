@@ -572,6 +572,9 @@ a[data-kc]{display:inline-block;white-space:nowrap}
 .tb-kc::after,a[data-kc]::after,.fl a::after,.nf a::after,.rate a::after,.ck p a::after{content:"";position:absolute;inset:-14px -8px}
 .tb-kc::after{inset:-7px -6px}.fl a::after,.nf a::after{inset:0 -10px}.rate a::after{inset:-2px 0}.ck p a::after{inset:-14px -6px -8px}
 
+/* הכיתוב בכרטיס שבתפריט: ניגודיות 4.5 לפחות גם מעל אזור בהיר בתמונה (25.12) */
+.mega-feature::after{background:linear-gradient(0deg,rgba(27,27,27,.88),rgba(27,27,27,.74) 45%,rgba(27,27,27,.05) 90%)}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
