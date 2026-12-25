@@ -562,6 +562,19 @@ svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
 @keyframes in-zoom{from{transform:scale(1.07)}}
 @keyframes in-slide{from{transform:translateY(var(--y))}}
 
+/* ===== נגישות (25.12) ===== */
+html{scroll-padding-bottom:calc(var(--ck-h,0px) + 84px)}   /* מה שבמוקד לא נעצר מאחורי פס העוגיות או הכפתורים הצפים */
+#page-start:focus,main:focus,[data-jump]:focus{outline:0}   /* היעד של קישור בעמוד מקבל מוקד בלי מסגרת סביב סקשן שלם */
+.nav > li.shut > .mega{opacity:0;visibility:hidden;transform:translateY(-6px)}
+/* שטח לחיצה גדול יותר, בלי להזיז כלום על המסך */
+a[data-kc]{display:inline-block;white-space:nowrap}
+.tb-kc,a[data-kc],.fl a,.nf a,.rate a,.ck p a{position:relative}
+.tb-kc::after,a[data-kc]::after,.fl a::after,.nf a::after,.rate a::after,.ck p a::after{content:"";position:absolute;inset:-14px -8px}
+.tb-kc::after{inset:-7px -6px}.fl a::after,.nf a::after{inset:0 -10px}.rate a::after{inset:-2px 0}.ck p a::after{inset:-14px -6px -8px}
+
+/* הכיתוב בכרטיס שבתפריט: ניגודיות 4.5 לפחות גם מעל אזור בהיר בתמונה (25.12) */
+.mega-feature::after{background:linear-gradient(0deg,rgba(27,27,27,.88),rgba(27,27,27,.74) 45%,rgba(27,27,27,.05) 90%)}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -813,7 +826,7 @@ html:has(.kc[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">דילוג לתוכן</a>
+<span id="page-start" class="sr-only" tabindex="-1"></span><a class="skip" href="#main">דילוג לתוכן</a>
 
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
@@ -844,7 +857,7 @@ html:has(.kc[open]){overflow:hidden}
     </a>
     <ul class="nav" aria-label="ניווט ראשי">
       <li>
-        <a class="nav-link" href="/factories" aria-haspopup="true">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/factories">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="הסעדה למפעלים">
           <div class="mega-in">
             <div class="mega-col">
@@ -867,7 +880,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </li>
       <li>
-        <a class="nav-link" href="/events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/events">אירועים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="אירועים">
           <div class="mega-in mega-events">
             <a class="mega-ev" href="/events#company"><div class="im"><img src="/assets/img/real/salads-bread.webp" alt="" loading="lazy" style="object-position:50% 55%"></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
@@ -919,7 +932,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="dr-panel" data-panel="factories" data-pos="next">
+    <div class="dr-panel" data-panel="factories" data-pos="next" role="group" aria-label="הסעדה למפעלים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">הסעדה למפעלים</h3>
       <ul class="dr-list">
@@ -929,7 +942,7 @@ html:has(.kc[open]){overflow:hidden}
         <li><a class="dr-item" href="/faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
       </ul>
     </div>
-    <div class="dr-panel" data-panel="events" data-pos="next">
+    <div class="dr-panel" data-panel="events" data-pos="next" role="group" aria-label="אירועים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">אירועים</h3>
       <ul class="dr-list">
@@ -948,18 +961,18 @@ html:has(.kc[open]){overflow:hidden}
 <div class="ct-g">
 
 <div>
-  <form class="cf" id="cf" novalidate>
-    <div data-f="name"><label for="f-name">שם מלא</label><input id="f-name" name="name" aria-describedby="e-name" aria-required="true" type="text" autocomplete="name" maxlength="120"><p class="er" id="e-name" role="alert" hidden></p></div>
-    <div data-f="phone"><label for="f-phone">מספר טלפון</label><input id="f-phone" name="phone" aria-describedby="e-phone" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"><p class="er" id="e-phone" role="alert" hidden></p></div>
-    <div data-f="email"><label for="f-email">מייל</label><input id="f-email" name="email" aria-describedby="e-email" aria-required="true" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="160"><p class="er" id="e-email" role="alert" hidden></p></div>
-    <div data-f="type"><label for="f-type">סוג הפנייה</label><select class="ph" id="f-type" name="type" aria-describedby="e-type" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>הסעדה למפעלים</option><option>מכירת שישי</option><option>קייטרינג</option></select><p class="er" id="e-type" role="alert" hidden></p></div>
+  <form class="cf" id="cf" novalidate><p class="sr-only" role="status" data-say></p>
+    <div data-f="name"><label for="f-name">שם מלא</label><input id="f-name" name="name" aria-describedby="e-name" aria-required="true" type="text" autocomplete="name" maxlength="120"><p class="er" id="e-name" hidden></p></div>
+    <div data-f="phone"><label for="f-phone">מספר טלפון</label><input id="f-phone" name="phone" aria-describedby="e-phone" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"><p class="er" id="e-phone" hidden></p></div>
+    <div data-f="email"><label for="f-email">מייל</label><input id="f-email" name="email" aria-describedby="e-email" aria-required="true" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="160"><p class="er" id="e-email" hidden></p></div>
+    <div data-f="type"><label for="f-type">סוג הפנייה</label><select class="ph" id="f-type" name="type" aria-describedby="e-type" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>הסעדה למפעלים</option><option>מכירת שישי</option><option>קייטרינג</option></select><p class="er" id="e-type" hidden></p></div>
     <div class="cx full" id="cx" role="group" aria-labelledby="h-cx" hidden><b id="h-cx">פרטי המפעל</b>
-      <div data-f="company"><label for="f-company">שם המפעל</label><input id="f-company" name="company" aria-describedby="e-company" aria-required="true" type="text" autocomplete="organization" maxlength="120"><p class="er" id="e-company" role="alert" hidden></p></div>
-      <div data-f="workers"><label for="f-workers">כמות עובדים</label><input id="f-workers" name="workers" aria-describedby="e-workers" aria-required="true" type="text" inputmode="numeric" autocomplete="off" maxlength="7"><p class="er" id="e-workers" role="alert" hidden></p></div>
-      <div data-f="start"><label for="f-start">תאריך התחלה</label><input id="f-start" name="start" aria-describedby="e-start" aria-required="true" type="text" readonly autocomplete="off" aria-haspopup="dialog" placeholder="בחירת תאריך"><p class="er" id="e-start" role="alert" hidden></p></div></div>
-    <div data-f="event" hidden><label for="f-event">סוג הקייטרינג</label><select class="ph" id="f-event" name="event" aria-describedby="e-event" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>שבת חתן</option><option>אזכרה</option><option>יום הולדת</option><option>הפרשת חלה</option><option>30 יום</option><option>ברית</option><option>בר מצווה</option><option>בת מצווה</option><option>שבע ברכות</option><option>חינה</option><option>אירוע חברה</option><option>אירוע אחר</option></select><p class="er" id="e-event" role="alert" hidden></p></div>
-    <fieldset data-f="staff" aria-describedby="e-staff" hidden><legend>כמה עובדים?</legend><div class="cn"><label><input type="radio" name="staff" value="1-10"><span><bdi dir="ltr">1-10</bdi></span></label><label><input type="radio" name="staff" value="10-20"><span><bdi dir="ltr">10-20</bdi></span></label><label><input type="radio" name="staff" value="20-50"><span><bdi dir="ltr">20-50</bdi></span></label><label><input type="radio" name="staff" value="50-100"><span><bdi dir="ltr">50-100</bdi></span></label><label><input type="radio" name="staff" value="100+"><span><bdi dir="ltr">100+</bdi></span></label></div><p class="er" id="e-staff" role="alert" hidden></p></fieldset>
-    <div class="full" data-f="msg"><label for="f-msg">הודעה</label><textarea id="f-msg" name="msg" aria-describedby="e-msg" aria-required="true" maxlength="1800"></textarea><p class="er" id="e-msg" role="alert" hidden></p></div>
+      <div data-f="company"><label for="f-company">שם המפעל</label><input id="f-company" name="company" aria-describedby="e-company" aria-required="true" type="text" autocomplete="organization" maxlength="120"><p class="er" id="e-company" hidden></p></div>
+      <div data-f="workers"><label for="f-workers">כמות עובדים</label><input id="f-workers" name="workers" aria-describedby="e-workers" aria-required="true" type="text" inputmode="numeric" autocomplete="off" maxlength="7"><p class="er" id="e-workers" hidden></p></div>
+      <div data-f="start"><label for="f-start">תאריך התחלה</label><input id="f-start" name="start" aria-describedby="e-start" aria-required="true" type="text" readonly autocomplete="off" aria-haspopup="dialog" placeholder="בחירת תאריך"><p class="er" id="e-start" hidden></p></div></div>
+    <div data-f="event" hidden><label for="f-event">סוג הקייטרינג</label><select class="ph" id="f-event" name="event" aria-describedby="e-event" aria-required="true"><option value="" selected disabled hidden>בחירה מהרשימה</option><option>שבת חתן</option><option>אזכרה</option><option>יום הולדת</option><option>הפרשת חלה</option><option>30 יום</option><option>ברית</option><option>בר מצווה</option><option>בת מצווה</option><option>שבע ברכות</option><option>חינה</option><option>אירוע חברה</option><option>אירוע אחר</option></select><p class="er" id="e-event" hidden></p></div>
+    <fieldset data-f="staff" aria-describedby="e-staff" hidden><legend>כמה עובדים?</legend><div class="cn"><label><input type="radio" name="staff" value="1-10"><span><bdi dir="ltr">1-10</bdi></span></label><label><input type="radio" name="staff" value="10-20"><span><bdi dir="ltr">10-20</bdi></span></label><label><input type="radio" name="staff" value="20-50"><span><bdi dir="ltr">20-50</bdi></span></label><label><input type="radio" name="staff" value="50-100"><span><bdi dir="ltr">50-100</bdi></span></label><label><input type="radio" name="staff" value="100+"><span><bdi dir="ltr">100+</bdi></span></label></div><p class="er" id="e-staff" hidden></p></fieldset>
+    <div class="full" data-f="msg"><label for="f-msg">הודעה</label><textarea id="f-msg" name="msg" aria-describedby="e-msg" aria-required="true" maxlength="1800"></textarea><p class="er" id="e-msg" hidden></p></div>
     <div class="cf-s full"><button class="btn btn--primary btn--lg" type="submit">שליחה<i class="hi hi-send" aria-hidden="true"></i></button><p>מסירת הפרטים היא מרצון, והם ישמשו את קייטרינג אלגריה כדי לטפל בפנייה. למי הם נמסרים ואיך מעיינים בהם או מתקנים אותם: <a href="/privacy">מדיניות הפרטיות</a></p></div>
   </form>
   <dialog class="cal" id="cal" aria-label="תאריך התחלה"><div class="cal-h"><button type="button" data-m="-1" aria-label="החודש הקודם"><i class="hi hi-chevron-right"></i></button><b aria-live="polite"></b><button type="button" data-m="1" aria-label="החודש הבא"><i class="hi hi-chevron-left"></i></button></div>
@@ -1033,8 +1046,14 @@ html:has(.kc[open]){overflow:hidden}
   const closeMenu = () => { if (!drawer.classList.contains('open')) return; behind(false); openBtn.focus({ preventScroll: true }); drawer.classList.remove('open'); openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
   openBtn.addEventListener('click', openMenu);
   $('#closeMenu').addEventListener('click', closeMenu);
-  $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
-  $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
+  // המסך הבא עוד מוסתר ברגע הלחיצה, ומוקד על רכיב מוסתר נכשל בשקט. לכן מנסים שוב אחרי הציור
+  const land = e => { const go = () => e.focus({ preventScroll: true }); go(); requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement === e || go())); };
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => { showPanel(b.dataset.go); land($(`[data-panel="${b.dataset.go}"] [data-back]`)); }));
+  $$('[data-back]').forEach(b => b.addEventListener('click', () => { showPanel('root'); land($(`[data-go="${b.closest('[data-panel]').dataset.panel}"]`)); }));
+  /* תפריט המחשב נפתח בריחוף ובמוקד. Escape סוגר, והוא נפתח שוב אחרי שיוצאים ממנו */
+  const megas = $$('.nav > li').filter(li => $('.mega', li));
+  megas.forEach(li => { li.addEventListener('focusout', e => li.contains(e.relatedTarget) || li.matches(':hover') || li.classList.remove('shut')); li.addEventListener('pointerleave', () => li.contains(document.activeElement) || li.classList.remove('shut')); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') megas.filter(li => li.matches(':hover,:focus-within')).forEach(li => { if ($('.mega', li).contains(document.activeElement)) $('.nav-link', li).focus({ preventScroll: true }); li.classList.add('shut'); }); });
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
   /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
   const kc = $('#kc');
@@ -1081,9 +1100,10 @@ html:has(.kc[open]){overflow:hidden}
       if (e && e.fix) { const k = document.createElement('button'); k.type = 'button'; k.dir = 'ltr'; k.textContent = e.fix; k.onclick = () => { el(n).value = e.fix; test(n); el(n).focus(); }; p.append('התכוונתם ל-', k, '?'); } else p.textContent = e || '';
       t.forEach(i => e ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); };
     const test = n => { const e = CHECK[n](); show(n, e); return !e; }, marked = n => box(n).classList.contains('bad');
+    const say = t => { const s = f.querySelector('[data-say]'); s.textContent = ''; requestAnimationFrame(() => { s.textContent = t; }); };   // לקורא מסך: הודעה אחת, ולא כל השגיאות יחד
     const open = () => { const c = catering(), k = company(), m = factory(); $('#cx').hidden = !m; if (!m) ['company', 'workers', 'start'].forEach(n => show(n, '')); box('event').hidden = !c; box('staff').hidden = !k; if (!c) { el('event').value = ''; show('event', ''); } if (!k) { el('staff').forEach(r => r.checked = false); show('staff', ''); } f.querySelectorAll('select').forEach(s => s.classList.toggle('ph', !s.value)); };
 
-    ['name', 'phone', 'email', 'company', 'workers', 'msg'].forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n); }); el(n).addEventListener('input', () => { if (marked(n)) test(n); }); });
+    ['name', 'phone', 'email', 'company', 'workers', 'msg'].forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n) || say(box(n).querySelector('.er').textContent); }); el(n).addEventListener('input', () => { if (marked(n)) test(n); }); });
     ['type', 'event'].forEach(n => el(n).addEventListener('change', () => { open(); test(n); }));
     el('staff').forEach(r => r.addEventListener('change', () => test('staff')));
     const asked = { factory: 'הסעדה למפעלים', event: 'קייטרינג', friday: 'מכירת שישי' }[new URLSearchParams(location.search).get('for')]; if (asked && !val('type')) el('type').value = asked;   // הכפתור שממנו הגיעו כבר קובע את סוג הפנייה
@@ -1116,11 +1136,11 @@ html:has(.kc[open]){overflow:hidden}
     const done = () => { const o = $('#ok'); $('#okName').textContent = val('name').split(/\s+/)[0]; $('#okTel').textContent = pretty(mobile(val('phone'))); f.hidden = true; o.hidden = false; const dr = o.querySelector('.dr'); if (dr) dr.hidden = !f.hasAttribute('data-draft'); const h = o.querySelector('h2'); h.focus({ preventScroll: true }); o.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
     $('#again').addEventListener('click', () => { f.reset(); open(); $('#ok').hidden = true; f.hidden = false; el('name').focus(); });
     f.addEventListener('submit', async e => { e.preventDefault();
-      const bad = Object.keys(CHECK).filter(n => !test(n)); if (bad.length) { const t = el(bad[0]); (t instanceof RadioNodeList ? t[0] : t).focus({ preventScroll: true }); box(bad[0]).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      const bad = Object.keys(CHECK).filter(n => !test(n)); if (bad.length) { say(bad.length > 1 ? `${bad.length} שדות לתיקון` : 'שדה אחד לתיקון'); const t = el(bad[0]); (t instanceof RadioNodeList ? t[0] : t).focus({ preventScroll: true }); box(bad[0]).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (f.hasAttribute('data-draft')) return done();
       const service = catering() ? 'קייטרינג: ' + val('event') : val('type'), size = factory() ? Number(heads()).toLocaleString('en') + ' עובדים' : company() ? val('staff') + ' עובדים' : '', b = f.querySelector('[type=submit]');
       const lead = { name: val('name'), phone: pretty(mobile(val('phone'))), email: val('email'), service, company: factory() ? val('company') : '', size, start: factory() ? val('start') : '', notes: val('msg'), source: 'עמוד יצירת קשר', page: location.pathname };
-      b.disabled = true; let ok = false;
+      b.disabled = true; say('הפנייה נשלחת'); let ok = false;
       try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); ok = r.ok; } catch {}
       b.disabled = false; if (ok) { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); return done(); }
       /* השרת לא ענה: הפנייה עוברת לוואטסאפ עם כל הפרטים, כדי שלא תלך לאיבוד */
@@ -1183,6 +1203,8 @@ html:has(.kc[open]){overflow:hidden}
   };
   const saved = mem.get(CK), consent = saved && saved.n === ASK && Date.now() - saved.at < HALF_YEAR ? saved.v : null;
   const openCk = () => ck.open || ck.show();
+  /* נסגר, ואין כפתור לחזור אליו (הפס נפתח לבד בטעינה): המקלדת וקורא המסך מתחילים מראש העמוד, ולא מדלגים על "דילוג לתוכן" */
+  ck.addEventListener('close', () => { const e = document.activeElement; if (e === document.body || ck.contains(e)) $('#page-start').focus({ preventScroll: true }); });
   new ResizeObserver(() => document.documentElement.style.setProperty('--ck-h', (ck.open ? ck.offsetHeight : 0) + 'px')).observe(ck);
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent; mem.set(CK, { v, n: ASK, at: Date.now() }); ck.close();
@@ -1229,7 +1251,10 @@ html:has(.kc[open]){overflow:hidden}
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const el = document.querySelector(id); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el);
+      e.preventDefault(); lenis.scrollTo(el, { immediate: a.matches('.skip') });
+      // בלי זה הדף נגלל והמקלדת וקורא המסך נשארים בקישור, וגם "דילוג לתוכן" לא דילג
+      if (!el.matches('a[href],button,input,select,textarea,summary,[tabindex]')) { el.tabIndex = -1; el.dataset.jump = ''; }
+      el.focus({ preventScroll: true });
     }));
   }
 
