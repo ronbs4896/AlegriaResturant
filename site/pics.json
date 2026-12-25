@@ -1,0 +1,367 @@
+{
+"/assets/img/real/kitchen-pot.webp": {
+"srcset": "/assets/img/r/real-kitchen-pot-160.webp 160w, /assets/img/r/real-kitchen-pot-400.webp 400w, /assets/img/r/real-kitchen-pot-560.webp 560w, /assets/img/r/real-kitchen-pot-800.webp 800w, /assets/img/r/real-kitchen-pot-1200.webp 1200w, /assets/img/real/kitchen-pot.webp 1400w",
+"card": "(max-width:480px) 25.6vw, (max-width:760px) 19.1vw, (max-width:1100px) 21.5vw, 22.3vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/assets/img/real/plate-chicken-yellow.webp": {
+"srcset": "/assets/img/r/real-plate-chicken-yellow-160.webp 160w, /assets/img/r/real-plate-chicken-yellow-400.webp 400w, /assets/img/r/real-plate-chicken-yellow-560.webp 560w, /assets/img/r/real-plate-chicken-yellow-800.webp 800w, /assets/img/r/real-plate-chicken-yellow-1200.webp 1200w, /assets/img/real/plate-chicken-yellow.webp 1400w",
+"card": "(max-width:480px) 25.6vw, (max-width:760px) 19.1vw, (max-width:1100px) 21.5vw, 22.3vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/assets/img/real/plate-fish.webp": {
+"srcset": "/assets/img/r/real-plate-fish-160.webp 160w, /assets/img/r/real-plate-fish-400.webp 400w, /assets/img/r/real-plate-fish-560.webp 560w, /assets/img/r/real-plate-fish-800.webp 800w, /assets/img/r/real-plate-fish-1200.webp 1200w, /assets/img/real/plate-fish.webp 1400w",
+"card": "(max-width:480px) 25.6vw, (max-width:760px) 19.1vw, (max-width:1100px) 21.5vw, 22.3vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/assets/img/real/salads-table.webp": {
+"srcset": "/assets/img/r/real-salads-table-160.webp 160w, /assets/img/r/real-salads-table-400.webp 400w, /assets/img/r/real-salads-table-560.webp 560w, /assets/img/r/real-salads-table-800.webp 800w, /assets/img/r/real-salads-table-1200.webp 1200w, /assets/img/real/salads-table.webp 1400w",
+"card": "(max-width:480px) 25.6vw, (max-width:760px) 19.1vw, (max-width:1100px) 21.5vw, 22.3vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/assets/img/real/tagine-beef.webp": {
+"srcset": "/assets/img/r/real-tagine-beef-160.webp 160w, /assets/img/r/real-tagine-beef-400.webp 400w, /assets/img/r/real-tagine-beef-560.webp 560w, /assets/img/r/real-tagine-beef-800.webp 800w, /assets/img/r/real-tagine-beef-1200.webp 1200w, /assets/img/real/tagine-beef.webp 1400w",
+"card": "(max-width:480px) 25.6vw, (max-width:760px) 19.1vw, (max-width:1100px) 21.5vw, 22.3vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/assets/img/team/oshrit.webp": {
+"srcset": "/assets/img/r/team-oshrit-160.webp 160w, /assets/img/r/team-oshrit-400.webp 400w, /assets/img/r/team-oshrit-560.webp 560w, /assets/img/r/team-oshrit-800.webp 800w, /assets/img/team/oshrit.webp 1200w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw",
+"av": "40px"
+},
+"/images/blog/allergens-ingredients.webp": {
+"srcset": "/assets/img/r/blog-allergens-ingredients-160.webp 160w, /assets/img/r/blog-allergens-ingredients-400.webp 400w, /assets/img/r/blog-allergens-ingredients-560.webp 560w, /assets/img/r/blog-allergens-ingredients-800.webp 800w, /assets/img/r/blog-allergens-ingredients-1200.webp 1200w, /images/blog/allergens-ingredients.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/allergies-lunch-plate.webp": {
+"srcset": "/assets/img/r/blog-allergies-lunch-plate-160.webp 160w, /assets/img/r/blog-allergies-lunch-plate-400.webp 400w, /assets/img/r/blog-allergies-lunch-plate-560.webp 560w, /assets/img/r/blog-allergies-lunch-plate-800.webp 800w, /assets/img/r/blog-allergies-lunch-plate-1200.webp 1200w, /images/blog/allergies-lunch-plate.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/azkara-plate.webp": {
+"srcset": "/assets/img/r/blog-azkara-plate-160.webp 160w, /assets/img/r/blog-azkara-plate-400.webp 400w, /assets/img/r/blog-azkara-plate-560.webp 560w, /assets/img/r/blog-azkara-plate-800.webp 800w, /assets/img/r/blog-azkara-plate-1200.webp 1200w, /images/blog/azkara-plate.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/bar-mitzvah-salads.webp": {
+"srcset": "/assets/img/r/blog-bar-mitzvah-salads-160.webp 160w, /assets/img/r/blog-bar-mitzvah-salads-400.webp 400w, /assets/img/r/blog-bar-mitzvah-salads-560.webp 560w, /assets/img/r/blog-bar-mitzvah-salads-800.webp 800w, /assets/img/r/blog-bar-mitzvah-salads-1200.webp 1200w, /images/blog/bar-mitzvah-salads.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/couscous-carrot-salad.webp": {
+"srcset": "/assets/img/r/blog-couscous-carrot-salad-160.webp 160w, /assets/img/r/blog-couscous-carrot-salad-400.webp 400w, /assets/img/r/blog-couscous-carrot-salad-560.webp 560w, /assets/img/r/blog-couscous-carrot-salad-800.webp 800w, /assets/img/r/blog-couscous-carrot-salad-1200.webp 1200w, /images/blog/couscous-carrot-salad.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-alegria-kiryat-gat.webp": {
+"srcset": "/assets/img/r/blog-cover-alegria-kiryat-gat-160.webp 160w, /assets/img/r/blog-cover-alegria-kiryat-gat-400.webp 400w, /assets/img/r/blog-cover-alegria-kiryat-gat-560.webp 560w, /assets/img/r/blog-cover-alegria-kiryat-gat-800.webp 800w, /assets/img/r/blog-cover-alegria-kiryat-gat-1200.webp 1200w, /images/blog/cover-alegria-kiryat-gat.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-azkara.webp": {
+"srcset": "/assets/img/r/blog-cover-azkara-160.webp 160w, /assets/img/r/blog-cover-azkara-400.webp 400w, /assets/img/r/blog-cover-azkara-560.webp 560w, /assets/img/r/blog-cover-azkara-800.webp 800w, /assets/img/r/blog-cover-azkara-1200.webp 1200w, /images/blog/cover-azkara.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-bar-mitzvah-synagogue.webp": {
+"srcset": "/assets/img/r/blog-cover-bar-mitzvah-synagogue-160.webp 160w, /assets/img/r/blog-cover-bar-mitzvah-synagogue-400.webp 400w, /assets/img/r/blog-cover-bar-mitzvah-synagogue-560.webp 560w, /assets/img/r/blog-cover-bar-mitzvah-synagogue-800.webp 800w, /assets/img/r/blog-cover-bar-mitzvah-synagogue-1200.webp 1200w, /images/blog/cover-bar-mitzvah-synagogue.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-bar-mitzvah.webp": {
+"srcset": "/assets/img/r/blog-cover-bar-mitzvah-160.webp 160w, /assets/img/r/blog-cover-bar-mitzvah-400.webp 400w, /assets/img/r/blog-cover-bar-mitzvah-560.webp 560w, /assets/img/r/blog-cover-bar-mitzvah-800.webp 800w, /assets/img/r/blog-cover-bar-mitzvah-1200.webp 1200w, /images/blog/cover-bar-mitzvah.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-birthday-home.webp": {
+"srcset": "/assets/img/r/blog-cover-birthday-home-160.webp 160w, /assets/img/r/blog-cover-birthday-home-400.webp 400w, /assets/img/r/blog-cover-birthday-home-560.webp 560w, /assets/img/r/blog-cover-birthday-home-800.webp 800w, /assets/img/r/blog-cover-birthday-home-1200.webp 1200w, /images/blog/cover-birthday-home.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-catering-tender.webp": {
+"srcset": "/assets/img/r/blog-cover-catering-tender-160.webp 160w, /assets/img/r/blog-cover-catering-tender-400.webp 400w, /assets/img/r/blog-cover-catering-tender-560.webp 560w, /assets/img/r/blog-cover-catering-tender-800.webp 800w, /assets/img/r/blog-cover-catering-tender-1200.webp 1200w, /images/blog/cover-catering-tender.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-corporate-event.webp": {
+"srcset": "/assets/img/r/blog-cover-corporate-event-160.webp 160w, /assets/img/r/blog-cover-corporate-event-400.webp 400w, /assets/img/r/blog-cover-corporate-event-560.webp 560w, /assets/img/r/blog-cover-corporate-event-800.webp 800w, /assets/img/r/blog-cover-corporate-event-1200.webp 1200w, /images/blog/cover-corporate-event.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-couscous-shabbat.webp": {
+"srcset": "/assets/img/r/blog-cover-couscous-shabbat-160.webp 160w, /assets/img/r/blog-cover-couscous-shabbat-400.webp 400w, /assets/img/r/blog-cover-couscous-shabbat-560.webp 560w, /assets/img/r/blog-cover-couscous-shabbat-800.webp 800w, /assets/img/r/blog-cover-couscous-shabbat-1200.webp 1200w, /images/blog/cover-couscous-shabbat.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-employee-meal-app.webp": {
+"srcset": "/assets/img/r/blog-cover-employee-meal-app-160.webp 160w, /assets/img/r/blog-cover-employee-meal-app-400.webp 400w, /assets/img/r/blog-cover-employee-meal-app-560.webp 560w, /assets/img/r/blog-cover-employee-meal-app-800.webp 800w, /assets/img/r/blog-cover-employee-meal-app-1200.webp 1200w, /images/blog/cover-employee-meal-app.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-employee-meals-tax.webp": {
+"srcset": "/assets/img/r/blog-cover-employee-meals-tax-160.webp 160w, /assets/img/r/blog-cover-employee-meals-tax-400.webp 400w, /assets/img/r/blog-cover-employee-meals-tax-560.webp 560w, /assets/img/r/blog-cover-employee-meals-tax-800.webp 800w, /assets/img/r/blog-cover-employee-meals-tax-1200.webp 1200w, /images/blog/cover-employee-meals-tax.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-factory-lunch-choices.webp": {
+"srcset": "/assets/img/r/blog-cover-factory-lunch-choices-160.webp 160w, /assets/img/r/blog-cover-factory-lunch-choices-400.webp 400w, /assets/img/r/blog-cover-factory-lunch-choices-560.webp 560w, /assets/img/r/blog-cover-factory-lunch-choices-800.webp 800w, /assets/img/r/blog-cover-factory-lunch-choices-1200.webp 1200w, /images/blog/cover-factory-lunch-choices.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-institutional.webp": {
+"srcset": "/assets/img/r/blog-cover-institutional-160.webp 160w, /assets/img/r/blog-cover-institutional-400.webp 400w, /assets/img/r/blog-cover-institutional-560.webp 560w, /assets/img/r/blog-cover-institutional-800.webp 800w, /assets/img/r/blog-cover-institutional-1200.webp 1200w, /images/blog/cover-institutional.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-keep-food-warm.webp": {
+"srcset": "/assets/img/r/blog-cover-keep-food-warm-160.webp 160w, /assets/img/r/blog-cover-keep-food-warm-400.webp 400w, /assets/img/r/blog-cover-keep-food-warm-560.webp 560w, /assets/img/r/blog-cover-keep-food-warm-800.webp 800w, /assets/img/r/blog-cover-keep-food-warm-1200.webp 1200w, /images/blog/cover-keep-food-warm.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-kosher-mehadrin.webp": {
+"srcset": "/assets/img/r/blog-cover-kosher-mehadrin-160.webp 160w, /assets/img/r/blog-cover-kosher-mehadrin-400.webp 400w, /assets/img/r/blog-cover-kosher-mehadrin-560.webp 560w, /assets/img/r/blog-cover-kosher-mehadrin-800.webp 800w, /assets/img/r/blog-cover-kosher-mehadrin-1200.webp 1200w, /images/blog/cover-kosher-mehadrin.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-meal-subsidy.webp": {
+"srcset": "/assets/img/r/blog-cover-meal-subsidy-160.webp 160w, /assets/img/r/blog-cover-meal-subsidy-400.webp 400w, /assets/img/r/blog-cover-meal-subsidy-560.webp 560w, /assets/img/r/blog-cover-meal-subsidy-800.webp 800w, /assets/img/r/blog-cover-meal-subsidy-1200.webp 1200w, /images/blog/cover-meal-subsidy.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-moroccan-event.webp": {
+"srcset": "/assets/img/r/blog-cover-moroccan-event-160.webp 160w, /assets/img/r/blog-cover-moroccan-event-400.webp 400w, /assets/img/r/blog-cover-moroccan-event-560.webp 560w, /assets/img/r/blog-cover-moroccan-event-800.webp 800w, /assets/img/r/blog-cover-moroccan-event-1200.webp 1200w, /images/blog/cover-moroccan-event.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-moroccan-salads.webp": {
+"srcset": "/assets/img/r/blog-cover-moroccan-salads-160.webp 160w, /assets/img/r/blog-cover-moroccan-salads-400.webp 400w, /assets/img/r/blog-cover-moroccan-salads-560.webp 560w, /assets/img/r/blog-cover-moroccan-salads-800.webp 800w, /assets/img/r/blog-cover-moroccan-salads-1200.webp 1200w, /images/blog/cover-moroccan-salads.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-moroccan-tagine.webp": {
+"srcset": "/assets/img/r/blog-cover-moroccan-tagine-160.webp 160w, /assets/img/r/blog-cover-moroccan-tagine-400.webp 400w, /assets/img/r/blog-cover-moroccan-tagine-560.webp 560w, /assets/img/r/blog-cover-moroccan-tagine-800.webp 800w, /assets/img/r/blog-cover-moroccan-tagine-1200.webp 1200w, /images/blog/cover-moroccan-tagine.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-office-catering.webp": {
+"srcset": "/assets/img/r/blog-cover-office-catering-160.webp 160w, /assets/img/r/blog-cover-office-catering-400.webp 400w, /assets/img/r/blog-cover-office-catering-560.webp 560w, /assets/img/r/blog-cover-office-catering-800.webp 800w, /assets/img/r/blog-cover-office-catering-1200.webp 1200w, /images/blog/cover-office-catering.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-ready-food-checklist.webp": {
+"srcset": "/assets/img/r/blog-cover-ready-food-checklist-160.webp 160w, /assets/img/r/blog-cover-ready-food-checklist-400.webp 400w, /assets/img/r/blog-cover-ready-food-checklist-560.webp 560w, /assets/img/r/blog-cover-ready-food-checklist-800.webp 800w, /assets/img/r/blog-cover-ready-food-checklist-1200.webp 1200w, /images/blog/cover-ready-food-checklist.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-satellite-kitchen.webp": {
+"srcset": "/assets/img/r/blog-cover-satellite-kitchen-160.webp 160w, /assets/img/r/blog-cover-satellite-kitchen-400.webp 400w, /assets/img/r/blog-cover-satellite-kitchen-560.webp 560w, /assets/img/r/blog-cover-satellite-kitchen-800.webp 800w, /assets/img/r/blog-cover-satellite-kitchen-1200.webp 1200w, /images/blog/cover-satellite-kitchen.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-shabbat-chatan-menu.webp": {
+"srcset": "/assets/img/r/blog-cover-shabbat-chatan-menu-160.webp 160w, /assets/img/r/blog-cover-shabbat-chatan-menu-400.webp 400w, /assets/img/r/blog-cover-shabbat-chatan-menu-560.webp 560w, /assets/img/r/blog-cover-shabbat-chatan-menu-800.webp 800w, /assets/img/r/blog-cover-shabbat-chatan-menu-1200.webp 1200w, /images/blog/cover-shabbat-chatan-menu.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-shabbat-chatan.webp": {
+"srcset": "/assets/img/r/blog-cover-shabbat-chatan-160.webp 160w, /assets/img/r/blog-cover-shabbat-chatan-400.webp 400w, /assets/img/r/blog-cover-shabbat-chatan-560.webp 560w, /assets/img/r/blog-cover-shabbat-chatan-800.webp 800w, /assets/img/r/blog-cover-shabbat-chatan-1200.webp 1200w, /images/blog/cover-shabbat-chatan.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-shabbat-hosting.webp": {
+"srcset": "/assets/img/r/blog-cover-shabbat-hosting-160.webp 160w, /assets/img/r/blog-cover-shabbat-hosting-400.webp 400w, /assets/img/r/blog-cover-shabbat-hosting-560.webp 560w, /assets/img/r/blog-cover-shabbat-hosting-800.webp 800w, /assets/img/r/blog-cover-shabbat-hosting-1200.webp 1200w, /images/blog/cover-shabbat-hosting.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/cover-shabbat-table-ready.webp": {
+"srcset": "/assets/img/r/blog-cover-shabbat-table-ready-160.webp 160w, /assets/img/r/blog-cover-shabbat-table-ready-400.webp 400w, /assets/img/r/blog-cover-shabbat-table-ready-560.webp 560w, /assets/img/r/blog-cover-shabbat-table-ready-800.webp 800w, /assets/img/r/blog-cover-shabbat-table-ready-1200.webp 1200w, /images/blog/cover-shabbat-table-ready.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/event-salads.webp": {
+"srcset": "/assets/img/r/blog-event-salads-160.webp 160w, /assets/img/r/blog-event-salads-400.webp 400w, /assets/img/r/blog-event-salads-560.webp 560w, /assets/img/r/blog-event-salads-800.webp 800w, /assets/img/r/blog-event-salads-1200.webp 1200w, /images/blog/event-salads.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/event-sandwich-platter.webp": {
+"srcset": "/assets/img/r/blog-event-sandwich-platter-160.webp 160w, /assets/img/r/blog-event-sandwich-platter-400.webp 400w, /assets/img/r/blog-event-sandwich-platter-560.webp 560w, /assets/img/r/blog-event-sandwich-platter-800.webp 800w, /assets/img/r/blog-event-sandwich-platter-1200.webp 1200w, /images/blog/event-sandwich-platter.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/event-table-long.webp": {
+"srcset": "/assets/img/r/blog-event-table-long-160.webp 160w, /assets/img/r/blog-event-table-long-400.webp 400w, /assets/img/r/blog-event-table-long-560.webp 560w, /assets/img/r/blog-event-table-long-800.webp 800w, /assets/img/r/blog-event-table-long-1200.webp 1200w, /images/blog/event-table-long.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/friday-vegetable-salad.webp": {
+"srcset": "/assets/img/r/blog-friday-vegetable-salad-160.webp 160w, /assets/img/r/blog-friday-vegetable-salad-400.webp 400w, /assets/img/r/blog-friday-vegetable-salad-560.webp 560w, /assets/img/r/blog-friday-vegetable-salad-800.webp 800w, /assets/img/r/blog-friday-vegetable-salad-1200.webp 1200w, /images/blog/friday-vegetable-salad.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/hot-meal-served.webp": {
+"srcset": "/assets/img/r/blog-hot-meal-served-160.webp 160w, /assets/img/r/blog-hot-meal-served-400.webp 400w, /assets/img/r/blog-hot-meal-served-560.webp 560w, /assets/img/r/blog-hot-meal-served-800.webp 800w, /assets/img/r/blog-hot-meal-served-1200.webp 1200w, /images/blog/hot-meal-served.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/institutional-fish-plate.webp": {
+"srcset": "/assets/img/r/blog-institutional-fish-plate-160.webp 160w, /assets/img/r/blog-institutional-fish-plate-400.webp 400w, /assets/img/r/blog-institutional-fish-plate-560.webp 560w, /assets/img/r/blog-institutional-fish-plate-800.webp 800w, /assets/img/r/blog-institutional-fish-plate-1200.webp 1200w, /images/blog/institutional-fish-plate.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/kitchen-pot-ladle.webp": {
+"srcset": "/assets/img/r/blog-kitchen-pot-ladle-160.webp 160w, /assets/img/r/blog-kitchen-pot-ladle-400.webp 400w, /assets/img/r/blog-kitchen-pot-ladle-560.webp 560w, /assets/img/r/blog-kitchen-pot-ladle-800.webp 800w, /assets/img/r/blog-kitchen-pot-ladle-1200.webp 1200w, /images/blog/kitchen-pot-ladle.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/lunch-chicken-chickpeas.webp": {
+"srcset": "/assets/img/r/blog-lunch-chicken-chickpeas-160.webp 160w, /assets/img/r/blog-lunch-chicken-chickpeas-400.webp 400w, /assets/img/r/blog-lunch-chicken-chickpeas-560.webp 560w, /assets/img/r/blog-lunch-chicken-chickpeas-800.webp 800w, /assets/img/r/blog-lunch-chicken-chickpeas-1200.webp 1200w, /images/blog/lunch-chicken-chickpeas.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/meat-rice-tagine.webp": {
+"srcset": "/assets/img/r/blog-meat-rice-tagine-160.webp 160w, /assets/img/r/blog-meat-rice-tagine-400.webp 400w, /assets/img/r/blog-meat-rice-tagine-560.webp 560w, /assets/img/r/blog-meat-rice-tagine-800.webp 800w, /assets/img/r/blog-meat-rice-tagine-1200.webp 1200w, /images/blog/meat-rice-tagine.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/salads-overhead.webp": {
+"srcset": "/assets/img/r/blog-salads-overhead-160.webp 160w, /assets/img/r/blog-salads-overhead-400.webp 400w, /assets/img/r/blog-salads-overhead-560.webp 560w, /assets/img/r/blog-salads-overhead-800.webp 800w, /assets/img/r/blog-salads-overhead-1200.webp 1200w, /images/blog/salads-overhead.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/satellite-plated-lunch.webp": {
+"srcset": "/assets/img/r/blog-satellite-plated-lunch-160.webp 160w, /assets/img/r/blog-satellite-plated-lunch-400.webp 400w, /assets/img/r/blog-satellite-plated-lunch-560.webp 560w, /assets/img/r/blog-satellite-plated-lunch-800.webp 800w, /assets/img/r/blog-satellite-plated-lunch-1200.webp 1200w, /images/blog/satellite-plated-lunch.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/shabbat-chatan-couscous.webp": {
+"srcset": "/assets/img/r/blog-shabbat-chatan-couscous-160.webp 160w, /assets/img/r/blog-shabbat-chatan-couscous-400.webp 400w, /assets/img/r/blog-shabbat-chatan-couscous-560.webp 560w, /assets/img/r/blog-shabbat-chatan-couscous-800.webp 800w, /assets/img/r/blog-shabbat-chatan-couscous-1200.webp 1200w, /images/blog/shabbat-chatan-couscous.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/shabbat-couscous-tagine.webp": {
+"srcset": "/assets/img/r/blog-shabbat-couscous-tagine-160.webp 160w, /assets/img/r/blog-shabbat-couscous-tagine-400.webp 400w, /assets/img/r/blog-shabbat-couscous-tagine-560.webp 560w, /assets/img/r/blog-shabbat-couscous-tagine-800.webp 800w, /assets/img/r/blog-shabbat-couscous-tagine-1200.webp 1200w, /images/blog/shabbat-couscous-tagine.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/shabbat-couscous-vegetables.webp": {
+"srcset": "/assets/img/r/blog-shabbat-couscous-vegetables-160.webp 160w, /assets/img/r/blog-shabbat-couscous-vegetables-400.webp 400w, /assets/img/r/blog-shabbat-couscous-vegetables-560.webp 560w, /assets/img/r/blog-shabbat-couscous-vegetables-800.webp 800w, /assets/img/r/blog-shabbat-couscous-vegetables-1200.webp 1200w, /images/blog/shabbat-couscous-vegetables.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/shared-kitchen-counter.webp": {
+"srcset": "/assets/img/r/blog-shared-kitchen-counter-160.webp 160w, /assets/img/r/blog-shared-kitchen-counter-400.webp 400w, /assets/img/r/blog-shared-kitchen-counter-560.webp 560w, /assets/img/r/blog-shared-kitchen-counter-800.webp 800w, /assets/img/r/blog-shared-kitchen-counter-1200.webp 1200w, /images/blog/shared-kitchen-counter.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/dishes/alegria-spread.jpg": {
+"srcset": "/assets/img/r/dishes-alegria-spread-160.webp 160w, /assets/img/r/dishes-alegria-spread-400.webp 400w, /assets/img/r/dishes-alegria-spread-560.webp 560w, /assets/img/r/dishes-alegria-spread-800.webp 800w, /images/dishes/alegria-spread.jpg 1200w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+}
+}
