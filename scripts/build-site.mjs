@@ -71,6 +71,9 @@ async function local(src) {
   return out
 }
 
+// גרסאות קטנות לתמונות (pics.py ב-live.py מייצר). תמונה של מאמר חדש שעוד אין לה גרסאות מוצגת כרגיל
+const PICS = existsSync(join(SITE, 'pics.json')) ? JSON.parse(read('pics.json')) : {}
+const rs = (src, kind) => PICS[src]?.[kind] ? ` srcset="${PICS[src].srcset}" sizes="${PICS[src][kind]}"` : ''
 // הכרטיסים שבדף הבית נערכו ידנית. מאמר חדש מקבל כרטיס מהנתונים שלו
 const home = read('index.html')
 const curated = new Map([...home.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">[\s\S]*?<\/li>/g)].map((m) => [m[1], m[0]]))
@@ -82,7 +85,7 @@ for (const p of posts) {
   p.teaser = p.teaser ? gq(heb(p.teaser)) : p.desc.slice(0, 66).replace(/[\s,.:]+\S*$/, '') + '…'
   p.cover = c ? c.match(/src="([^"]+)"/)[1] : (await local(p.cover)) || DEFAULT_COVER
   p.pos = c ? c.match(/style="([^"]+)"/)?.[1] || '' : ''
-  p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
+  p.card = c || `<li><a href="/blog/${p.slug}"><span class="ar-i"><img src="${esc(p.cover)}"${rs(p.cover, 'card')} alt="" loading="lazy"></span><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><time>${day(p.date)}</time><i class="hi hi-arrow-left" aria-hidden="true"></i></a></li>`
 }
 const missing = [...curated.keys()].filter((s) => !posts.some((p) => p.slug === s))
 if (missing.length) throw new Error('כרטיס בדף הבית בלי מאמר: ' + missing)
@@ -146,7 +149,7 @@ for (const p of posts) {
     components: {
       h1: ({ children }) => h('h2', null, children),
       h2: ({ children }) => { const id = `s${toc.length + 1}`; toc.push([id, text(children)]); return h('h2', { id }, children) },
-      img: ({ src, alt }) => { const u = /^https?:/.test(src) ? inBody.get(src) : src; return u ? h('img', { src: u, alt: alt || '', loading: 'lazy', ...dims(u) }) : null },
+      img: ({ src, alt }) => { const u = /^https?:/.test(src) ? inBody.get(src) : src; return u ? h('img', { src: u, ...(PICS[u] ? { srcSet: PICS[u].srcset, sizes: PICS[u].body } : {}), alt: alt || '', loading: 'lazy', ...dims(u) }) : null },
       table: ({ children }) => h('div', { className: 'tw' }, h('table', null, children)),
       a: ({ href, children }) => h('a', /^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href }, children),
     },
@@ -156,12 +159,12 @@ for (const p of posts) {
     head: head({ path: `/blog/${p.slug}`, title: heb(p.seoTitle || p.title), desc: p.desc, image: p.cover, type: 'article', ld: [own, crumbs(['מאמרים', '/blog'], [p.title, `/blog/${p.slug}`])] }),
     title: esc(p.title), desc: esc(p.desc),
     // "רון בן שושן | פורסם: תאריך" (הבעלים, 22.12). התאריך הוא יום הפרסום
-    meta: `${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}" alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span class="lg-a"><span>${esc(p.author || NAME)}</span><span class="sep" aria-hidden="true">|</span><span>פורסם: <time datetime="${p.date}">${day(p.date)}</time></span></span>`,
-    cover: `<img class="cv" src="${esc(p.cover)}" alt=""${p.pos ? ` style="${p.pos}"` : ''}>`,
+    meta: `${PHOTO[p.author] ? `<img class="av" src="${PHOTO[p.author]}"${rs(PHOTO[p.author], 'av')} alt="" width="40" height="40">` : `<span class="av" aria-hidden="true">${esc((p.author || NAME).trim()[0])}</span>`}<span class="lg-a"><span>${esc(p.author || NAME)}</span><span class="sep" aria-hidden="true">|</span><span>פורסם: <time datetime="${p.date}">${day(p.date)}</time></span></span>`,
+    cover: `<img class="cv" src="${esc(p.cover)}"${rs(p.cover, 'cover')} alt="" fetchpriority="high"${p.pos ? ` style="${p.pos}"` : ''}>`,
     su: encodeURIComponent(`${URL_}/blog/${p.slug}`), st: encodeURIComponent(p.title),
     body: faqBox(body),
     banner: banner(p),
-    side: sideOf(p).map((o) => `<li><a href="/blog/${o.slug}"><img src="${esc(o.cover)}" alt="" loading="lazy"${o.pos ? ` style="${o.pos}"` : ''}><span>${esc(short(o.title))}</span><small>${esc(o.teaser)}</small></a></li>`).join(''),
+    side: sideOf(p).map((o) => `<li><a href="/blog/${o.slug}"><img src="${esc(o.cover)}"${rs(o.cover, 'side')} alt="" loading="lazy"${o.pos ? ` style="${o.pos}"` : ''}><span>${esc(short(o.title))}</span><small>${esc(o.teaser)}</small></a></li>`).join(''),
     more: posts.filter((o) => o !== p && !sideOf(p).includes(o)).slice(0, 4).map((o) => o.card).join(''), // כרטיסים עם תמונה, כמו בדף הבית (הבעלים, 22.12)
   })))
 }
