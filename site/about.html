@@ -559,6 +559,16 @@ svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
 @keyframes in-zoom{from{transform:scale(1.07)}}
 @keyframes in-slide{from{transform:translateY(var(--y))}}
 
+/* ===== נגישות (25.12) ===== */
+html{scroll-padding-bottom:calc(var(--ck-h,0px) + 84px)}   /* מה שבמוקד לא נעצר מאחורי פס העוגיות או הכפתורים הצפים */
+#page-start:focus,main:focus,[data-jump]:focus{outline:0}   /* היעד של קישור בעמוד מקבל מוקד בלי מסגרת סביב סקשן שלם */
+.nav > li.shut > .mega{opacity:0;visibility:hidden;transform:translateY(-6px)}
+/* שטח לחיצה גדול יותר, בלי להזיז כלום על המסך */
+a[data-kc]{display:inline-block;white-space:nowrap}
+.tb-kc,a[data-kc],.fl a,.nf a,.rate a,.ck p a{position:relative}
+.tb-kc::after,a[data-kc]::after,.fl a::after,.nf a::after,.rate a::after,.ck p a::after{content:"";position:absolute;inset:-14px -8px}
+.tb-kc::after{inset:-7px -6px}.fl a::after,.nf a::after{inset:0 -10px}.rate a::after{inset:-2px 0}.ck p a::after{inset:-14px -6px -8px}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -790,7 +800,7 @@ html:has(.kc[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">דילוג לתוכן</a>
+<span id="page-start" class="sr-only" tabindex="-1"></span><a class="skip" href="#main">דילוג לתוכן</a>
 
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
@@ -821,7 +831,7 @@ html:has(.kc[open]){overflow:hidden}
     </a>
     <ul class="nav" aria-label="ניווט ראשי">
       <li>
-        <a class="nav-link" href="/factories" aria-haspopup="true">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/factories">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="הסעדה למפעלים">
           <div class="mega-in">
             <div class="mega-col">
@@ -844,7 +854,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </li>
       <li>
-        <a class="nav-link" href="/events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/events">אירועים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="אירועים">
           <div class="mega-in mega-events">
             <a class="mega-ev" href="/events#company"><div class="im"><img src="/assets/img/real/salads-bread.webp" alt="" loading="lazy" style="object-position:50% 55%"></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
@@ -896,7 +906,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="dr-panel" data-panel="factories" data-pos="next">
+    <div class="dr-panel" data-panel="factories" data-pos="next" role="group" aria-label="הסעדה למפעלים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">הסעדה למפעלים</h3>
       <ul class="dr-list">
@@ -906,7 +916,7 @@ html:has(.kc[open]){overflow:hidden}
         <li><a class="dr-item" href="/faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
       </ul>
     </div>
-    <div class="dr-panel" data-panel="events" data-pos="next">
+    <div class="dr-panel" data-panel="events" data-pos="next" role="group" aria-label="אירועים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">אירועים</h3>
       <ul class="dr-list">
@@ -987,8 +997,14 @@ html:has(.kc[open]){overflow:hidden}
   const closeMenu = () => { if (!drawer.classList.contains('open')) return; behind(false); openBtn.focus({ preventScroll: true }); drawer.classList.remove('open'); openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
   openBtn.addEventListener('click', openMenu);
   $('#closeMenu').addEventListener('click', closeMenu);
-  $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
-  $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
+  // המסך הבא עוד מוסתר ברגע הלחיצה, ומוקד על רכיב מוסתר נכשל בשקט. לכן מנסים שוב אחרי הציור
+  const land = e => { const go = () => e.focus({ preventScroll: true }); go(); requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement === e || go())); };
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => { showPanel(b.dataset.go); land($(`[data-panel="${b.dataset.go}"] [data-back]`)); }));
+  $$('[data-back]').forEach(b => b.addEventListener('click', () => { showPanel('root'); land($(`[data-go="${b.closest('[data-panel]').dataset.panel}"]`)); }));
+  /* תפריט המחשב נפתח בריחוף ובמוקד. Escape סוגר, והוא נפתח שוב אחרי שיוצאים ממנו */
+  const megas = $$('.nav > li').filter(li => $('.mega', li));
+  megas.forEach(li => { li.addEventListener('focusout', e => li.contains(e.relatedTarget) || li.matches(':hover') || li.classList.remove('shut')); li.addEventListener('pointerleave', () => li.contains(document.activeElement) || li.classList.remove('shut')); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') megas.filter(li => li.matches(':hover,:focus-within')).forEach(li => { if ($('.mega', li).contains(document.activeElement)) $('.nav-link', li).focus({ preventScroll: true }); li.classList.add('shut'); }); });
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
   /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
   const kc = $('#kc');
@@ -1091,6 +1107,8 @@ html:has(.kc[open]){overflow:hidden}
   };
   const saved = mem.get(CK), consent = saved && saved.n === ASK && Date.now() - saved.at < HALF_YEAR ? saved.v : null;
   const openCk = () => ck.open || ck.show();
+  /* נסגר, ואין כפתור לחזור אליו (הפס נפתח לבד בטעינה): המקלדת וקורא המסך מתחילים מראש העמוד, ולא מדלגים על "דילוג לתוכן" */
+  ck.addEventListener('close', () => { const e = document.activeElement; if (e === document.body || ck.contains(e)) $('#page-start').focus({ preventScroll: true }); });
   new ResizeObserver(() => document.documentElement.style.setProperty('--ck-h', (ck.open ? ck.offsetHeight : 0) + 'px')).observe(ck);
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent; mem.set(CK, { v, n: ASK, at: Date.now() }); ck.close();
@@ -1137,7 +1155,10 @@ html:has(.kc[open]){overflow:hidden}
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const el = document.querySelector(id); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el);
+      e.preventDefault(); lenis.scrollTo(el, { immediate: a.matches('.skip') });
+      // בלי זה הדף נגלל והמקלדת וקורא המסך נשארים בקישור, וגם "דילוג לתוכן" לא דילג
+      if (!el.matches('a[href],button,input,select,textarea,summary,[tabindex]')) { el.tabIndex = -1; el.dataset.jump = ''; }
+      el.focus({ preventScroll: true });
     }));
   }
 

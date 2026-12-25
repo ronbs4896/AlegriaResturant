@@ -566,6 +566,16 @@ svg.hi{background:none;-webkit-mask:none;mask:none;overflow:visible}
 @keyframes in-zoom{from{transform:scale(1.07)}}
 @keyframes in-slide{from{transform:translateY(var(--y))}}
 
+/* ===== נגישות (25.12) ===== */
+html{scroll-padding-bottom:calc(var(--ck-h,0px) + 84px)}   /* מה שבמוקד לא נעצר מאחורי פס העוגיות או הכפתורים הצפים */
+#page-start:focus,main:focus,[data-jump]:focus{outline:0}   /* היעד של קישור בעמוד מקבל מוקד בלי מסגרת סביב סקשן שלם */
+.nav > li.shut > .mega{opacity:0;visibility:hidden;transform:translateY(-6px)}
+/* שטח לחיצה גדול יותר, בלי להזיז כלום על המסך */
+a[data-kc]{display:inline-block;white-space:nowrap}
+.tb-kc,a[data-kc],.fl a,.nf a,.rate a,.ck p a{position:relative}
+.tb-kc::after,a[data-kc]::after,.fl a::after,.nf a::after,.rate a::after,.ck p a::after{content:"";position:absolute;inset:-14px -8px}
+.tb-kc::after{inset:-7px -6px}.fl a::after,.nf a::after{inset:0 -10px}.rate a::after{inset:-2px 0}.ck p a::after{inset:-14px -6px -8px}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -719,7 +729,7 @@ html:has(.kc[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">דילוג לתוכן</a>
+<span id="page-start" class="sr-only" tabindex="-1"></span><a class="skip" href="#main">דילוג לתוכן</a>
 
 <div class="topbar" role="region" aria-label="פרטים מהירים">
   <div class="wrap">
@@ -750,7 +760,7 @@ html:has(.kc[open]){overflow:hidden}
     </a>
     <ul class="nav" aria-label="ניווט ראשי">
       <li>
-        <a class="nav-link" href="/factories" aria-haspopup="true">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/factories">הסעדה למפעלים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="הסעדה למפעלים">
           <div class="mega-in">
             <div class="mega-col">
@@ -773,7 +783,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </li>
       <li>
-        <a class="nav-link" href="/events" aria-haspopup="true">אירועים <i class="hi hi-chevron-down"></i></a>
+        <a class="nav-link" href="/events">אירועים <i class="hi hi-chevron-down"></i></a>
         <div class="mega" role="region" aria-label="אירועים">
           <div class="mega-in mega-events">
             <a class="mega-ev" href="/events#company"><div class="im"><img src="/assets/img/real/salads-bread.webp" alt="" loading="lazy" style="object-position:50% 55%"></div><div><b>אירועי חברה</b><span>ערב צוות, כנס, הרמת כוסית</span></div></a>
@@ -825,7 +835,7 @@ html:has(.kc[open]){overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="dr-panel" data-panel="factories" data-pos="next">
+    <div class="dr-panel" data-panel="factories" data-pos="next" role="group" aria-label="הסעדה למפעלים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">הסעדה למפעלים</h3>
       <ul class="dr-list">
@@ -835,7 +845,7 @@ html:has(.kc[open]){overflow:hidden}
         <li><a class="dr-item" href="/faq" data-close><span class="ic"><i class="hi hi-help"></i></span><span>שאלות נפוצות</span></a></li>
       </ul>
     </div>
-    <div class="dr-panel" data-panel="events" data-pos="next">
+    <div class="dr-panel" data-panel="events" data-pos="next" role="group" aria-label="אירועים">
       <button class="dr-back" data-back><i class="hi hi-chevron-right"></i>חזרה</button>
       <h3 class="dr-title">אירועים</h3>
       <ul class="dr-list">
@@ -891,10 +901,10 @@ html:has(.kc[open]){overflow:hidden}
     <div class="mid"><a class="btn btn--primary" href="/contact" role="button" aria-haspopup="dialog" data-ev="אירוע אחר">אירוע אחר</a></div>
     <dialog class="evd" id="evd" aria-labelledby="h-evd" data-lenis-prevent>
   <button class="evd-x" type="button" aria-label="סגירה"><i class="hi hi-close" aria-hidden="true"></i></button>
-  <form id="evf" novalidate><h2 id="h-evd" tabindex="-1">אירוע</h2><p>השאירו פרטים ונחזור אליכם.</p>
-    <div data-f="name"><label for="e-name">שם מלא</label><input id="e-name" name="name" aria-describedby="ee-name" aria-required="true" type="text" autocomplete="name" maxlength="120"><p class="er" id="ee-name" role="alert" hidden></p></div>
-    <div data-f="phone"><label for="e-phone">מספר טלפון</label><input id="e-phone" name="phone" aria-describedby="ee-phone" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"><p class="er" id="ee-phone" role="alert" hidden></p></div>
-    <div data-f="msg"><label for="e-msg">הודעה</label><textarea id="e-msg" name="msg" aria-describedby="ee-msg" aria-required="true" rows="4" maxlength="1800"></textarea><p class="er" id="ee-msg" role="alert" hidden></p></div>
+  <form id="evf" novalidate><p class="sr-only" role="status" data-say></p><h2 id="h-evd" tabindex="-1">אירוע</h2><p>השאירו פרטים ונחזור אליכם.</p>
+    <div data-f="name"><label for="e-name">שם מלא</label><input id="e-name" name="name" aria-describedby="ee-name" aria-required="true" type="text" autocomplete="name" maxlength="120"><p class="er" id="ee-name" hidden></p></div>
+    <div data-f="phone"><label for="e-phone">מספר טלפון</label><input id="e-phone" name="phone" aria-describedby="ee-phone" aria-required="true" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"><p class="er" id="ee-phone" hidden></p></div>
+    <div data-f="msg"><label for="e-msg">הודעה</label><textarea id="e-msg" name="msg" aria-describedby="ee-msg" aria-required="true" rows="4" maxlength="1800"></textarea><p class="er" id="ee-msg" hidden></p></div>
     <button class="btn btn--primary" type="submit">שליחה<i class="hi hi-send" aria-hidden="true"></i></button>
     <p class="evd-p">מסירת הפרטים היא מרצון, והם ישמשו את קייטרינג אלגריה כדי לטפל בפנייה. <a href="/privacy">מדיניות הפרטיות</a></p></form>
   <div class="evd-ok" hidden><i class="hi-w" aria-hidden="true"><i class="hi hi-check"></i></i><h2 tabindex="-1">הפנייה נשלחה בהצלחה</h2><p>תודה <span data-n></span>, נחזור אליכם לנייד <bdi dir="ltr" data-t></bdi>.</p><button class="btn btn--primary" type="button">סגירה</button></div>
@@ -923,7 +933,7 @@ html:has(.kc[open]){overflow:hidden}
       <div><h2 class="h2" id="h-reviews">מה כותבים עלינו בגוגל</h2>
         <div class="rate"><img src="/assets/icons/google.svg" alt="גוגל"><b class="num">4.8</b><span class="stars" role="img" aria-label="4.8 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><a href="https://maps.google.com/?cid=9704799989241971260" target="_blank" rel="noopener">54 ביקורות</a></div>
       </div>
-      <div class="car-btns"><button class="car-btn" data-car="prev" data-target="revTrack" aria-label="הקודם"><i class="hi hi-arrow-right"></i></button><button class="car-btn" data-car="next" data-target="revTrack" aria-label="הבא"><i class="hi hi-arrow-left"></i></button></div>
+      <div class="car-btns"><button class="car-btn" data-car="prev" data-target="revTrack" aria-label="הביקורת הקודמת"><i class="hi hi-arrow-right"></i></button><button class="car-btn" data-car="next" data-target="revTrack" aria-label="הביקורת הבאה"><i class="hi hi-arrow-left"></i></button></div>
     </div>
     <div class="carousel"><div class="track" id="revTrack" tabindex="0" role="region" aria-label="ביקורות, אפשר לגלול לצדדים">
           <article class="review"><i class="hi hi-quote" aria-hidden="true"></i><blockquote dir="auto">הזמנו 40 מנות לסעודת מצווה. היה טעים באופן יוצא דופן.
@@ -948,7 +958,7 @@ html:has(.kc[open]){overflow:hidden}
   <div class="wrap qs">
     <div class="qs-i" data-reveal><img src="/assets/img/real/lunch-plate.webp" alt="צלחת צהריים עם אורז ושעועית ירוקה, ולידה סלטים" loading="lazy"></div>
     <div><h2 class="h2" id="h-faq">שאלות נפוצות</h2>
-      <div data-stagger><details name="faq" open><summary>מאיזה גודל מפעל אתם עובדים?<i aria-hidden="true"></i></summary><p>ממפעלים ומשרדים של 50 עובדים, ועד אתרים של 1,000 עובדים.</p></details><details name="faq"><summary>האוכל כשר?<i aria-hidden="true"></i></summary><p>כן. יש לנו תעודת כשרות של הרבנות קריית גת, והמטבח בשרי, בלי מוצרי חלב בכלל. <a href="/assets/img/kashrut-certificate.pdf" data-kc>לצפייה בתעודה</a></p></details><details name="faq"><summary>איך העובדים בוחרים ארוחה?<i aria-hidden="true"></i></summary><p>באפליקציה של קייטרינג אלגריה, בטלפון או בדפדפן. התפריט לשבוע הבא מתפרסם מראש, וכל עובד בוחר מה יאכל בכל יום.</p></details><details name="faq"><summary>מה קורה עם עובד שלא בחר?<i aria-hidden="true"></i></summary><p>הנציג במפעל רואה מי לא בחר, ויכול לבחור בשמו.</p></details><details name="faq"><summary>אפשר לבטל ארוחה?<i aria-hidden="true"></i></summary><p>נציג המפעל מבטל עד 20:00 ביום העבודה שלפני. לארוחה של יום ראשון, עד חמישי ב-20:00.</p></details><details name="faq"><summary>איך מתחילים?<i aria-hidden="true"></i></summary><p>כתבו לנו כמה עובדים יש ואיפה המפעל, ונחזור אליכם עם הצעה.</p></details></div>
+      <div data-stagger><details name="faq" open><summary>מאיזה גודל מפעל אתם עובדים?<i aria-hidden="true"></i></summary><p>ממפעלים ומשרדים של 50 עובדים, ועד אתרים של 1,000 עובדים.</p></details><details name="faq"><summary>האוכל כשר?<i aria-hidden="true"></i></summary><p>כן. יש לנו תעודת כשרות של הרבנות קריית גת, והמטבח בשרי, בלי מוצרי חלב בכלל. <a href="/assets/img/kashrut-certificate.pdf" data-kc aria-haspopup="dialog">לצפייה בתעודה</a></p></details><details name="faq"><summary>איך העובדים בוחרים ארוחה?<i aria-hidden="true"></i></summary><p>באפליקציה של קייטרינג אלגריה, בטלפון או בדפדפן. התפריט לשבוע הבא מתפרסם מראש, וכל עובד בוחר מה יאכל בכל יום.</p></details><details name="faq"><summary>מה קורה עם עובד שלא בחר?<i aria-hidden="true"></i></summary><p>הנציג במפעל רואה מי לא בחר, ויכול לבחור בשמו.</p></details><details name="faq"><summary>אפשר לבטל ארוחה?<i aria-hidden="true"></i></summary><p>נציג המפעל מבטל עד 20:00 ביום העבודה שלפני. לארוחה של יום ראשון, עד חמישי ב-20:00.</p></details><details name="faq"><summary>איך מתחילים?<i aria-hidden="true"></i></summary><p>כתבו לנו כמה עובדים יש ואיפה המפעל, ונחזור אליכם עם הצעה.</p></details></div>
       <div class="qs-m"><a class="btn btn--secondary" href="/faq">לכל השאלות</a></div></div>
   </div>
 </section>
@@ -1024,8 +1034,14 @@ html:has(.kc[open]){overflow:hidden}
   const closeMenu = () => { if (!drawer.classList.contains('open')) return; behind(false); openBtn.focus({ preventScroll: true }); drawer.classList.remove('open'); openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
   openBtn.addEventListener('click', openMenu);
   $('#closeMenu').addEventListener('click', closeMenu);
-  $$('[data-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.go)));
-  $$('[data-back]').forEach(b => b.addEventListener('click', () => showPanel('root')));
+  // המסך הבא עוד מוסתר ברגע הלחיצה, ומוקד על רכיב מוסתר נכשל בשקט. לכן מנסים שוב אחרי הציור
+  const land = e => { const go = () => e.focus({ preventScroll: true }); go(); requestAnimationFrame(() => requestAnimationFrame(() => document.activeElement === e || go())); };
+  $$('[data-go]').forEach(b => b.addEventListener('click', () => { showPanel(b.dataset.go); land($(`[data-panel="${b.dataset.go}"] [data-back]`)); }));
+  $$('[data-back]').forEach(b => b.addEventListener('click', () => { showPanel('root'); land($(`[data-go="${b.closest('[data-panel]').dataset.panel}"]`)); }));
+  /* תפריט המחשב נפתח בריחוף ובמוקד. Escape סוגר, והוא נפתח שוב אחרי שיוצאים ממנו */
+  const megas = $$('.nav > li').filter(li => $('.mega', li));
+  megas.forEach(li => { li.addEventListener('focusout', e => li.contains(e.relatedTarget) || li.matches(':hover') || li.classList.remove('shut')); li.addEventListener('pointerleave', () => li.contains(document.activeElement) || li.classList.remove('shut')); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') megas.filter(li => li.matches(':hover,:focus-within')).forEach(li => { if ($('.mega', li).contains(document.activeElement)) $('.nav-link', li).focus({ preventScroll: true }); li.classList.add('shut'); }); });
   $$('[data-close]').forEach(a => a.addEventListener('click', closeMenu));
   /* תעודת הכשרות: נפתחת מהתפריט ומהשורה העליונה, ונסגרת בכפתור, בלחיצה מחוץ לחלון או ב-Escape */
   const kc = $('#kc');
@@ -1066,6 +1082,7 @@ html:has(.kc[open]){overflow:hidden}
       phone: () => !val('phone') ? 'צריך מספר נייד' : mobile(val('phone')) ? '' : 'מספר לא תקין. דוגמה: 050-123-4567',
       msg: () => /[\p{L}\p{N}]{2}/u.test(val('msg')) ? '' : 'צריך לכתוב הודעה' };
     const test = n => { const e = CHECK[n](), b = f.querySelector(`[data-f="${n}"]`), p = b.querySelector('.er'); b.classList.toggle('bad', !!e); p.textContent = e; p.hidden = !e; e ? el(n).setAttribute('aria-invalid', 'true') : el(n).removeAttribute('aria-invalid'); return !e; };
+    const say = t => { const s = f.querySelector('[data-say]'); s.textContent = ''; requestAnimationFrame(() => { s.textContent = t; }); };   // לקורא מסך: הודעה אחת, ולא כל השגיאות יחד
     let from = null, sent = false;
     const open = a => { from = a; if (sent) { f.reset(); sent = false; } f.hidden = false; ok.hidden = true; h.textContent = a.dataset.ev; d.setAttribute('aria-labelledby', 'h-evd');
       Object.keys(CHECK).forEach(n => { const b = f.querySelector(`[data-f="${n}"]`); b.classList.remove('bad'); b.querySelector('.er').hidden = true; el(n).removeAttribute('aria-invalid'); });
@@ -1075,14 +1092,14 @@ html:has(.kc[open]){overflow:hidden}
     $('.evd-x').addEventListener('click', () => d.close()); ok.querySelector('button').addEventListener('click', () => d.close());
     d.addEventListener('mousedown', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
     d.addEventListener('close', () => from && from.focus({ preventScroll: true }));
-    Object.keys(CHECK).forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n); }); el(n).addEventListener('input', () => { if (el(n).hasAttribute('aria-invalid')) test(n); }); });
+    Object.keys(CHECK).forEach(n => { el(n).addEventListener('blur', () => { if (!val(n)) return; if (n === 'phone' && mobile(val(n))) el(n).value = pretty(mobile(val(n))); test(n) || say(CHECK[n]()); }); el(n).addEventListener('input', () => { if (el(n).hasAttribute('aria-invalid')) test(n); }); });
     const send = f.querySelector('[type=submit]'); send.addEventListener('mousedown', e => e.preventDefault());   // שגיאה שנפתחת ביציאה מהשדה לא תזיז את הכפתור מתחת ללחיצה
     const done = () => { sent = true; ok.querySelector('[data-n]').textContent = val('name').split(/\s+/)[0]; ok.querySelector('[data-t]').textContent = pretty(mobile(val('phone'))); const dr = ok.querySelector('.dr'); if (dr) dr.hidden = !f.hasAttribute('data-draft'); f.hidden = true; ok.hidden = false; d.scrollTop = 0; ok.querySelector('h2').focus({ preventScroll: true }); };
     f.addEventListener('submit', async e => { e.preventDefault(); if (send.disabled) return;
-      const bad = Object.keys(CHECK).filter(n => !test(n)); if (bad.length) { el(bad[0]).focus({ preventScroll: true }); f.querySelector(`[data-f="${bad[0]}"]`).scrollIntoView({ block: 'nearest' }); return; }
+      const bad = Object.keys(CHECK).filter(n => !test(n)); if (bad.length) { say(bad.length > 1 ? `${bad.length} שדות לתיקון` : 'שדה אחד לתיקון'); el(bad[0]).focus({ preventScroll: true }); f.querySelector(`[data-f="${bad[0]}"]`).scrollIntoView({ block: 'nearest' }); return; }
       if (f.hasAttribute('data-draft')) return done();
       const lead = { name: val('name'), phone: pretty(mobile(val('phone'))), service: 'אירוע: ' + h.textContent, notes: val('msg'), source: 'חלון אירועים', page: location.pathname }; let good = false;
-      send.disabled = true; try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); good = r.ok; } catch {} send.disabled = false;
+      send.disabled = true; say('הפנייה נשלחת'); try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); good = r.ok; } catch {} send.disabled = false;
       if (good) { if (window.fbq) fbq('track', 'Lead'); if (window.gtag) gtag('event', 'generate_lead'); return done(); }
       /* השרת לא ענה: הפנייה עוברת לוואטסאפ עם כל הפרטים */
       location.href = 'https://wa.me/972545437526?text=' + encodeURIComponent([`היי, אני ${lead.name}.`, lead.service, 'נייד: ' + lead.phone, '', lead.notes].join('\n')); });
@@ -1144,6 +1161,8 @@ html:has(.kc[open]){overflow:hidden}
   };
   const saved = mem.get(CK), consent = saved && saved.n === ASK && Date.now() - saved.at < HALF_YEAR ? saved.v : null;
   const openCk = () => ck.open || ck.show();
+  /* נסגר, ואין כפתור לחזור אליו (הפס נפתח לבד בטעינה): המקלדת וקורא המסך מתחילים מראש העמוד, ולא מדלגים על "דילוג לתוכן" */
+  ck.addEventListener('close', () => { const e = document.activeElement; if (e === document.body || ck.contains(e)) $('#page-start').focus({ preventScroll: true }); });
   new ResizeObserver(() => document.documentElement.style.setProperty('--ck-h', (ck.open ? ck.offsetHeight : 0) + 'px')).observe(ck);
   $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.consent; mem.set(CK, { v, n: ASK, at: Date.now() }); ck.close();
@@ -1190,7 +1209,10 @@ html:has(.kc[open]){overflow:hidden}
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const el = document.querySelector(id); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el);
+      e.preventDefault(); lenis.scrollTo(el, { immediate: a.matches('.skip') });
+      // בלי זה הדף נגלל והמקלדת וקורא המסך נשארים בקישור, וגם "דילוג לתוכן" לא דילג
+      if (!el.matches('a[href],button,input,select,textarea,summary,[tabindex]')) { el.tabIndex = -1; el.dataset.jump = ''; }
+      el.focus({ preventScroll: true });
     }));
   }
 
