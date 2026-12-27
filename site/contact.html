@@ -1074,7 +1074,6 @@ html:has(.kc[open]){overflow:hidden}
   (() => {
     const f = $('#cf'); if (!f) return;
     const el = n => f.elements[n], box = n => f.querySelector(`[data-f="${n}"]`), val = n => (el(n).value || '').trim();
-    const words = t => t.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
     const mobile = t => { let d = t.replace(/\D/g, ''); if (d.startsWith('00972')) d = d.slice(5); else if (d.startsWith('972')) d = d.slice(3); if (d[0] === '5') d = '0' + d; return /^05\d{8}$/.test(d) ? d : ''; };
     const pretty = d => d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
     const TYPO = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.co.il': 'gmail.com', 'hotmial.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlook.con': 'outlook.com', 'yahoo.con': 'yahoo.com', 'icloud.con': 'icloud.com', 'walla.co': 'walla.co.il' };
@@ -1091,7 +1090,7 @@ html:has(.kc[open]){overflow:hidden}
       start: () => !factory() || val('start') ? '' : 'צריך לבחור תאריך התחלה',
       event: () => !catering() || val('event') ? '' : 'צריך לבחור סוג קייטרינג',
       staff: () => !company() || val('staff') ? '' : 'צריך לבחור כמה עובדים',
-      msg: () => { const n = words(val('msg')); return n >= 10 ? '' : n === 9 ? 'ההודעה קצרה, חסרה עוד מילה אחת' : n ? `ההודעה קצרה, חסרות עוד ${10 - n} מילים` : 'צריך לכתוב הודעה של לפחות 10 מילים'; } };
+      msg: () => /[\p{L}\p{N}]{2}/u.test(val('msg')) ? '' : 'צריך לכתוב הודעה' };   // בלי מינימום מילים (הבעלים, 27.12)
     const show = (n, e) => { const b = box(n), p = b.querySelector('.er'), t = [].concat(el(n) instanceof RadioNodeList ? [...el(n)] : el(n)); b.classList.toggle('bad', !!e); p.hidden = !e; p.textContent = '';
       if (e && e.fix) { const k = document.createElement('button'); k.type = 'button'; k.dir = 'ltr'; k.textContent = e.fix; k.onclick = () => { el(n).value = e.fix; test(n); el(n).focus(); }; p.append('התכוונתם ל-', k, '?'); } else p.textContent = e || '';
       t.forEach(i => e ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid')); };
