@@ -25,18 +25,13 @@
 <meta property="og:locale" content="he_IL">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "קייטרינג אלגריה", "item": "https://www.alegriacatering.co.il/"}, {"@type": "ListItem", "position": 2, "name": "מדיניות ביטולים והחזרים", "item": "https://www.alegriacatering.co.il/cancellation"}]}]}</script><!--/seo-->
 <meta name="theme-color" content="#111111">
-<link rel="preload" href="/assets/fonts/Straight-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/Straight-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/google-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/google-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(/[?&]still\b/.test(location.search)||/still/.test(localStorage.getItem('alegria-a11y')||''))document.documentElement.classList.add('calm')}catch(e){}</script>
 <style>
-/* ===== פונטים: Straight לעברית ולספרות, Heebo ללטינית. בלי U+05BE (מקף עברי) ===== */
-@font-face{font-family:"Straight";src:url(/assets/fonts/Straight-Light.woff2) format("woff2");font-weight:100 549;font-display:swap;size-adjust:88%;
-  unicode-range:U+0590-05BD,U+05BF-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E,U+00A0,U+2013-2014,U+2018-201E,U+2022,U+20AA}
-@font-face{font-family:"Straight";src:url(/assets/fonts/Straight-Bold.woff2) format("woff2");font-weight:550 900;font-display:swap;size-adjust:88%;
-  unicode-range:U+0590-05BD,U+05BF-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E,U+00A0,U+2013-2014,U+2018-201E,U+2022,U+20AA}
-@font-face{font-family:"Straight Thin";src:url(/assets/fonts/Straight-Thin.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:88%;
-  unicode-range:U+0590-05BD,U+05BF-05FF,U+0020-0040,U+00A0,U+2013-2014,U+20AA}
-@font-face{font-family:"Heebo";src:url(/assets/fonts/Heebo-Latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* ===== הפונט: Google Sans לעברית, ללטינית ולספרות (font.py) ===== */
+@font-face{font-family:"Google Sans";src:url(/assets/fonts/google-sans-400.woff2) format("woff2");font-weight:100 549;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(/assets/fonts/google-sans-700.woff2) format("woff2");font-weight:550 900;font-display:swap}
 
 /* ===== טוקנים. שחור, לבן ומעט בז' · כתום רק כמבטא: קו בכותרת, נקודת התגית, הנקודות במפה, מירכאות הביקורת וטבעת המיקוד ===== */
 :root{
@@ -49,7 +44,7 @@
   --gut:clamp(18px,4vw,56px); --sec:clamp(48px,6vw,76px);
   --r-card:20px; --r-img:16px; --r-pill:999px;
   --shadow:0 20px 44px -26px rgba(0,0,0,.32);
-  --font:"Straight","Heebo",system-ui,sans-serif;
+  --font:"Google Sans",system-ui,sans-serif;
   --head-h:76px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -98,7 +93,7 @@ legend{padding:0}
 .h3{font-size:clamp(19px,1.6vw,23px);line-height:1.25;font-weight:700}
 .lead{font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:56ch}
 .muted{color:var(--mute)}
-.num{font-family:"Straight Thin","Straight",sans-serif;font-weight:300;font-variant-numeric:tabular-nums}
+.num{font-weight:300;font-variant-numeric:tabular-nums}
 .mark{position:relative;white-space:nowrap}
 .mark::after{content:"";position:absolute;inset-inline:0;bottom:.06em;height:.12em;background:var(--spice);border-radius:4px;z-index:-1}
 .tbc{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:var(--r-pill);background:rgba(245,135,31,.14);color:#9a4c05;vertical-align:middle;margin-inline-start:6px;letter-spacing:0}
@@ -249,7 +244,7 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .store-badge{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:12px;padding:9px 16px 9px 14px;min-height:48px;align-self:flex-start}
 .store-badge img{width:26px;height:26px;filter:invert(1)}
 .store-badge small{display:block;font-size:11px;opacity:.8;line-height:1.1}
-.store-badge b{display:block;font-family:Heebo,sans-serif;font-size:18px;line-height:1.1}
+.store-badge b{display:block;font-size:18px;line-height:1.1}
 
 /* ===== פתיחה: תמונת רקע וכיתוב עליה ===== */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#0C0C0D;color:#fff}
@@ -280,9 +275,9 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .nm li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1vw,16px)}
 .nm li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.34)}
 .nm li b{font-size:clamp(23px,2.7vw,44px);line-height:1.08}
-.nm li b.nm-n{font-size:clamp(44px,7vw,116px);line-height:.84;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nm li b.nm-n{font-size:clamp(44px,7vw,116px);line-height:.84;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
 .nm-n small{font-size:max(16px,.26em);letter-spacing:0;margin-inline-end:.06em}   /* "יותר מ-" לפני המספר */
-.nm li > span{font-size:clamp(15.5px,1.4vw,22px);line-height:1.35;text-wrap:balance;-webkit-text-stroke:.35px currentColor}
+.nm li > span{font-size:clamp(15.5px,1.4vw,22px);line-height:1.35;text-wrap:balance}
 @media (min-width:761px) and (max-width:1024px){.nm li > span{max-width:8.4em}.nm li:nth-child(-n+2) > span{min-height:2.7em}.nm ul{grid-template-columns:24% 24%}}
 
 /* ===== מפעלים שעובדים איתנו ===== */
@@ -469,7 +464,6 @@ main{outline:0}
 .ck p a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
 .ck div{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ck .btn{font-size:17px;min-width:150px}
-a[href^="mailto:"]{font-family:"Heebo",sans-serif;font-size:.95em}
 body{padding-bottom:var(--ck-h,0px)}
 .float-wa,.float-a11y,.a11y-panel{margin-bottom:var(--ck-h,0px)}
 .ft-l{flex-direction:column;align-items:flex-start;gap:8px;padding-block:18px 88px;font-size:16px;line-height:1.5}
