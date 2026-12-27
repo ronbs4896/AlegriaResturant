@@ -126,9 +126,9 @@ const dims = (src) => {
 }
 // הצדדים של המאמר במחשב (הבעלים, 23.12): מימין באנר עם כל השירותים ("יותר מקצועי ויציג את השירותים"),
 // ומשמאל שלושה מאמרים מאותו נושא. התמונה והכפתור בבאנר לפי הנושא.
-// הקטגוריה לא מספיקה: ב"מדריכים" יש גם מפעלים וגם אירועים. מאמר חדש שלא ברשימה נחשב מאמר על מפעלים
+// הקטגוריה לא מספיקה: ב"מדריכים" יש גם מפעלים וגם אירועים. מאמר חדש כותב topic בכותרת שלו (events, friday או factories). בלי topic ובלי מקום ברשימה, הוא נחשב מאמר על מפעלים
 const EVENTS = new Set(['azkara-catering', 'bar-mitzvah-catering', 'bar-mitzvah-synagogue', 'birthday-catering-home', 'catering-kiryat-gat', 'corporate-event-catering', 'how-much-food-per-guest-event-catering', 'moroccan-event-catering', 'shabbat-chatan-catering', 'shabbat-chatan-menu'])
-const topicOf = (p) => (EVENTS.has(p.slug) ? 'events' : p.category === 'אוכל לשבת' ? 'friday' : 'factories')
+const topicOf = (p) => (['events', 'friday', 'factories'].includes(p.topic) ? p.topic : EVENTS.has(p.slug) ? 'events' : p.category === 'אוכל לשבת' ? 'friday' : 'factories')
 const SERVICES = [['/factories', 'factory', 'הסעדה למפעלים'], ['/friday', 'tagine', 'מכירת שישי'], ['/events#company', 'briefcase', 'אירועי חברה'], ['/events#shabbat', 'challah', 'שבת חתן'], ['/events#azkara', 'flower', 'אזכרה'], ['/events#birthday', 'party', 'ימי הולדת']]
 const banner = (p) => {
   const t = topicOf(p), [label, msg] = t === 'friday' ? ['להזמנה לשישי', 'היי, אשמח להזמין ממכירת שישי.'] : ['הצעת מחיר', `היי, קראתי באתר את המאמר "${p.title}" ואשמח להצעת מחיר.`]
@@ -186,10 +186,10 @@ put('404.html', shrink(fill(tpl.nf, { head: head({ path: '/', title: `העמוד
 
 // ---------- שאר העמודים ----------
 const pages = readdirSync(SITE).filter((f) => f.endsWith('.html'))
-// בדף הבית עד HOME_CARDS כרטיסים: הכרטיסים הקבועים מ-site/index.html נשארים לפי הסדר שלהם, ומאמרים חדשים ממלאים רק את המקומות הפנויים לפניהם (22.12)
+// בדף הבית עד HOME_CARDS כרטיסים: הכרטיסים הקבועים מ-site/index.html נשארים לפי הסדר שלהם, ומאמרים חדשים ממלאים רק את המקומות הפנויים לפניהם (22.12). מאמר עם home: false (המאמר היומי, 27.12) נשאר בעמוד המאמרים ולא נכנס לדף הבית
 const HOME_CARDS = 8
 const kept = [...curated.keys()].map((s) => posts.find((p) => p.slug === s)).filter(Boolean)
-const homeCards = [...posts.filter((p) => !curated.has(p.slug)).slice(0, Math.max(0, HOME_CARDS - kept.length)), ...kept].map((p) => p.card).join('')
+const homeCards = [...posts.filter((p) => !curated.has(p.slug) && p.home !== false).slice(0, Math.max(0, HOME_CARDS - kept.length)), ...kept].map((p) => p.card).join('')
 for (const f of pages) put(f, shrink(f === 'index.html' ? home.replace(/(<ul class="ar"[^>]*>)[\s\S]*?(<\/ul>)/, (m, a, b) => a + homeCards + b) : read(f)))
 
 // מדיניות הביטולים לא נכנסת למפת האתר (22.12): עמוד משפטי שאין סיבה לקדם בחיפוש. העמוד עצמו נשאר וקישור אליו בפוטר.
