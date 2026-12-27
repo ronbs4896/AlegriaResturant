@@ -21,6 +21,12 @@ function parseValue(raw) {
   if (v.startsWith("'") && v.endsWith("'")) return v.slice(1, -1)
   // מערך: [a, b, c]
   if (v.startsWith('[') && v.endsWith(']')) {
+    // מערך עם מרכאות כפולות הוא JSON תקין, וכך מרכאות וגם פסיק בתוך תגית נשמרים ("מע\"מ")
+    try {
+      return JSON.parse(v)
+    } catch {
+      // מערך בלי מרכאות: ממשיכים לפיצול פשוט
+    }
     return v
       .slice(1, -1)
       .split(',')

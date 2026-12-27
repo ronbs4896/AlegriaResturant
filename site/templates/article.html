@@ -772,6 +772,15 @@ html:has(.kc[open]){overflow:hidden}
 .ps ul,.ps ol{padding-inline-start:24px;display:grid;gap:8px}
 .ps li::marker{font-weight:700}
 .ps img{max-width:100%;height:auto;border-radius:16px;display:block}
+/* תמונה בגוף המאמר (27.12): רווח גדול יותר מפסקה רגילה, וכיתוב קטן מתחתיה כשיש מה להוסיף */
+.ps figure{margin:clamp(24px,2.4vw,32px) 0}
+.ps figcaption{margin-top:10px;font-size:16px;line-height:1.45;-webkit-text-stroke:.3px currentColor}
+/* תגיות בסוף המאמר (27.12): כל אחת קישור לעמוד או למאמר על הנושא */
+.ps .tg{margin-top:28px}
+.ps .tg ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.ps .tg a{display:flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--hair-2,rgba(20,20,20,.16));border-radius:999px;font-size:16px;text-decoration:none!important;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.ps .tg a:hover{border-color:var(--ink,#141414)}
+.ps .tg a:focus-visible{outline:2px solid var(--ink,#141414);outline-offset:2px}
 .ps blockquote{background:var(--cream);border-radius:14px;padding:16px 20px}
 .ps table{font-size:17px}
 .lg.bl .ar{margin-top:clamp(24px,3vw,44px)}
