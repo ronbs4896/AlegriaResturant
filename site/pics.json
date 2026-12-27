@@ -364,15 +364,15 @@
 "side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
 "body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
 },
-"/images/blog/lunch-chicken-chickpeas.webp": {
-"srcset": "/assets/img/r/blog-lunch-chicken-chickpeas-160.webp 160w, /assets/img/r/blog-lunch-chicken-chickpeas-400.webp 400w, /assets/img/r/blog-lunch-chicken-chickpeas-560.webp 560w, /assets/img/r/blog-lunch-chicken-chickpeas-800.webp 800w, /assets/img/r/blog-lunch-chicken-chickpeas-1200.webp 1200w, /images/blog/lunch-chicken-chickpeas.webp 1400w",
+"/images/blog/lunch-cost-split.webp": {
+"srcset": "/assets/img/r/blog-lunch-cost-split-160.webp 160w, /assets/img/r/blog-lunch-cost-split-400.webp 400w, /assets/img/r/blog-lunch-cost-split-560.webp 560w, /assets/img/r/blog-lunch-cost-split-800.webp 800w, /assets/img/r/blog-lunch-cost-split-1200.webp 1200w, /images/blog/lunch-cost-split.webp 1400w",
 "card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
 "cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
 "side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
 "body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
 },
-"/images/blog/lunch-cost-split.webp": {
-"srcset": "/assets/img/r/blog-lunch-cost-split-160.webp 160w, /assets/img/r/blog-lunch-cost-split-400.webp 400w, /assets/img/r/blog-lunch-cost-split-560.webp 560w, /assets/img/r/blog-lunch-cost-split-800.webp 800w, /assets/img/r/blog-lunch-cost-split-1200.webp 1200w, /images/blog/lunch-cost-split.webp 1400w",
+"/images/blog/lunch-fish-beans.webp": {
+"srcset": "/assets/img/r/blog-lunch-fish-beans-160.webp 160w, /assets/img/r/blog-lunch-fish-beans-400.webp 400w, /assets/img/r/blog-lunch-fish-beans-560.webp 560w, /assets/img/r/blog-lunch-fish-beans-800.webp 800w, /assets/img/r/blog-lunch-fish-beans-1200.webp 1200w, /images/blog/lunch-fish-beans.webp 1400w",
 "card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
 "cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
 "side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
