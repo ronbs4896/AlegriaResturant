@@ -47,6 +47,7 @@ legend{padding:0}
 .hi-article{--i:url(/assets/icons/ui/article.svg)}
 .hi-badge-check{--i:url(/assets/icons/ui/badge-check.svg)}
 .hi-briefcase{--i:url(/assets/icons/ui/briefcase.svg)}
+.hi-check{--i:url(/assets/icons/ui/check.svg)}
 .hi-chevron-down{--i:url(/assets/icons/ui/chevron-down.svg)}
 .hi-chevron-right{--i:url(/assets/icons/ui/chevron-right.svg)}
 .hi-close{--i:url(/assets/icons/ui/close.svg)}
@@ -61,6 +62,7 @@ legend{padding:0}
 .hi-party{--i:url(/assets/icons/ui/party.svg)}
 .hi-pause{--i:url(/assets/icons/ui/pause.svg)}
 .hi-phone{--i:url(/assets/icons/ui/phone.svg)}
+.hi-send{--i:url(/assets/icons/ui/send.svg)}
 .hi-text{--i:url(/assets/icons/ui/text.svg)}
 .hi-users{--i:url(/assets/icons/ui/users.svg)}
 .hi-quote{--i:url(/assets/icons/ui/quote.svg)}
@@ -827,6 +829,30 @@ html:has(.kc[open]){overflow:hidden}
 .ps .pf-a{margin-top:8px;padding-inline-start:40px;color:rgba(20,20,20,.86)}
 .ps .pf-a > * + *{margin-top:10px}
 
+/* הצעת נושא למאמר (הבעלים, 29.12): מסגרת שחורה על לבן, כדי שתיבדל מתיבת השאלות הבז' שמעליה */
+.ps .ask{margin-top:clamp(40px,4.4vw,60px);padding:clamp(22px,3vw,40px);border:1.5px solid var(--ink,#141414);border-radius:20px}
+.ps .ask h2{margin:0 0 8px}
+.ask > p{color:rgba(20,20,20,.86)}
+.ask form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 14px;align-items:end;margin-top:20px}
+.ask-t,.ask-p{grid-column:1/-1}
+.ask label{display:block;margin-bottom:7px;font-size:17px;font-weight:700;line-height:1.3}
+.ask :is(input,textarea){display:block;width:100%;height:56px;padding:2px 16px 0;border:1.5px solid rgba(20,20,20,.46);border-radius:14px;background:#fff;color:var(--ink);font-family:var(--font);font-size:17px;font-weight:300;line-height:1.3;text-align:right}
+.ask textarea{height:104px;padding-block:13px;line-height:1.5;resize:vertical}
+.ask textarea::placeholder{color:rgba(20,20,20,.66);opacity:1}
+.ask :is(input,textarea):hover{border-color:var(--ink)}
+.ask :is(input,textarea):focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.14)}
+.ask :is(input,textarea)[aria-invalid]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.ask .er{margin-top:6px;font-size:16px;font-weight:700;line-height:1.4;color:#B3261E}
+.ask form .btn{min-width:150px;height:56px}.ask form .btn[disabled]{opacity:.6;cursor:default}
+/* שגיאה מתחת למייל לא מורידה את הכפתור מהשורה של השדה */
+.ask form:has(#ask-mail[aria-invalid]) .btn{align-self:start;margin-top:29px}
+.ask-p{font-size:16px;line-height:1.45;color:rgba(20,20,20,.8)}
+.ask-ok{margin-top:20px;text-align:center}
+.ask-ok .hi-w{display:grid;place-items:center;margin-bottom:10px;font-size:44px}
+.ps .ask-ok h3{margin:0;font-size:22px}.ask-ok h3:focus{outline:0}
+.ask-ok .btn{margin-top:16px}
+.ask [hidden]{display:none}
+
 /* עוד מאמרים בסוף מאמר (הבעלים, 22.12): כרטיסים עם תמונה כמו בדף הבית, לא רשימת קישורים */
 .lg-mr{margin-top:clamp(48px,5vw,84px)}
 .lg-mr h2{font-size:clamp(22px,2vw,28px);line-height:1.25;margin-bottom:clamp(14px,1.6vw,24px)}
@@ -845,6 +871,10 @@ html:has(.kc[open]){overflow:hidden}
   .ps .pf-q{padding:16px}
   .ps .pf-q h3{font-size:18px;gap:10px}
   .ps .pf-a{padding-inline-start:0}
+  .ps .ask{padding:22px 16px}
+  .ask form{grid-template-columns:minmax(0,1fr)}
+  .ask form .btn{width:100%}
+  .ask form:has(#ask-mail[aria-invalid]) .btn{margin-top:0}
 }
 
 /* המאמר במרכז (הבעלים, 23.12): "מימין לשמאל אבל ממורכז", באנר לאורך מימין ומאמרים מאותו נושא משמאל.
@@ -1037,7 +1067,14 @@ html:has(.kc[open]){overflow:hidden}
 <p class="lead">{{desc}}</p>
 <div class="lg-by">{{meta}}</div>
 <div class="lg-g lg-1">
-<div class="lg-x"><article class="ps">{{cover}}<div class="sh" role="group" aria-label="שיתוף המאמר"><span class="sh-t">שיתוף:</span><ul><li><a href="https://wa.me/?text={{st}}%20{{su}}" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ"><img src="/assets/icons/whatsapp.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.facebook.com/sharer/sharer.php?u={{su}}" target="_blank" rel="noopener" aria-label="שיתוף בפייסבוק"><img src="/assets/icons/facebook.svg" alt="" width="22" height="22"></a></li><li><button type="button" data-share="instagram" aria-label="שיתוף באינסטגרם"><img src="/assets/icons/instagram-color.svg" alt="" width="22" height="22"></button></li><li><a href="https://x.com/intent/post?text={{st}}&amp;url={{su}}" target="_blank" rel="noopener" aria-label="שיתוף ב-X (טוויטר)"><img src="/assets/icons/x.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{su}}" target="_blank" rel="noopener" aria-label="שיתוף בלינקדאין"><img src="/assets/icons/linkedin.svg" alt="" width="22" height="22"></a></li><li><a href="https://t.me/share/url?url={{su}}&amp;text={{st}}" target="_blank" rel="noopener" aria-label="שיתוף בטלגרם"><img src="/assets/icons/telegram.svg" alt="" width="22" height="22"></a></li><li><button type="button" data-share="copy" aria-label="העתקת הקישור"><img src="/assets/icons/ui/link.svg" alt="" width="22" height="22"></button></li></ul><span class="sh-m" role="status" aria-live="polite"></span></div>{{body}}</article>
+<div class="lg-x"><article class="ps">{{cover}}<div class="sh" role="group" aria-label="שיתוף המאמר"><span class="sh-t">שיתוף:</span><ul><li><a href="https://wa.me/?text={{st}}%20{{su}}" target="_blank" rel="noopener" aria-label="שיתוף בוואטסאפ"><img src="/assets/icons/whatsapp.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.facebook.com/sharer/sharer.php?u={{su}}" target="_blank" rel="noopener" aria-label="שיתוף בפייסבוק"><img src="/assets/icons/facebook.svg" alt="" width="22" height="22"></a></li><li><button type="button" data-share="instagram" aria-label="שיתוף באינסטגרם"><img src="/assets/icons/instagram-color.svg" alt="" width="22" height="22"></button></li><li><a href="https://x.com/intent/post?text={{st}}&amp;url={{su}}" target="_blank" rel="noopener" aria-label="שיתוף ב-X (טוויטר)"><img src="/assets/icons/x.svg" alt="" width="22" height="22"></a></li><li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{su}}" target="_blank" rel="noopener" aria-label="שיתוף בלינקדאין"><img src="/assets/icons/linkedin.svg" alt="" width="22" height="22"></a></li><li><a href="https://t.me/share/url?url={{su}}&amp;text={{st}}" target="_blank" rel="noopener" aria-label="שיתוף בטלגרם"><img src="/assets/icons/telegram.svg" alt="" width="22" height="22"></a></li><li><button type="button" data-share="copy" aria-label="העתקת הקישור"><img src="/assets/icons/ui/link.svg" alt="" width="22" height="22"></button></li></ul><span class="sh-m" role="status" aria-live="polite"></span></div>{{body}}<section class="ask" aria-labelledby="h-ask"><h2 id="h-ask">על מה תרצו שנכתוב?</h2>
+<p>אחרי 25 שנות ניסיון בעולמות הקולינריה יש לנו הרבה מה לספר. כתבו לנו מה מעניין אתכם, ואולי זה יהיה המאמר הבא.</p>
+<form id="ask" novalidate><p class="sr-only" role="status" data-say></p>
+<div class="ask-t"><label for="ask-topic">הנושא או השאלה שלכם</label><textarea id="ask-topic" name="topic" rows="3" maxlength="600" aria-required="true" aria-describedby="ask-e1" placeholder="למשל: מה מגישים לאורחים צמחונים בשבת"></textarea><p class="er" id="ask-e1" hidden></p></div>
+<div class="ask-m"><label for="ask-mail">מייל, אם תרצו תשובה (לא חובה)</label><input id="ask-mail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="160" aria-describedby="ask-e2"><p class="er" id="ask-e2" hidden></p></div>
+<button class="btn btn--primary" type="submit">שליחה<i class="hi hi-send" aria-hidden="true"></i></button>
+<p class="ask-p">מסירת המייל היא מרצון, והוא ישמש את קייטרינג אלגריה כדי לענות לכם. <a href="/privacy">מדיניות הפרטיות</a></p></form>
+<div class="ask-ok" hidden><i class="hi-w" aria-hidden="true"><i class="hi hi-check"></i></i><h3 tabindex="-1">תודה, ההצעה אצלנו</h3><button class="btn btn--secondary" type="button">הצעה נוספת</button></div></section></article>
 <nav class="lg-mr" aria-label="מאמרים נוספים לקריאה"><h2>מאמרים נוספים לקריאה:</h2><ul class="ar">{{more}}</ul></nav></div>
 </div>
 <aside class="ap-b" aria-label="השירותים שלנו">{{banner}}</aside>
@@ -1145,6 +1182,30 @@ html:has(.kc[open]){overflow:hidden}
       say(await copy() ? (ig ? 'הקישור הועתק. אפשר להדביק אותו באינסטגרם.' : 'הקישור הועתק.') : 'לא הצלחנו להעתיק. אפשר להעתיק את הכתובת מהדפדפן.');
     }));
   }
+
+  /* ===== הצעת נושא למאמר, בתחתית כל מאמר (הבעלים, 29.12). נשלח ל-/api/lead עם kind: 'topic'.
+     זו לא פנייה של לקוח, ולכן לא מדווחים עליה למטא או לגוגל. ===== */
+  (() => {
+    const f = $('#ask'); if (!f) return;
+    const topic = f.elements.topic, mail = f.elements.email, send = f.querySelector('[type=submit]'), ok = $('.ask-ok');
+    const CHECK = new Map([
+      [topic, () => /[\p{L}\p{N}]{2}/u.test(topic.value) ? '' : 'צריך לכתוב נושא או שאלה'],
+      [mail, () => !mail.value.trim() || /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i.test(mail.value.trim()) ? '' : 'כתובת המייל לא תקינה. אפשר גם להשאיר ריק']]);
+    const test = el => { const e = CHECK.get(el)(), p = $('#' + el.getAttribute('aria-describedby')); p.textContent = e; p.hidden = !e; e ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return !e; };
+    const say = t => { const s = f.querySelector('[data-say]'); s.textContent = ''; requestAnimationFrame(() => { s.textContent = t; }); };
+    [topic, mail].forEach(el => { el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) test(el); }); el.addEventListener('blur', () => { if (el.value.trim() && !test(el)) say(CHECK.get(el)()); }); });
+    send.addEventListener('mousedown', e => e.preventDefault());   // שגיאה שנפתחת ביציאה מהשדה לא תזיז את הכפתור מתחת ללחיצה
+    f.addEventListener('submit', async e => { e.preventDefault(); if (send.disabled) return;
+      const bad = [topic, mail].filter(el => !test(el)); if (bad.length) { say(CHECK.get(bad[0])()); bad[0].focus(); return; }
+      const idea = { kind: 'topic', topic: topic.value.trim(), email: mail.value.trim(), article: $('h1').textContent.trim(), page: location.pathname }; let good = false;
+      send.disabled = true; say('ההצעה נשלחת');
+      try { const r = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(idea) }); good = r.ok; } catch {}
+      send.disabled = false;
+      /* השרת לא ענה: ההצעה עוברת לוואטסאפ, כדי שלא תלך לאיבוד */
+      if (!good) { location.href = 'https://wa.me/972545437526?text=' + encodeURIComponent('היי, יש לי הצעה לנושא למאמר באתר:\n' + idea.topic); return; }
+      f.hidden = true; ok.hidden = false; ok.querySelector('h3').focus({ preventScroll: true }); ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    ok.querySelector('button').addEventListener('click', () => { f.reset(); ok.hidden = true; f.hidden = false; topic.focus(); });
+  })();
 
   /* חלונית נגישות */
   const a11yBtn = $('#a11yBtn'), a11yPanel = $('#a11yPanel');

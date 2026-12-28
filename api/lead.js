@@ -93,6 +93,24 @@ export function buildLeadEmail(data = {}) {
   return { subject, html, text }
 }
 
+// הצעת נושא למאמר, מהתיבה שבתחתית כל מאמר (29.12.2026). זו לא פנייה של לקוח: בלי שם וטלפון, ולכן גם בלי כפתורי חיוג ווואטסאפ.
+const TOPIC_SOURCE = 'הצעת נושא למאמר'
+const cap = (v, n) => String(v || '').trim().slice(0, n)
+export function buildTopicEmail(data = {}) {
+  const topic = cap(data.topic, 600), article = cap(data.article, 200), email = cap(data.email, 160)
+  const short = topic.replace(/\s+/g, ' ')
+  const subject = `הצעה לנושא למאמר · ${short.length > 60 ? short.slice(0, 60) + '…' : short}`
+  const rows = [['נכתב מתוך המאמר', article], ['מייל לתשובה', email]].filter(([, v]) => v)
+  const html = `<div style="background:#F5F1EA;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
+  <table dir="rtl" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
+    <tr><td style="background:#111111;padding:22px 28px;color:#ffffff"><div style="font-size:13px;font-weight:bold">קייטרינג אלגריה</div><div style="font-size:22px;font-weight:bold;margin-top:5px">הצעה לנושא למאמר</div></td></tr>
+    <tr><td style="padding:24px 28px;font-size:18px;line-height:1.55;color:#141414;white-space:pre-line">${escapeHtml(topic)}</td></tr>
+    <tr><td style="padding:0 28px 24px;font-size:14px;line-height:1.7;color:#4a4a4a">${rows.map(([k, v]) => `<div><b>${k}:</b> ${escapeHtml(v)}</div>`).join('') || 'לא הושאר מייל לתשובה.'}</td></tr>
+  </table>
+</div>`
+  return { subject, html, text: ['הצעה לנושא למאמר', '', topic, '', ...rows.map(([k, v]) => `${k}: ${v}`)].join('\n') }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST')
@@ -111,11 +129,13 @@ export default async function handler(req, res) {
     try { data = JSON.parse(data) } catch { data = {} }
   }
   data = data || {}
-  if (!String(data.name || '').trim() || !String(data.phone || '').trim()) {
-    return res.status(400).json({ error: 'missing_name_or_phone' })
+  const isTopic = data.kind === 'topic'
+  if (isTopic ? !/[\p{L}\p{N}]{2}/u.test(cap(data.topic, 600)) : !String(data.name || '').trim() || !String(data.phone || '').trim()) {
+    return res.status(400).json({ error: isTopic ? 'missing_topic' : 'missing_name_or_phone' })
   }
+  if (isTopic) data = { ...data, source: TOPIC_SOURCE }   // כך בדיקת הבוקר מראה שזו הצעה ולא פנייה של לקוח
 
-  const { subject, html, text } = buildLeadEmail(data)
+  const { subject, html, text } = isTopic ? buildTopicEmail(data) : buildLeadEmail(data)
   const recipients = to.split(',').map((s) => s.trim()).filter(Boolean)
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '').trim()) ? String(data.email).trim() : undefined
 

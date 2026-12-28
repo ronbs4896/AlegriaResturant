@@ -827,6 +827,30 @@ html:has(.kc[open]){overflow:hidden}
 .ps .pf-a{margin-top:8px;padding-inline-start:40px;color:rgba(20,20,20,.86)}
 .ps .pf-a > * + *{margin-top:10px}
 
+/* הצעת נושא למאמר (הבעלים, 29.12): מסגרת שחורה על לבן, כדי שתיבדל מתיבת השאלות הבז' שמעליה */
+.ps .ask{margin-top:clamp(40px,4.4vw,60px);padding:clamp(22px,3vw,40px);border:1.5px solid var(--ink,#141414);border-radius:20px}
+.ps .ask h2{margin:0 0 8px}
+.ask > p{color:rgba(20,20,20,.86)}
+.ask form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 14px;align-items:end;margin-top:20px}
+.ask-t,.ask-p{grid-column:1/-1}
+.ask label{display:block;margin-bottom:7px;font-size:17px;font-weight:700;line-height:1.3}
+.ask :is(input,textarea){display:block;width:100%;height:56px;padding:2px 16px 0;border:1.5px solid rgba(20,20,20,.46);border-radius:14px;background:#fff;color:var(--ink);font-family:var(--font);font-size:17px;font-weight:300;line-height:1.3;text-align:right}
+.ask textarea{height:104px;padding-block:13px;line-height:1.5;resize:vertical}
+.ask textarea::placeholder{color:rgba(20,20,20,.66);opacity:1}
+.ask :is(input,textarea):hover{border-color:var(--ink)}
+.ask :is(input,textarea):focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.14)}
+.ask :is(input,textarea)[aria-invalid]{border-color:#B3261E;box-shadow:0 0 0 1px #B3261E}
+.ask .er{margin-top:6px;font-size:16px;font-weight:700;line-height:1.4;color:#B3261E}
+.ask form .btn{min-width:150px;height:56px}.ask form .btn[disabled]{opacity:.6;cursor:default}
+/* שגיאה מתחת למייל לא מורידה את הכפתור מהשורה של השדה */
+.ask form:has(#ask-mail[aria-invalid]) .btn{align-self:start;margin-top:29px}
+.ask-p{font-size:16px;line-height:1.45;color:rgba(20,20,20,.8)}
+.ask-ok{margin-top:20px;text-align:center}
+.ask-ok .hi-w{display:grid;place-items:center;margin-bottom:10px;font-size:44px}
+.ps .ask-ok h3{margin:0;font-size:22px}.ask-ok h3:focus{outline:0}
+.ask-ok .btn{margin-top:16px}
+.ask [hidden]{display:none}
+
 /* עוד מאמרים בסוף מאמר (הבעלים, 22.12): כרטיסים עם תמונה כמו בדף הבית, לא רשימת קישורים */
 .lg-mr{margin-top:clamp(48px,5vw,84px)}
 .lg-mr h2{font-size:clamp(22px,2vw,28px);line-height:1.25;margin-bottom:clamp(14px,1.6vw,24px)}
@@ -845,6 +869,10 @@ html:has(.kc[open]){overflow:hidden}
   .ps .pf-q{padding:16px}
   .ps .pf-q h3{font-size:18px;gap:10px}
   .ps .pf-a{padding-inline-start:0}
+  .ps .ask{padding:22px 16px}
+  .ask form{grid-template-columns:minmax(0,1fr)}
+  .ask form .btn{width:100%}
+  .ask form:has(#ask-mail[aria-invalid]) .btn{margin-top:0}
 }
 
 /* המאמר במרכז (הבעלים, 23.12): "מימין לשמאל אבל ממורכז", באנר לאורך מימין ומאמרים מאותו נושא משמאל.
