@@ -74,8 +74,11 @@ async function local(src) {
 // גרסאות קטנות לתמונות (pics.py ב-live.py מייצר). תמונה של מאמר חדש שעוד אין לה גרסאות מוצגת כרגיל
 const PICS = existsSync(join(SITE, 'pics.json')) ? JSON.parse(read('pics.json')) : {}
 const rs = (src, kind) => PICS[src]?.[kind] ? ` srcset="${PICS[src].srcset}" sizes="${PICS[src][kind]}"` : ''
+// מפתח של Google Maps לביקורות החיות בדף הבית (reviews.js). מפתח של דפדפן: גלוי בעמוד מטבעו, ולכן מוגבל בגוגל לדומיין שלנו. בלי מפתח נשארות הביקורות שבעמוד
+const MAPS_KEY = (process.env.GOOGLE_MAPS_KEY || '').trim()
+if (MAPS_KEY && !/^[\w-]{20,120}$/.test(MAPS_KEY)) throw new Error('GOOGLE_MAPS_KEY לא נראה כמו מפתח')
+const home = read('index.html').replace('data-key=""', () => `data-key="${MAPS_KEY}"`)
 // הכרטיסים שבדף הבית נערכו ידנית. מאמר חדש מקבל כרטיס מהנתונים שלו
-const home = read('index.html')
 const curated = new Map([...home.matchAll(/<li><a href="\/blog\/([a-z0-9-]+)">[\s\S]*?<\/li>/g)].map((m) => [m[1], m[0]]))
 const day = (d) => String(d || '').split('-').reverse().map(Number).join('.')
 for (const p of posts) {

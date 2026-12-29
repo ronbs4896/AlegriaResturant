@@ -376,16 +376,25 @@ body.a11y-still *{animation:none!important;transition:none!important}
 .rate a{font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 .stars{display:inline-flex;gap:2px;color:#FBBC04;font-size:17px}
 #revTrack{grid-auto-columns:calc((100% - 2*var(--gap))/3)}
-.review{position:relative;background:var(--cream);border-radius:26px;padding:clamp(22px,2vw,30px);display:flex;flex-direction:column;gap:22px}
-.review > .hi-quote{font-size:38px;color:var(--spice)}
-.review blockquote{font-size:17px;line-height:1.65;white-space:pre-line;flex:1}
-.who{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:12px}
-.who-av{position:relative;width:60px;height:60px;border-radius:50%;flex:none;padding:3px;background:conic-gradient(from -45deg,#EA4335 0 25%,#4285F4 0 50%,#34A853 0 75%,#FBBC04 0)}
-.who-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 0 0 3px #fff inset;font-weight:700;font-size:23px;line-height:1}
-.who-av img{position:absolute;left:-4px;bottom:-2px;width:24px;height:24px;padding:4px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.who b{display:block;text-align:right;font-size:18px;line-height:1.25}
-.who small{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);margin-top:4px;white-space:nowrap}
-.who .stars{font-size:14px;gap:1px}
+/* הכרטיס כמו בגוגל (29.12): עיגול הכותב, שם, סמל גוגל, כוכבים ותאריך, ואז הטקסט */
+.review{background:#fff;border:1px solid #DADCE0;border-radius:20px;padding:clamp(18px,1.7vw,26px);display:flex;flex-direction:column;align-items:flex-start}
+.who{display:flex;align-items:center;gap:12px;width:100%}
+.who-av{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;overflow:hidden;color:#fff;font-size:21px;line-height:1}
+.who-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.who-n{flex:1;min-width:0;font-size:17.5px;font-weight:700;line-height:1.3;text-align:right;overflow-wrap:anywhere}
+a.who-n{color:inherit;text-decoration:none;padding:10px 0}a.who-n:hover{text-decoration:underline;text-underline-offset:4px}
+.who-g{display:grid;place-items:center;width:44px;height:44px;margin:-10px 0 -10px -11px;flex:none}
+.who-g img{width:22px;height:22px}
+.rv-s{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--mute)}
+.rv-s .stars{font-size:17px;gap:1px}
+.review blockquote{margin-top:10px;font-size:16.5px;line-height:1.6;white-space:pre-line}
+.review blockquote.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.rv-m{min-height:44px;margin-bottom:-12px;padding:0 0 0 14px;border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.rate .rv-w{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--ink);border-radius:99px;text-decoration:none;transition:background .15s,color .15s}
+@media (hover:hover){.rate .rv-w:hover{background:var(--ink);color:#fff}}
+.rv-n{margin-top:16px;font-size:14px;line-height:1.6;color:#5E5E5E}.rv-n[hidden]{display:none}
+.rv-n a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.rv-n span{display:inline-block;margin-left:8px;font-family:Roboto,Arial,sans-serif;font-size:14px;color:#1F1F1F;white-space:nowrap}
 
 /* ===== שאלות נפוצות: צילום לצד השאלות (שאלות 5, 20.12) ===== */
 .qs{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4.6vw,76px);align-items:start}
@@ -668,10 +677,8 @@ a[data-kc]{display:inline-block;white-space:nowrap}
   /* ביקורות, שאלות ומאמרים */
   .track{grid-auto-columns:78%}
   #revTrack{grid-auto-columns:88%}
-  .review{padding:20px 14px 14px;gap:16px}
-  .review > .hi-quote{font-size:32px;margin-inline-start:6px}
-  .review blockquote{font-size:16px;padding-inline:6px}
-  .who{padding:10px}
+  .review{padding:18px 16px}
+  .review blockquote{font-size:16px}
   .qs-i{aspect-ratio:16/11;border-radius:24px}
   .qs summary,.qs details p{padding-inline:18px}
   .ar a{grid-template-columns:92px 1fr;gap:3px 14px;padding:12px 0}
@@ -927,30 +934,31 @@ html:has(.kc[open]){overflow:hidden}
   <div class="wrap fri-grid"><div><h2 class="h2" id="h-friday">מכירת שישי בקייטרינג אלגריה</h2><p class="lead">יותר מ-50 סוגי מנות לשולחן השבת: בשר, דגים, תוספות וסלטים מרוקאים, וגם קוסקוס וטאג'ין. הכול מתבשל במטבח שלנו בקריית גת.</p></div><div><ul class="fl"><li><i class="hi hi-clock"></i><b>שישי, <bdi dir="ltr">7:00–14:00</bdi></b></li><li><i class="hi hi-location"></i><b>הזית 118, קריית גת</b><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">ניווט</a></li></ul><a class="btn btn--light" href="https://wa.me/972545437526?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%9E%D7%9B%D7%99%D7%A8%D7%AA%20%D7%A9%D7%99%D7%A9%D7%99." target="_blank" rel="noopener">להזמנה בוואטסאפ<img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
 </section>
 
-<section class="sec" id="reviews" aria-labelledby="h-reviews">
+<section class="sec" id="reviews" aria-labelledby="h-reviews" data-place="ChIJNw75LWuRAhURPIL7BixgroY" data-key="">
   <div class="wrap">
     <div class="sec-head head-row" data-reveal>
       <div><h2 class="h2" id="h-reviews">מה כותבים עלינו בגוגל</h2>
-        <div class="rate"><img src="/assets/icons/google.svg" alt="גוגל"><b class="num">4.8</b><span class="stars" role="img" aria-label="4.8 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><a href="https://maps.google.com/?cid=9704799989241971260" target="_blank" rel="noopener">54 ביקורות</a></div>
+        <div class="rate"><img src="/assets/icons/google.svg" alt="גוגל"><b class="num">4.8</b><span class="stars" role="img" aria-label="4.8 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><a href="https://maps.google.com/?cid=9704799989241971260" target="_blank" rel="noopener" data-n>56 ביקורות</a><a class="rv-w" href="https://g.page/r/CTyC-wYsYK6GEBM/review" target="_blank" rel="noopener">כתיבת ביקורת</a></div>
       </div>
       <div class="car-btns"><button class="car-btn" data-car="prev" data-target="revTrack" aria-label="הביקורת הקודמת"><i class="hi hi-arrow-right"></i></button><button class="car-btn" data-car="next" data-target="revTrack" aria-label="הביקורת הבאה"><i class="hi hi-arrow-left"></i></button></div>
     </div>
     <div class="carousel"><div class="track" id="revTrack" tabindex="0" role="region" aria-label="ביקורות, אפשר לגלול לצדדים">
-          <article class="review"><i class="hi hi-quote" aria-hidden="true"></i><blockquote dir="auto">הזמנו 40 מנות לסעודת מצווה. היה טעים באופן יוצא דופן.
+          <article class="review"><div class="who"><span class="who-av" aria-hidden="true" style="background:#455A64">I</span><b class="who-n" dir="auto">Ilan Greenblatt</b><span class="who-g"><img src="/assets/icons/google.svg" alt=""></span></div><div class="rv-s"><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><span>לפני 10 חודשים</span></div><blockquote dir="auto">הזמנו 40 מנות לסעודת מצווה. היה טעים באופן יוצא דופן.
 האוכל הגיע חם, נקי, ומסודר. ארוז בצורה נוחה ששמרה על החום והנראות.
 ההזמנה הגיעה בזמן ולא היה חסר דבר.
-ממליצים בחום ובהערכה 🙂🙏</blockquote><div class="who"><span class="who-av" aria-hidden="true"><span>I</span><img src="/assets/icons/google.svg" alt=""></span><span><b dir="auto">Ilan Greenblatt</b><small><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span>לפני 10 חודשים</small></span></div></article>
-          <article class="review"><i class="hi hi-quote" aria-hidden="true"></i><blockquote dir="auto">קניתי אוכל לשבת אתמול בבוקר
+ממליצים בחום ובהערכה 🙂🙏</blockquote></article>
+          <article class="review"><div class="who"><span class="who-av" aria-hidden="true" style="background:#7E57C2">ר</span><b class="who-n" dir="auto">רון מויססקו</b><span class="who-g"><img src="/assets/icons/google.svg" alt=""></span></div><div class="rv-s"><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><span>לפני שנה</span></div><blockquote dir="auto">קניתי אוכל לשבת אתמול בבוקר
 שירות מדהים אנשי צוות חמים ומגוון מאוד גדול של אוכל בשפע.
 
-ביחס לשוק מחירים יחסית נמוכים, והטעם הרבה יותר טעים.</blockquote><div class="who"><span class="who-av" aria-hidden="true"><span>ר</span><img src="/assets/icons/google.svg" alt=""></span><span><b dir="auto">רון מויססקו</b><small><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span>לפני שנה</small></span></div></article>
-          <article class="review"><i class="hi hi-quote" aria-hidden="true"></i><blockquote dir="auto">הגעתי למסעדה כחלק מפרסומת שקפצה לי, חייב לציין שהאוכל היה טעים ברמה שקשה לתאר במילים, ממש כמו של אמא עם הרוטב, וכל ביס הרגיש חלומי.
+ביחס לשוק מחירים יחסית נמוכים, והטעם הרבה יותר טעים.</blockquote></article>
+          <article class="review"><div class="who"><span class="who-av" aria-hidden="true" style="background:#EC407A">M</span><b class="who-n" dir="auto">Matan Haliva</b><span class="who-g"><img src="/assets/icons/google.svg" alt=""></span></div><div class="rv-s"><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><span>לפני שנה</span></div><blockquote dir="auto">הגעתי למסעדה כחלק מפרסומת שקפצה לי, חייב לציין שהאוכל היה טעים ברמה שקשה לתאר במילים, ממש כמו של אמא עם הרוטב, וכל ביס הרגיש חלומי.
 
-ממליץ בחום ותודה לעמית ואושרית על היד הרחבה והפינוקים.</blockquote><div class="who"><span class="who-av" aria-hidden="true"><span>M</span><img src="/assets/icons/google.svg" alt=""></span><span><b dir="auto">Matan Haliva</b><small><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span>לפני שנה</small></span></div></article>
-          <article class="review"><i class="hi hi-quote" aria-hidden="true"></i><blockquote dir="auto">מסעדה ממדהימה עם אנשי צוות חמים במיוחד מומלץ בחום הגענו מרחוק והכל פשוט חוויה ממש מיוחדת.
+ממליץ בחום ותודה לעמית ואושרית על היד הרחבה והפינוקים.</blockquote></article>
+          <article class="review"><div class="who"><span class="who-av" aria-hidden="true" style="background:#00897B">A</span><b class="who-n" dir="auto">Aviad Cohen</b><span class="who-g"><img src="/assets/icons/google.svg" alt=""></span></div><div class="rv-s"><span class="stars" role="img" aria-label="5 מתוך 5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span><span>לפני שנה</span></div><blockquote dir="auto">מסעדה ממדהימה עם אנשי צוות חמים במיוחד מומלץ בחום הגענו מרחוק והכל פשוט חוויה ממש מיוחדת.
 
-תודה לאושרית ועמית</blockquote><div class="who"><span class="who-av" aria-hidden="true"><span>A</span><img src="/assets/icons/google.svg" alt=""></span><span><b dir="auto">Aviad Cohen</b><small><span class="stars" role="img" aria-label="5 כוכבים"><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i><i class="hi hi-star-fill"></i></span>לפני שנה</small></span></div></article>
+תודה לאושרית ועמית</blockquote></article>
     </div></div>
+    <p class="rv-n" hidden><span translate="no" lang="en" dir="ltr">Google Maps</span> מוצגות ביקורות כתובות של 4 כוכבים ומעלה, לפי הרלוונטיות. גוגל לא מאמתת ביקורות. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=iw" target="_blank" rel="noopener">מדיניות הביקורות</a></p>
   </div>
 </section>
 
@@ -1104,6 +1112,45 @@ html:has(.kc[open]){overflow:hidden}
       /* השרת לא ענה: הפנייה עוברת לוואטסאפ עם כל הפרטים */
       location.href = 'https://wa.me/972545437526?text=' + encodeURIComponent([`היי, אני ${lead.name}.`, lead.service, 'נייד: ' + lead.phone, '', lead.notes].join('\n')); });
   })();
+
+/* ===== ביקורות גוגל (29.12) =====
+   ארבע הביקורות שבעמוד הן ברירת המחדל. כשיש מפתח (data-key, נכנס ב-build-site.mjs מהמשתנה GOOGLE_MAPS_KEY) הן מתחלפות בביקורות חיות מ-Google Maps, עם התמונה, השם והתאריך.
+   אסור לשמור את הביקורות או את התמונות אצלנו (המדיניות של גוגל), ולכן הכול נטען בכל ביקור, ורק כשמתקרבים לאזור. כל תקלה משאירה את ברירת המחדל. */
+(() => {
+  const sec = document.getElementById('reviews'), track = document.getElementById('revTrack'); if (!sec || !track) return;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const out = (href, cls) => { const a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const more = () => track.querySelectorAll('.review:not([data-m])').forEach(c => {
+    const q = c.querySelector('blockquote'); c.dataset.m = ''; q.classList.add('cut'); if (q.scrollHeight <= q.clientHeight + 4) return q.classList.remove('cut');
+    const b = el('button', 'rv-m', 'עוד'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', () => { const open = q.classList.toggle('cut'); b.textContent = open ? 'עוד' : 'פחות'; b.setAttribute('aria-expanded', String(!open)); }); q.after(b);
+  });
+  const near = (margin, fn) => { if (!('IntersectionObserver' in window)) return fn(); const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); fn(); } }, { rootMargin: margin }); io.observe(sec); };
+  near('600px', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(more));
+
+  const key = sec.dataset.key; if (!key) return;
+  const TEAM = /ben shushan|בן שושן/i, DAIRY = /גבינ|חלבי|שמנת|חמאה|cheese/i, TINT = ['#455A64', '#EC407A', '#7E57C2', '#00897B', '#E64A19'];
+  const card = (r, i) => {
+    const a = r.authorAttribution, c = el('article', 'review'), who = el('div', 'who'), av = el('span', 'who-av', (a.displayName || '').trim()[0]), name = a.uri ? out(a.uri, 'who-n') : el('b', 'who-n'), g = r.googleMapsURI ? out(r.googleMapsURI, 'who-g') : el('span', 'who-g'), logo = el('img');
+    av.setAttribute('aria-hidden', 'true'); av.style.background = TINT[i % TINT.length]; name.dir = 'auto'; name.textContent = a.displayName;
+    if (a.photoURI) { const p = el('img'); p.alt = ''; p.referrerPolicy = 'no-referrer'; p.addEventListener('error', () => p.remove()); p.addEventListener('load', () => { av.style.background = 'none'; }); p.src = a.photoURI; av.append(p); }
+    logo.src = '/assets/icons/google.svg'; logo.alt = r.googleMapsURI ? 'הביקורת של ' + a.displayName + ' ב-Google Maps' : ''; g.append(logo); who.append(av, name, g);
+    const line = el('div', 'rv-s'), st = el('span', 'stars'), q = el('blockquote', '', r.text); st.setAttribute('role', 'img'); st.setAttribute('aria-label', r.rating + ' מתוך 5 כוכבים');
+    for (let n = 0; n < r.rating; n++) st.append(el('i', 'hi hi-star-fill')); line.append(st, el('span', '', r.relativePublishTimeDescription)); q.dir = 'auto'; c.append(who, line, q); return c;
+  };
+  const live = async () => {
+    const { Place } = await google.maps.importLibrary('places'), place = new Place({ id: sec.dataset.place, requestedLanguage: 'iw', requestedRegion: 'IL' });
+    await place.fetchFields({ fields: ['reviews', 'rating', 'userRatingCount'] });
+    const list = (place.reviews || []).filter(r => r.authorAttribution && r.text && r.rating >= 4 && !TEAM.test(r.authorAttribution.displayName) && !DAIRY.test(r.text)); if (list.length < 3) return;
+    track.replaceChildren(...list.map(card)); track.scrollLeft = 0; more();
+    if (place.rating) sec.querySelector('.rate b').textContent = place.rating.toFixed(1); if (place.userRatingCount) sec.querySelector('.rate [data-n]').textContent = place.userRatingCount + ' ביקורות';
+    sec.querySelector('.rv-n').hidden = false;
+  };
+  near('900px', () => {
+    window.alegriaReviews = () => live().catch(() => {}); const s = el('script'); s.async = true;
+    s.src = 'https://maps.googleapis.com/maps/api/js?' + new URLSearchParams({ key, v: 'weekly', loading: 'async', language: 'iw', region: 'IL', callback: 'alegriaReviews' }); document.head.append(s);
+  });
+})();
 
   /* חלונית נגישות */
   const a11yBtn = $('#a11yBtn'), a11yPanel = $('#a11yPanel');
