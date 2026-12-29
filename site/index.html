@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="הלוגו של קייטרינג אלגריה">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="he_IL">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.alegriacatering.co.il/#site", "name": "קייטרינג אלגריה", "alternateName": ["alegriacatering.co.il"], "url": "https://www.alegriacatering.co.il/", "inLanguage": "he"}, {"@type": "FoodEstablishment", "@id": "https://www.alegriacatering.co.il/#business", "name": "קייטרינג אלגריה", "url": "https://www.alegriacatering.co.il/", "logo": "https://www.alegriacatering.co.il/favicon-512.png", "image": "https://www.alegriacatering.co.il/assets/brand/alegria-logo.png", "telephone": "+972-54-543-7526", "address": {"@type": "PostalAddress", "streetAddress": "הזית 118", "addressLocality": "קריית גת", "addressCountry": "IL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "14:00"}], "hasMap": "https://maps.google.com/?cid=9704799989241971260", "areaServed": {"@type": "Country", "name": "ישראל"}, "founder": {"@type": "Person", "name": "אושרית בן שושן"}, "sameAs": ["https://maps.google.com/?cid=9704799989241971260", "https://www.facebook.com/profile.php?id=100095092822377"]}]}</script><!--/seo-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.alegriacatering.co.il/#site", "name": "קייטרינג אלגריה", "alternateName": ["alegriacatering.co.il"], "url": "https://www.alegriacatering.co.il/", "inLanguage": "he"}, {"@type": "FoodEstablishment", "@id": "https://www.alegriacatering.co.il/#business", "name": "קייטרינג אלגריה", "url": "https://www.alegriacatering.co.il/", "logo": "https://www.alegriacatering.co.il/favicon-512.png", "image": "https://www.alegriacatering.co.il/assets/brand/alegria-logo.png", "telephone": "+972-54-543-7526", "address": {"@type": "PostalAddress", "streetAddress": "הזית 118", "addressLocality": "קריית גת", "addressCountry": "IL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "16:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "14:00"}], "hasMap": "https://maps.google.com/?cid=9704799989241971260", "areaServed": {"@type": "Country", "name": "ישראל"}, "founder": {"@type": "Person", "name": "אושרית בן שושן"}, "sameAs": ["https://maps.google.com/?cid=9704799989241971260", "https://www.facebook.com/profile.php?id=100095092822377", "https://www.instagram.com/alegria__restaurant/", "https://www.tiktok.com/@alegria_restaurant"]}]}</script><!--/seo-->
 <meta name="theme-color" content="#111111">
 <link rel="preload" href="/assets/fonts/google-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/google-sans-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -585,6 +585,12 @@ a[data-kc]{display:inline-block;white-space:nowrap}
 /* הכיתוב בכרטיס שבתפריט: ניגודיות 4.5 לפחות גם מעל אזור בהיר בתמונה (25.12) */
 .mega-feature::after{background:linear-gradient(0deg,rgba(27,27,27,.88),rgba(27,27,27,.74) 45%,rgba(27,27,27,.05) 90%)}
 
+/* ===== עמודת "מידע משפטי" בפוטר, רק במחשב (הבעלים, 29.12). מתחת ל-1101 הקישורים בשורה התחתונה ===== */
+.ft-g{display:none}
+.ft-g button{display:inline-block;padding-block:7px;text-align:right}
+.ft-g button:hover{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1101px){.ft-g{display:block}.ft-k{grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:30px clamp(20px,3vw,52px)}.ft-l nav{display:none}}
+
 /* ===== מחשב קטן וטאבלט ===== */
 @media (max-width:1180px){
   .nav-link{padding:0 10px;font-size:15px}
@@ -839,6 +845,8 @@ html:has(.kc[open]){overflow:hidden}
           <a class="ibtn ibtn--line" href="https://wa.me/972545437526" aria-label="וואטסאפ"><img src="/assets/icons/whatsapp.svg" alt=""></a>
           <a class="ibtn ibtn--line" href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" aria-label="ניווט בוייז"><img src="/assets/icons/waze.svg" alt=""></a>
           <a class="ibtn ibtn--line" href="https://www.facebook.com/profile.php?id=100095092822377" aria-label="פייסבוק" target="_blank" rel="noopener"><img src="/assets/icons/facebook.svg" alt=""></a>
+          <a class="ibtn ibtn--line" href="https://www.instagram.com/alegria__restaurant/" aria-label="אינסטגרם" target="_blank" rel="noopener"><img src="/assets/icons/instagram-color.svg" alt=""></a>
+          <a class="ibtn ibtn--line" href="https://www.tiktok.com/@alegria_restaurant" aria-label="טיקטוק" target="_blank" rel="noopener"><img src="/assets/icons/tiktok.svg" alt=""></a>
         </div>
       </div>
     </div>
@@ -878,7 +886,7 @@ html:has(.kc[open]){overflow:hidden}
 
 
 <section class="nm" id="numbers" aria-label="קייטרינג אלגריה במספרים"><div class="wrap"><div class="nm-c">
-  <img src="/assets/img/real/serve.webp" srcset="/assets/img/r/real-serve-560.webp 560w, /assets/img/r/real-serve-800.webp 800w, /assets/img/r/real-serve-1200.webp 1200w, /assets/img/real/serve.webp 2200w" sizes="(max-width:480px) 158.8vw, (max-width:760px) 159vw, (max-width:1100px) 82.2vw, 82vw" alt="ידיים מגישות צלחת אורז ובשר" width="2200" height="1019" loading="lazy">
+  <img src="/assets/img/real/serve.webp" srcset="/assets/img/r/real-serve-160.webp 160w, /assets/img/r/real-serve-400.webp 400w, /assets/img/r/real-serve-560.webp 560w, /assets/img/r/real-serve-800.webp 800w, /assets/img/r/real-serve-1200.webp 1200w, /assets/img/real/serve.webp 2200w" sizes="(max-width:480px) 158.8vw, (max-width:760px) 159vw, (max-width:1100px) 82.2vw, 82vw" alt="ידיים מגישות צלחת אורז ובשר" width="2200" height="1019" loading="lazy">
   <ul data-stagger>
     <li><b class="nm-n" data-count="3000">3,000</b><span>ארוחות בכל יום</span></li>
     <li><b class="nm-n"><small>יותר מ-</small><span data-count="20">20</span></b><span>מפעלים שעובדים איתנו</span></li>
@@ -988,8 +996,9 @@ html:has(.kc[open]){overflow:hidden}
   </div>
   <div class="wrap">
     <h2 class="sr-only">קישורים באתר</h2>       <div class="ft-k">
-      <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" srcset="/assets/img/r/brand-alegria-logo-md-160.webp 160w, /assets/img/r/brand-alegria-logo-md-400.webp 400w, /assets/img/r/brand-alegria-logo-md-560.webp 560w, /assets/brand/alegria-logo-md.png 741w" sizes="(max-width:480px) 28.6vw, (max-width:760px) 21.4vw, (max-width:1100px) 17.3vw, 12vw" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://www.facebook.com/profile.php?id=100095092822377" aria-label="פייסבוק" target="_blank" rel="noopener"><img src="/assets/icons/facebook.svg" alt=""></a><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
-      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="#areas">אזורי השירות</a></li><li><a href="/friday">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div><div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/faq">שאלות נפוצות</a></li></ul></div>
+      <div class="ft-b"><img src="/assets/brand/alegria-logo-md.png" srcset="/assets/img/r/brand-alegria-logo-md-160.webp 160w, /assets/img/r/brand-alegria-logo-md-400.webp 400w, /assets/img/r/brand-alegria-logo-md-560.webp 560w, /assets/brand/alegria-logo-md.png 741w" sizes="(max-width:480px) 28.6vw, (max-width:760px) 21.4vw, (max-width:1100px) 17.3vw, 12vw" alt="קייטרינג אלגריה" loading="lazy"><div class="ft-s"><a href="https://www.facebook.com/profile.php?id=100095092822377" aria-label="פייסבוק" target="_blank" rel="noopener"><img src="/assets/icons/facebook.svg" alt=""></a><a href="https://www.instagram.com/alegria__restaurant/" aria-label="אינסטגרם" target="_blank" rel="noopener"><img src="/assets/icons/instagram-color.svg" alt=""></a><a href="https://www.tiktok.com/@alegria_restaurant" aria-label="טיקטוק" target="_blank" rel="noopener"><img src="/assets/icons/tiktok.svg" alt=""></a><a href="https://wa.me/972545437526" aria-label="וואטסאפ" target="_blank" rel="noopener"><img src="/assets/icons/whatsapp.svg" alt=""></a></div></div>
+      <div><h3>שירותים</h3><ul><li><a href="/factories">הסעדה למפעלים</a></li><li><a href="#areas">אזורי השירות</a></li><li><a href="/friday">מכירת שישי</a></li><li><a href="/events#company">אירועי חברה</a></li><li><a href="/events#shabbat">שבת חתן</a></li><li><a href="/events#azkara">אזכרה</a></li><li><a href="/events#birthday">ימי הולדת</a></li></ul></div>
+      <div class="ft-g"><h3>מידע משפטי</h3><ul><li><a href="/terms">תקנון</a></li><li><a href="/privacy">פרטיות</a></li><li><a href="/cookies">עוגיות</a></li><li><a href="/accessibility">הצהרת נגישות</a></li><li><a href="/cancellation">ביטולים והחזרים</a></li><li><a href="/allergens">אלרגנים וכשרות</a></li><li><button type="button" data-consent-open>הגדרות עוגיות</button></li></ul></div>         <div><h3>החברה</h3><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/blog">מאמרים</a></li><li><a href="/faq">שאלות נפוצות</a></li></ul></div>
       <div class="ft-c"><h3><a href="/contact">יצירת קשר</a></h3><ul><li><a href="tel:+972545437526"><bdi dir="ltr">054-543-7526</bdi></a></li><li><a href="https://waze.com/ul?ll=31.6053553,34.7710001&amp;navigate=yes" target="_blank" rel="noopener">הזית 118, קריית גת</a></li><li>א׳–ה׳ <bdi dir="ltr">9:00–16:00</bdi>, שישי <bdi dir="ltr">7:00–14:00</bdi></li></ul>
         <a class="store-badge" href="https://apps.apple.com/il/app/id6839562807" target="_blank" rel="noopener" aria-label="להורדה ב-App Store"><img src="/assets/icons/apple.svg" alt=""><span><small>להורדה ב-</small><b>App Store</b></span></a></div>
     </div>
