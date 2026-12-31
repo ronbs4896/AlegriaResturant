@@ -287,6 +287,13 @@
 "side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
 "body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
 },
+"/images/blog/cover-reheat-rice.webp": {
+"srcset": "/assets/img/r/blog-cover-reheat-rice-160.webp 160w, /assets/img/r/blog-cover-reheat-rice-400.webp 400w, /assets/img/r/blog-cover-reheat-rice-560.webp 560w, /assets/img/r/blog-cover-reheat-rice-800.webp 800w, /assets/img/r/blog-cover-reheat-rice-1200.webp 1200w, /images/blog/cover-reheat-rice.webp 1600w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
 "/images/blog/cover-satellite-kitchen.webp": {
 "srcset": "/assets/img/r/blog-cover-satellite-kitchen-160.webp 160w, /assets/img/r/blog-cover-satellite-kitchen-400.webp 400w, /assets/img/r/blog-cover-satellite-kitchen-560.webp 560w, /assets/img/r/blog-cover-satellite-kitchen-800.webp 800w, /assets/img/r/blog-cover-satellite-kitchen-1200.webp 1200w, /images/blog/cover-satellite-kitchen.webp 1600w",
 "card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
@@ -478,6 +485,20 @@
 },
 "/images/blog/office-lunch-plate.webp": {
 "srcset": "/assets/img/r/blog-office-lunch-plate-160.webp 160w, /assets/img/r/blog-office-lunch-plate-400.webp 400w, /assets/img/r/blog-office-lunch-plate-560.webp 560w, /assets/img/r/blog-office-lunch-plate-800.webp 800w, /assets/img/r/blog-office-lunch-plate-1200.webp 1200w, /images/blog/office-lunch-plate.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/reheat-rice-covered-rice-dish.webp": {
+"srcset": "/assets/img/r/blog-reheat-rice-covered-rice-dish-160.webp 160w, /assets/img/r/blog-reheat-rice-covered-rice-dish-400.webp 400w, /assets/img/r/blog-reheat-rice-covered-rice-dish-560.webp 560w, /assets/img/r/blog-reheat-rice-covered-rice-dish-800.webp 800w, /assets/img/r/blog-reheat-rice-covered-rice-dish-1200.webp 1200w, /images/blog/reheat-rice-covered-rice-dish.webp 1400w",
+"card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
+"cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
+"side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
+"body": "(max-width:480px) 92.1vw, (max-width:760px) 92vw, (max-width:1100px) 70.1vw, 70.1vw"
+},
+"/images/blog/reheat-rice-sliced-beef-sauce.webp": {
+"srcset": "/assets/img/r/blog-reheat-rice-sliced-beef-sauce-160.webp 160w, /assets/img/r/blog-reheat-rice-sliced-beef-sauce-400.webp 400w, /assets/img/r/blog-reheat-rice-sliced-beef-sauce-560.webp 560w, /assets/img/r/blog-reheat-rice-sliced-beef-sauce-800.webp 800w, /assets/img/r/blog-reheat-rice-sliced-beef-sauce-1200.webp 1200w, /images/blog/reheat-rice-sliced-beef-sauce.webp 1400w",
 "card": "(max-width:480px) 45.4vw, (max-width:760px) 33.9vw, (max-width:1100px) 38.3vw, 39.6vw",
 "cover": "(max-width:480px) 92.1vw, (max-width:760px) 92.1vw, (max-width:1100px) 70.1vw, 70.1vw",
 "side": "(max-width:480px) 17vw, (max-width:760px) 17vw, (max-width:1100px) 17vw, 17vw",
